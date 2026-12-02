@@ -40,7 +40,111 @@ OpenAI 表示，符合条件的 AWS 客户可通过 Bedrock 上的 Daybreak 使�
 
 # 2026-11
 
-本月选录更新至11月8日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至11月30日，各条日期按来源页面的发布日期归档。按周选录重要事件，不以每日都有新闻为目标；发布时的可用范围与后续产品状态可能不同。
+
+## 第五周（11月30日）
+
+本周在11月只有一天。月底的变化直接影响已有集成：模型退役、参数移除与企业统计接口更新，都需要进入上线前的兼容性检查。
+
+### 11月30日（周一）
+
+[Claude Sonnet 4.5 在 Claude API 退役](https://platform.claude.com/docs/en/release-notes/overview#november-30-2026)
+
+Anthropic 停止在 Claude API 提供 Sonnet 4.5，继续请求相关模型 ID 会返回错误，并建议迁移到 Sonnet 5.5。该日期针对 Claude API；其他云平台应分别核对其生命周期公告。对线上应用而言，模型退役需要同时检查主模型、回退模型和测试配置，不能只改默认值。
+
+[Claude Opus 4.8 移除 fast mode](https://platform.claude.com/docs/en/release-notes/overview#november-30-2026)
+
+Opus 4.8 本身仍可使用，但携带 `speed: "fast"` 的请求将报错。继续使用该模型需要移除这一参数；需要 fast mode 的应用则应按迁移说明切换到 Opus 5.5。
+
+## 第四周（11月23日—29日）
+
+本周主线：新模型进入日常聊天和专业领域配置，旧模型开始公布退役安排。对于维护 AI 应用的团队，发布后的接口变化与迁移窗口同样值得追踪。
+
+### 11月24日（周二）
+
+[OpenAI 为 Responses API 发布 Healthcare 模型配置](https://developers.openai.com/api/docs/changelog)
+
+这些配置将部分模型与面向临床问题的运行框架组合；使用网页搜索时，会查询专门的医学来源索引。这是产品配置与检索范围的变化，不能据此推断模型具备独立诊疗资格，或已在所有临床场景得到验证。
+
+[OpenAI 更新 chat-latest 快照](https://developers.openai.com/api/docs/changelog)
+
+`chat-latest` 更新到 ChatGPT 的最新聊天模型快照。官方建议生产 API 应用使用 GPT-6.2 模型系列，而把这个持续更新的别名用于体验聊天能力。依赖固定行为的应用需要记录模型版本并保留回归用例，避免把别名更新误判成自己代码的变化。
+
+### 11月23日（周一）
+
+[GPT-6.2 的聊天版本开始推出](https://deploymentsafety.openai.com/gpt-6-2-chatgpt/preparedness-assessment)
+
+OpenAI 发布针对 ChatGPT 聊天页优化的 GPT-6.2 版本，并同步公开系统卡。它与11月17日面向专业工作发布的 Astra、Sol 属于不同产品发布节点。系统卡描述了该聊天版本的能力风险评估与防护配置；模型名称相近，也仍要分别核对具体版本和使用入口。
+
+[Anthropic 公布 Claude Opus 4.5 的退役时间表](https://platform.claude.com/docs/en/about-claude/model-deprecations)
+
+Anthropic 通知开发者，Opus 4.5 计划于2027年1月22日在 Claude API 退役，建议迁移至 Opus 5.5。11月23日是弃用通知日，不是立即停止服务的日期。历史版本退役使模型升级成为持续维护工作，迁移前应对照已有任务检查输出格式、工具调用和成本变化。
+
+## 第三周（11月16日—22日）
+
+本周主线：GPT-6.2 与 Gemini 4 Neon 扩展了专业任务的模型选择，微软则把企业 Agent 的成本、责任归属和运行情况放进统一管理视野。选型时需要把完成质量、耗时与整项任务的费用一起衡量。
+
+### 11月20日（周五）
+
+[Anthropic 宣布完成首次公开募股及同期私募](https://www.anthropic.com/news/ipo-close)
+
+Anthropic 公告称，首次公开募股已经完成，并包含承销商全额行使增购权及同期私募的完成。这与10月提交注册文件、11月启动路演属于不同阶段：本条记录交易完成，不将拟议发行和实际完成混为一谈。
+
+### 11月19日（周四）
+
+[OpenAI 发布 GPT-Live-1.1 与语音会话待机功能](https://developers.openai.com/api/docs/changelog)
+
+GPT-Live-1.1 改进多语言语音对话的发音、口音一致性和转录。GPT-Live-1 与1.1的 WebRTC 会话还可配置待机，在无人说话时暂停推理、有人开口后恢复。语音应用除了比较回答质量，也应测试停顿、打断和重新唤醒时的行为。
+
+### 11月18日（周三）
+
+[Google 发布 Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+
+Neon 面向软件工程、知识工作和科学任务，在 Gemini 4 系列中强调推理能力与任务完成效率的平衡。发布时提供100万 token 上下文，并向开发者、企业与部分付费订阅用户开放。Google 公布了多项评测表现，但实际收益还取决于任务长度、工具环境和失败后的重试成本。
+
+### 11月17日（周二）
+
+[OpenAI 发布 GPT-6.2 Astra 和 Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+
+Astra 面向复杂专业工作，Sol 面向日常工作与编码；此次更新覆盖 ChatGPT Work、Codex 和 API。OpenAI 强调文档、表格、前端与计算机操作能力，并称模型在部分任务中用更少输出 token 完成工作。相关提升来自发布方评测；对于已有应用，更有用的比较方式是用同一批真实任务检查交付质量和总调用成本。
+
+[Responses API 预览按完成窗口计费的后台执行](https://developers.openai.com/api/docs/changelog)
+
+开发者可以选择两小时或八小时的后台完成窗口，获得相对于标准费率的折扣。它适合不要求即时返回的任务；这里的时间窗口是服务完成安排，不等于保证 Agent 会持续有效工作相同的时长。
+
+[Microsoft Ignite 扩展 Agent 365 管理能力](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753)
+
+微软介绍 Agent 365 的业务分析、运行可见性和治理更新，帮助组织了解 Agent 的使用情况、费用、责任人及风险。其中 Business Analytics 属于 Frontier 预览。企业接入更多 Agent 后，除了验证单个任务能否完成，也需要知道谁在运行它、用了哪些资源，以及是否带来可衡量的收益。
+
+## 第二周（11月9日—15日）
+
+本周主线：Anthropic 与 Google 连续更新面向复杂任务的模型，搜索和托管 Agent 服务也有新变化。模型能力、产品入口和部署方式在同一周推进，但各自的开放范围需要分开看。
+
+### 11月12日（周四）
+
+[Google 将 Gemini 4 Hydrogen 引入搜索](https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/)
+
+Google 宣布在搜索中推出 Gemini 4 Hydrogen，强调对复杂、多部分查询的理解，以及包含图片、对比表格等内容的响应。查询扩展机制会并行检索相关子问题，为回答寻找更多来源。这改变了搜索结果的组织方式，读者仍应沿引用核对原始网页，尤其是日期、适用范围和容易变化的产品信息。
+
+[Anthropic 推出自托管 Claude Managed Agents](https://platform.claude.com/docs/en/release-notes/overview#november-12-2026)
+
+企业可把整个 Managed Agents 服务及会话历史部署在自己的基础设施上，模型请求则发往选定的提供方，默认是 Anthropic；访问需要联系客户团队。自托管运行服务与本地运行模型是两个概念，应分别确认数据保存位置和推理请求去向。
+
+### 11月10日（周二）
+
+[Gemini 4 Carbon 扩大开放范围](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/)
+
+Google 将 Carbon 提供给开发者、企业、科研人员与消费者，面向需要深入推理和较长执行过程的任务。这里记录的是扩大可用范围，区别于此前的模型预告；实际访问仍取决于产品入口和账户资格。
+
+[Google 介绍 Carbon 开发者能力与 Antigravity 的 /swarm 预览](https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity/)
+
+Google 展示用一个提示启动多个 Agent 的开发流程，让 Carbon 负责架构与审查，其他 Agent 并行构建和测试。多 Agent 编排增加了任务分工的选择，也要求开发者明确共享文件、测试结果和最终合并由谁负责；演示中的并行能力不能直接换算成真实项目的交付提速。
+
+### 11月9日（周一）
+
+[Anthropic 发布 Claude Fable 5.2 和 Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2)
+
+两款模型面向复杂技术任务，发布重点包括编码、推理、视觉与长时间运行的 Agent 工作。Anthropic 说明两者采用相同底层模型，但防护配置和访问条件不同；Mythos 5.2 仅向通过相关验证计划的组织开放。公告中的科研和工程案例属于发布方展示，不能直接等同于所有用户都能复现的结果。
 
 ## 第一周（11月2日—8日）
 
