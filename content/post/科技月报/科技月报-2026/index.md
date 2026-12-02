@@ -2,13 +2,39 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-11-09
+lastmod: 2026-12-02
 image: images/index/index.png
 categories:
     - 科技月报
 tags:
     - 科技月报：机器人又抢饭碗啦
 ---
+
+# 2026-12
+
+本月选录更新至12月2日（北京时间），各条日期按来源页面的发布日期归档。
+
+## 第一周（12月1日—6日）
+
+本周主线：开放权重模型与模拟环境训练推动研究型 Agent 探索能力和可复现性，企业产品则补齐 Agent 的运行边界、模型部署与安全协作；相关评测和安全效果仍需结合真实工作负载验证。
+
+### 12月1日（周二）
+
+[Ai2 发布开放深度研究 Agent DR Tulu 2 与训练环境框架](https://huggingface.co/blog/allenai/dr-tulu2)
+
+Ai2 发布 4B 参数的 DR-Tulu2-4B 和 DR-Anything：研究者可从文档集合与少量问题种子生成模拟搜索环境，再用强化学习训练深度研究 Agent。Ai2 报告称该模型在其比较的 10 项基准中有 9 项优于开放基线；这是发布方评测，且论文和榜单结果不能保证特定领域的实际研究质量。
+
+[Amazon 发布面向编程与 Agent 工作流的开放权重模型 Ergo](https://www.aboutamazon.com/amazon-ergo)
+
+Ergo 是混合专家模型，总参数为 1.1 万亿、每个 token 激活 550 亿参数，并支持 100 万 token 上下文；Amazon 称其已通过 Bedrock 和 Kiro 提供。权重依照 Amazon Ergo Open-Weights License 发布，使用和再分发仍须遵守许可与可接受用途政策。公告中的基准结果包含 Amazon 自测和独立运行的公开榜单数据，其中 Ergo 的 AutomationBench-AA 成绩来自后者。
+
+[AWS 预览用于约束 Agent 操作的 Greenlight](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/)
+
+Greenlight 可根据组织规则和 Agent 执行记录草拟策略，并在动作执行前通过 Agent 外部的确定性检查进行约束。AWS 将其作为预览功能提供给 Kiro、Claude Code 和 Codex 集成，部署区域也有限；策略建议和自动约束效果仍需管理员检查与验证。
+
+[OpenAI 与 AWS 扩大企业 AI 和安全合作](https://openai.com/index/openai-aws-reinvent-2026/)
+
+OpenAI 表示，符合条件的 AWS 客户可通过 Bedrock 上的 Daybreak 使用 GPT-6 Cyber，以及 GPT-6 Sol 和 GPT-6 Luna；双方还计划把 AWS Continuum 的环境证据接入漏洞优先级判断和修复验证。合作包含共同工程支持和面向特定行业合资格客户的云额度，产品访问有资格限制，漏洞分析结果仍需安全团队复核。
 
 
 
