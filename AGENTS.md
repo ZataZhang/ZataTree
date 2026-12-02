@@ -166,6 +166,10 @@ hugo --gc --minify --baseURL "https://www.zata.cc/"
 
 ## Theme Configuration
 
+### CI cost review
+
+When CI slows down, compare the README index check and the Hugo build separately in the Actions log. For a slow build, run the same production build locally with `--templateMetrics` to locate expensive templates. Preserve the index check and rendered output when removing duplicate work. Record comparable timings before proposing a higher time limit.
+
 ### Key Settings in hugo.yaml
 - **Theme**: hugo-theme-stack
 - **Base URL**: www.zata.cc  
