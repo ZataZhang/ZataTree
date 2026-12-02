@@ -2,7 +2,7 @@
 title: "Clash 使用教程：系统代理、TUN 虚拟网卡与分流规则"
 description: "解释系统代理、TUN 虚拟网卡与规则分流，并介绍 Clash Verge Rev 全局扩展脚本，以及让 GitHub 走新加坡节点的配置示例。"
 date: 2025-03-06T10:51:58+08:00
-lastmod: 2026-11-17
+lastmod: 2026-11-20
 image: images/index/index.png
 # image: images/index/index.png
 categories:
@@ -169,6 +169,84 @@ Mihomo 的 TUN 由自动路由、排除网段等配置决定实际覆盖范围�
 - **TUN 已开，网站仍然直连**：查看 Clash 日志中的命中规则。如果是 `DIRECT`，这是规则分流的结果；需要调整配置规则或代理策略，而不是重新安装虚拟网卡。
 - **TUN 无法启动或开启后网络异常**：检查客户端提示的服务/管理员权限、核心是否支持 TUN，以及是否有其他 VPN、虚拟网卡或重叠网段。Clash Verge Rev 的 Windows FAQ 也把多网卡或网段冲突列为 TUN 网络异常的排查方向。[Windows 常见问题](https://github.com/clash-verge-rev/clash-verge-rev.github.io/blob/main/docs/faq/windows.md)
 - **关闭 TUN 后网络仍异常**：回到客户端关闭 TUN，并检查操作系统代理是否仍处于开启状态。排查时先只启用一种接入方式，确认网络恢复后再按需要切换。
+- **开启 TUN 后 SSH 连不上服务器**：见下一节。
+
+##### 开启 TUN 后 SSH 连不上服务器
+
+典型现象：关闭 TUN 时 SSH 正常；开启 TUN 后，`nc -vz 服务器IP 22` 显示端口可达，`ssh` 却立刻报错：
+
+```text
+kex_exchange_identification: Connection closed by remote host
+```
+
+这个报错看起来像服务器拒绝了连接，实际断开连接的是代理节点：
+
+1. TUN 接管了发往服务器 22 端口的流量，TCP 握手由本机的 Clash 内核完成。所以 `nc` 显示“端口可达”，只能说明连上了本机的 Clash，不能证明连上了服务器。
+2. 这条连接没有命中直连规则，按规则被转给了代理节点。
+3. 很多代理节点会屏蔽 22 端口出站，防止被拿去扫描或暴力破解 SSH。节点连不上目标，Clash 就关闭本地连接。
+4. SSH 客户端还没收到服务器的版本标识，连接就断了，于是报 `Connection closed by remote host`。
+
+我实测过一份有 61 个节点的订阅：关闭 TUN，用 `ProxyCommand` 让 SSH 经 Clash 逐个节点连同一台服务器。结果只有 12 个节点能连上，其余 49 个都在约 0.5 秒内断开，报错和上面完全一样。
+
+**验证**：开着 TUN 再执行一次 `ssh`，在 Clash 的“连接”或“日志”页面找到目标 IP 的 22 端口连接，看它命中了哪条规则、走了哪个节点。如果走的是代理节点，基本就能确认是这个原因。
+
+##### 解决方法一：让 SSH 直连
+
+不必关闭 TUN。可以在上面的全局扩展脚本里，把下面的规则插到规则数组最前面（`203.0.113.10` 为示例地址，换成自己的服务器 IP）：
+
+```js
+const sshDirectRules = [
+  "IP-CIDR,203.0.113.10/32,DIRECT,no-resolve", // 只让指定服务器直连
+  "DST-PORT,22,DIRECT",                         // 或让所有 22 端口的 SSH 直连
+];
+```
+
+##### 解决方法二：直连太慢时，给 SSH 单独建一个节点组
+
+直连不一定快。从国内直连海外服务器，走的是运营商的公共国际出口，高峰时段可能只有十几 KB/s。SSH 命令行还能用，但经 SSH 隧道打开网页控制台就会长时间白屏，因为一个控制台首页就可能有 1MB。代理节点通常走专线或优化过的线路，经节点绕一圈反而快得多。我实测：直连约 5–20 KB/s，放行 22 端口的新加坡、香港节点有 450–650 KB/s。
+
+做法是给这台服务器建一个独立的手动选择组，只在这个组里选放行 22 端口的节点。这样不影响主代理组的选择。
+
+```js
+const sshRules = [
+  "IP-CIDR,203.0.113.10/32,SSH-Server,no-resolve",
+];
+
+function main(config) {
+  config["proxy-groups"] = config["proxy-groups"] || [];
+
+  if (!config["proxy-groups"].some(group => group.name === "SSH-Server")) {
+    config["proxy-groups"].push({
+      name: "SSH-Server",
+      type: "select",
+      "include-all": true,
+      proxies: ["DIRECT"],
+    });
+  }
+
+  config.rules = [...sshRules, ...(config.rules || [])];
+  return config;
+}
+```
+
+已经有全局扩展脚本的话，把这里的组和规则合并进原来的 `main`，不要再写一个新的 `main`。
+
+规则会把去往这台服务器的连接交给 `SSH-Server` 组，组里选了哪个节点，就走哪个节点；去往其他地址的连接不受影响。没开 TUN 时，SSH 不会自动进入 Clash，要用 `ProxyCommand` 交给 Clash 的混合端口（Clash Verge Rev 默认是 `7897`）：
+
+```bash
+ssh -o ProxyCommand="nc -X connect -x 127.0.0.1:7897 %h %p" root@203.0.113.10
+```
+
+经 SSH 隧道访问服务器上只监听本机端口的服务时，同样加上这个 `ProxyCommand`：
+
+```bash
+ssh -fNT -o ProxyCommand="nc -X connect -x 127.0.0.1:7897 %h %p" \
+  -L 127.0.0.1:8200:127.0.0.1:8200 root@203.0.113.10
+```
+
+**注意：不要对生产服务器批量测试节点**。有的云服务器安全软件（例如腾讯云主机安全）会把短时间内反复发起 SSH 连接的来源 IP 当成暴力破解，自动封禁。我逐个节点测速时，就有一个节点的出口 IP 被封了，之后经这个节点的连接也是同样的 `Connection closed`。选节点时先挑一两个延迟低、离服务器近的试；如果确实要批量测，拿一台测试机来测，或者测前把节点出口加进安全软件的白名单。
+
+如果服务器只能经代理访问，又找不到放行 22 端口的节点，可以把 SSH 改到其他端口。
 
 #### 旧版 Clash for Windows：开启系统代理
 

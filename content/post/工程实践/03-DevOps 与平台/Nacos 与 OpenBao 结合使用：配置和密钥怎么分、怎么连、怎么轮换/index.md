@@ -2,7 +2,7 @@
 title: Nacos 与 OpenBao 结合使用：配置和密钥怎么分、怎么连、怎么轮换
 description: Nacos 管普通配置，OpenBao 管密码和密钥。结合 Agent 与 Dokploy 两种接入方式，说明启动顺序、变更与轮换，以及生产迁移中的值保真、Compose 转义、持久化网络、恢复演练和凭据交付。
 date: 2026-11-20T18:00:00+08:00
-lastmod: 2026-11-26
+lastmod: 2026-12-02
 slug: nacos-openbao-together
 image: images/index/index.svg
 categories:
@@ -273,6 +273,26 @@ NACOS_USERNAME=project-a-reader
 这里需要单独维护 Provider 身份的权限、来源限制和到期时间。AppRole 用于签发 token，不代表 Provider 已经具备 AppRole 自动登录与续期能力。Nacos 的密钥引用也需要消费者解析，不能仅凭 `_ref` 字段命名就自动生效。
 
 在核对过的 Dokploy v0.31.0 中，平台生成环境文件时会处理引号、反斜杠和部分美元符号。升级前后都要沿真实发布链路检查最终值，不能照搬别的 dotenv 写法。[环境文件生成源码](https://github.com/Dokploy/dokploy/blob/v0.31.0/packages/server/src/utils/docker/utils.ts)
+
+### 5. 团队开发用个人身份，部署用应用身份
+
+开发者通常只需要一份精简的本机配置。它记录 Nacos 的地址、命名空间、分组和 Data ID，以及 OpenBao 的地址和本地 token 文件路径。开发者先用个人身份登录 OpenBao，启动器再读取开发密钥并注入后端进程。以应用名 `project-a` 为例，可以约定以下 KV v2 路径：
+
+| 使用场景 | `kv` 挂载下的示例路径 | 读取方 |
+| --- | --- | --- |
+| 本地开发 | `dev/project-a/runtime`、`dev/project-a/nacos` | 开发启动器，用个人 token 只读访问 |
+| 测试部署 | `test/project-a/runtime`、`test/project-a/nacos` | 测试环境的部署身份 |
+| 生产部署 | `prod/project-a/runtime`、`prod/project-a/nacos` | 生产环境的部署身份 |
+
+三个环境可以统一用 `runtime` 保存运行时密钥，用 `nacos` 保存 Nacos 的只读密码。启动器或部署平台把 `nacos` 文档中的 `password` 注入为 `NACOS_PASSWORD`。这样，Nacos 侧更换了只读密码后，只需更新 OpenBao 中对应的 `nacos` 文档。KV v2 的策略路径会带上 `data/`，例如本地开发身份读取 `kv/data/dev/project-a/runtime` 和 `kv/data/dev/project-a/nacos`。启动器决定读哪个路径，token 决定能否读取。如果同一个身份有两条路径的读取权限，拆路径本身不会缩小这个身份能看到的范围。
+
+以 FreshAI 的开发启动器改动为例，配置 `BAO_ADDR` 就会加载运行时 API Key，无需先启用 Nacos。配置了 `NACOS_SERVER_ADDR` 时，应用读取 Nacos 共享配置。启动环境已提供非空 `NACOS_PASSWORD` 时可以直接使用，否则启动器从 OpenBao 的专用路径取密码。缺少必要凭据会在启动阶段报错。测试和生产的部署平台仍按各环境的引用注入。
+
+迁移时先创建开发环境的 `nacos` 文档并授予开发身份只读权限，再更新启动器。新启动器优先读专用路径，遇到路径不存在或尚未授权时兼容读取旧 `runtime` 文档里的 `NACOS_PASSWORD`。等使用旧启动器的人完成升级，再移除旧字段。验证时用开发者 token 读取新路径，并让应用实际加载一项 Nacos 配置，分别确认授权和启动链路。
+
+模型调用是一个具体例子。Nacos 可以存默认模型以及 Provider 使用的密钥变量名，例如 `api_key_env = "MODEL_API_KEY"`。OpenBao 的运行时文档提供 `MODEL_API_KEY` 对应的值。确认能从 OpenBao 读取后，再清理本机 dotenv 里的重复项，并在干净的进程环境里验证一次。否则旧 shell 变量可能优先生效，让验证看起来通过。
+
+配置写进中心也只完成了发布。以用于前端品牌的 `DEPLOY_ENV` 为例，如果前端启动器只读取本机环境，Nacos 中同名字段不会自动传到前端。删本地覆盖前，应分别核对后端、前端和后台任务各自从哪里读，重启对应进程后再验证生效结果。
 
 ## 六、变化怎么传递
 

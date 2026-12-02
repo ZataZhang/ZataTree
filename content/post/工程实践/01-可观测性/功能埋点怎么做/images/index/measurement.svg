@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="150" viewBox="0 0 576 150" role="img">
+<title>一次导出里的两种计数单位</title><rect width="576" height="150" rx="12" fill="#0b1220"/>
+<text x="24" y="35" fill="#f8fafc" font-family="sans-serif" font-size="19" font-weight="bold">一次导出里的两种计数单位</text>
+<rect x="23" y="58" width="93" height="66" rx="8" fill="#16243a" stroke="#93c5fd"/>
+<text x="69.5" y="84" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#f8fafc">看到入口</text>
+<text x="69.5" y="107" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#93c5fd">用户</text>
+<path d="M119 91h12m-4-4 4 4-4 4" fill="none" stroke="#93a9c9" stroke-width="1.5"/>
+<rect x="135" y="58" width="93" height="66" rx="8" fill="#16243a" stroke="#93c5fd"/>
+<text x="181.5" y="84" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#f8fafc">确认提交</text>
+<text x="181.5" y="107" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#93c5fd">用户</text>
+<path d="M231 91h12m-4-4 4 4-4 4" fill="none" stroke="#93a9c9" stroke-width="1.5"/>
+<rect x="247" y="58" width="93" height="66" rx="8" fill="#16243a" stroke="#5eead4"/>
+<text x="293.5" y="84" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#f8fafc">任务受理</text>
+<text x="293.5" y="107" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5eead4">任务</text>
+<path d="M343 91h12m-4-4 4 4-4 4" fill="none" stroke="#93a9c9" stroke-width="1.5"/>
+<rect x="359" y="58" width="93" height="66" rx="8" fill="#16243a" stroke="#5eead4"/>
+<text x="405.5" y="84" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#f8fafc">产出文件</text>
+<text x="405.5" y="107" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5eead4">任务</text>
+<path d="M455 91h12m-4-4 4 4-4 4" fill="none" stroke="#93a9c9" stroke-width="1.5"/>
+<rect x="471" y="58" width="93" height="66" rx="8" fill="#16243a" stroke="#5eead4"/>
+<text x="517.5" y="84" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#f8fafc">请求文件</text>
+<text x="517.5" y="107" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5eead4">任务</text>
+</svg>

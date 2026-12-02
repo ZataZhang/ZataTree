@@ -301,12 +301,13 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [Refine: 当 API 即界面，CRUD 不再是体力活](content/post/Web%20开发/04-前端与跨端/refine-meta-framework/)
 - [聊天附件的发送前预览](content/post/Web%20开发/04-前端与跨端/聊天附件的发送前预览/)
 
-## 工程实践 (22)
+## 工程实践 (23)
 
 ### 01-可观测性
 
 - [LogQL 查询语言详解：先选流，再过滤，最后才解析](content/post/工程实践/01-可观测性/LogQL查询语言详解/)
 - [云原生可观测性：从"监控"到"洞察"的进化之路](content/post/工程实践/01-可观测性/云原生可观测性-从监控到洞察的进化之路/)
+- [功能埋点怎么做：从一个导出按钮到可信的产品指标](content/post/工程实践/01-可观测性/功能埋点怎么做/)
 - [项目中日志的使用教程](content/post/工程实践/01-可观测性/项目中日志的使用教程/)
 
 ### 02-流程与规范
@@ -703,7 +704,11 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [生活中的方法](content/post/通识与生活/03-生活与个人/生活中的收获量化方法/)
 - [给Zata的公司取一个名字](content/post/通识与生活/03-生活与个人/给Zata的公司取一个名字/)
 
-## 阅读笔记 (3)
+## 阅读笔记 (4)
+
+### 01-论文精读
+
+- [Context Language Models：让模型编辑自己的上下文](content/post/阅读笔记/01-论文精读/Context%20Language%20Models：让模型编辑自己的上下文/)
 
 - [瑞金医院拉曼无创血糖论文](content/post/阅读笔记/RuijinHospitalandNearviewTechnologyLaunchRamanSpectroscopyforNon-InvasiveBloodGlucoseMonitoring_NatureMetabolism/)
 - [《大语言模型》读书笔记（赵鑫）](content/post/阅读笔记/大语言模型-赵鑫/)

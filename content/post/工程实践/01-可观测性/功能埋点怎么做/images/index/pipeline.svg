@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="195" viewBox="0 0 576 195" role="img">
+  <title>浏览器、API 和 Worker 分别记录各自观察到的事实</title>
+  <rect width="576" height="195" rx="12" fill="#0b1220"/>
+  <g fill="none" stroke="#93a9c9" stroke-width="1.5">
+    <path d="M285 45h40v52h35 M285 97h75 M285 149h40V97 M355 92l5 5-5 5"/>
+  </g>
+  <g fill="#16243a" stroke="#93c5fd">
+    <rect x="22" y="25" width="263" height="40" rx="8"/>
+    <rect x="22" y="77" width="263" height="40" rx="8"/>
+    <rect x="22" y="129" width="263" height="40" rx="8"/>
+    <rect x="366" y="63" width="188" height="68" rx="8"/>
+  </g>
+  <g font-family="sans-serif" font-size="15" fill="#f8fafc">
+    <text x="38" y="51">浏览器 · 曝光、提交</text>
+    <text x="38" y="103">API · 任务受理</text>
+    <text x="38" y="155">Worker · 任务终态</text>
+    <text x="460" y="91" text-anchor="middle">采集端与仓库</text>
+    <text x="460" y="114" text-anchor="middle" fill="#93c5fd" font-size="13">校验 · 关联 · 去重</text>
+  </g>
+</svg>

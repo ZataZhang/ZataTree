@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="184" viewBox="0 0 640 184" role="img">
+<title>PostHog 会话回放激活口径</title>
+<rect width="640" height="184" rx="14" fill="#0b1220"/>
+<style>
+text {font-family:sans-serif;fill:#f8fafc;font-size:18px}
+.heading {font-size:23px;font-weight:bold}
+.small {font-size:15px;fill:#b9cce3}
+.box {fill:#16243a;stroke:#93c5fd}
+.line {stroke:#93c5fd;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#93c5fd"/></marker></defs>
+<text class="heading" x="24" y="38">PostHog 会话回放激活口径</text>
+
+<rect class="box" x="24" y="64" width="155" height="95" rx="8"/>
+<rect class="box" x="213" y="64" width="221" height="95" rx="8"/>
+<rect class="box" x="468" y="64" width="148" height="95" rx="8"/>
+<path class="line" d="M180 111h28"/>
+<path class="line" d="M435 111h28"/>
+<text x="101" y="106" text-anchor="middle">组织开始使用</text>
+<text class="small" x="101" y="132" text-anchor="middle">以组织为单位</text>
+<text class="small" x="323" y="89" text-anchor="middle">14 天内同时满足</text>
+<text x="323" y="115" text-anchor="middle">分析 ≥ 5 条回放</text>
+<text x="323" y="140" text-anchor="middle">修改筛选 ≥ 1 次</text>
+<text x="542" y="106" text-anchor="middle">观察后续使用</text>
+<text class="small" x="542" y="132" text-anchor="middle">约三个月后</text>
+
+</svg>

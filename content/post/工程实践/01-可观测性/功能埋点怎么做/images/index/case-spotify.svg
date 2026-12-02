@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="202" viewBox="0 0 640 202" role="img">
+<title>Spotify 事件平台迁移中的两条输入路径</title>
+<rect width="640" height="202" rx="14" fill="#0b1220"/>
+<style>
+text {font-family:sans-serif;fill:#f8fafc;font-size:18px}
+.heading {font-size:23px;font-weight:bold}
+.small {font-size:15px;fill:#b9cce3}
+.box {fill:#16243a;stroke:#93c5fd}
+.line {stroke:#93c5fd;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#93c5fd"/></marker></defs>
+<text class="heading" x="24" y="38">Spotify 事件平台迁移中的两条输入路径</text>
+
+<rect class="box" x="24" y="64" width="123" height="45" rx="8"/>
+<rect class="box" x="181" y="64" width="123" height="45" rx="8"/>
+<rect class="box" x="338" y="64" width="123" height="45" rx="8"/>
+<rect class="box" x="24" y="134" width="123" height="45" rx="8"/>
+<rect class="box" x="495" y="91" width="121" height="61" rx="8"/>
+<path class="line" d="M148 86.5h28"/><path class="line" d="M305 86.5h28"/>
+<path class="line" d="M462 86.5h15v23h13"/>
+<path class="line" d="M148 156.5h329v-23h13"/>
+<text x="86" y="93" text-anchor="middle">旧客户端</text>
+<text x="242" y="93" text-anchor="middle">旧事件管道</text>
+<text x="400" y="93" text-anchor="middle">转换旧数据</text>
+<text x="86" y="163" text-anchor="middle">新 SDK</text>
+<text x="555" y="129" text-anchor="middle">新事件管道</text>
+
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="242" viewBox="0 0 640 242" role="img">
+<title>Booking.com 同一实验的两种样本分布</title>
+<rect width="640" height="242" rx="14" fill="#0b1220"/>
+<style>
+text {font-family:sans-serif;fill:#f8fafc;font-size:18px}
+.heading {font-size:23px;font-weight:bold}
+.small {font-size:15px;fill:#b9cce3}
+.box {fill:#16243a;stroke:#93c5fd}
+.line {stroke:#93c5fd;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#93c5fd"/></marker></defs>
+<text class="heading" x="24" y="38">Booking.com 同一实验的两种样本分布</text>
+
+<text class="small" x="24" y="73">实验访客 · 共 62,761</text>
+<rect x="24" y="84" width="592" height="31" rx="4" fill="#78b8ff"/>
+<path d="M318 84H612Q616 84 616 88V111Q616 115 612 115H318Z" fill="#63dbc2"/>
+<text x="38" y="106" style="fill:#0b1220">49.66%</text>
+<text x="602" y="106" text-anchor="end" style="fill:#0b1220">50.34%</text>
+<text class="small" x="24" y="145">目标服务请求 · 共 164</text>
+<rect x="24" y="156" width="592" height="31" rx="4" fill="#78b8ff"/>
+<path d="M103.4 156H612Q616 156 616 160V183Q616 187 612 187H103.4Z" fill="#63dbc2"/>
+<text x="30" y="178" style="fill:#0b1220;font-size:16px">13.41%</text>
+<text x="602" y="178" text-anchor="end" style="fill:#0b1220">86.59%</text>
+<rect x="24" y="210" width="13" height="13" rx="2" fill="#78b8ff"/><text class="small" x="44" y="222">对照组</text>
+<rect x="118" y="210" width="13" height="13" rx="2" fill="#63dbc2"/><text class="small" x="138" y="222">实验组</text>
+
+</svg>
