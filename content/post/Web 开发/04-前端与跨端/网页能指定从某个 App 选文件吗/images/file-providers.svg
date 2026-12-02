@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="294" viewBox="0 0 680 294" role="img" aria-labelledby="title desc">
+  <title id="title">iOS 和 Android 向系统选择器提供文件的方式</title>
+  <desc id="desc">iOS 的 File Provider 或公开文稿、Android 的 DocumentsProvider 或共享存储，都能把文件呈现在对应系统的文稿选择器里。</desc>
+  <rect width="680" height="294" rx="22" fill="#eef7f4"/>
+  <g font-family="system-ui, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+    <g fill="#fff" stroke="#a4c8b9" stroke-width="2">
+      <rect x="29" y="29" width="294" height="129" rx="13"/>
+      <rect x="357" y="29" width="294" height="129" rx="13"/>
+      <rect x="158" y="211" width="364" height="54" rx="13"/>
+    </g>
+    <g fill="none" stroke="#38745f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M176 158v23h164v20m-6-6 6 6 6-6M504 158v23H340"/>
+    </g>
+    <g fill="#193d34" font-size="28" font-weight="650">
+      <text x="176" y="65">iOS</text>
+      <text x="504" y="65">Android</text>
+      <text x="340" y="248">系统文件选择器</text>
+    </g>
+    <g fill="#3c6054" font-size="22">
+      <text x="176" y="103">File Provider</text>
+      <text x="504" y="103">DocumentsProvider</text>
+      <text x="176" y="135">或 App 公开的文稿</text>
+      <text x="504" y="135">或共享存储</text>
+    </g>
+  </g>
+</svg>

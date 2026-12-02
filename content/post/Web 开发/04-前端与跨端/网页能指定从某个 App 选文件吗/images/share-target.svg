@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="279" viewBox="0 0 680 279" role="img" aria-labelledby="title desc">
+  <title id="title">系统分享发送 PDF</title>
+  <desc id="desc">来源 App 选择要共享的 PDF，用户在系统分享菜单选中目的地，兼容平台上已安装的 PWA 接收这份文件。</desc>
+  <rect width="680" height="279" rx="22" fill="#faf4e9"/>
+  <g font-family="system-ui, 'PingFang SC', 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+    <g fill="#fff" stroke="#dccaac" stroke-width="2">
+      <rect x="34" y="30" width="612" height="51" rx="12"/>
+      <rect x="34" y="114" width="612" height="51" rx="12"/>
+      <rect x="34" y="198" width="612" height="51" rx="12"/>
+    </g>
+    <g fill="none" stroke="#896331" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M340 90v15m-6-6 6 6 6-6"/>
+      <path d="M340 174v15m-6-6 6 6 6-6"/>
+    </g>
+    <g fill="#523b20" font-size="26" font-weight="650">
+      <text x="340" y="65">原 App 发出一份 PDF</text>
+      <text x="340" y="149">用户在系统分享面板选择目的地</text>
+      <text x="340" y="233">已安装的 Web 应用收到文件</text>
+    </g>
+  </g>
+</svg>

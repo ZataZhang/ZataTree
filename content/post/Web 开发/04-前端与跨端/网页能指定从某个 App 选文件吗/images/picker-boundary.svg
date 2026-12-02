@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="370" viewBox="0 0 680 370" role="img" aria-labelledby="title desc">
+  <title id="title">网页和系统选择器的分工</title>
+  <desc id="desc">网页提示文件类型，用户在系统选择器确认一份文件，浏览器再把它交回网页。</desc>
+  <rect width="680" height="370" rx="22" fill="#f1f5fb"/>
+  <g font-family="system-ui, 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+    <g fill="#fff" stroke="#b8c9e3" stroke-width="2">
+      <rect x="58" y="25" width="564" height="80" rx="13"/>
+      <rect x="58" y="144" width="564" height="80" rx="13"/>
+      <rect x="58" y="263" width="564" height="80" rx="13"/>
+    </g>
+    <g fill="none" stroke="#315886" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M340 116v17m-6-6 6 6 6-6"/>
+      <path d="M340 235v17m-6-6 6 6 6-6"/>
+    </g>
+    <g fill="#192d49" font-size="27" font-weight="650">
+      <text x="84" y="60">网页请求选择文件</text>
+      <text x="84" y="179">用户在选择器确认</text>
+      <text x="84" y="298">浏览器交付选中的文件</text>
+    </g>
+    <g fill="#445a76" font-size="21">
+      <text x="84" y="88">网页可以提示选择 PDF</text>
+      <text x="84" y="207">可见来源由浏览器和系统决定</text>
+      <text x="84" y="326">网页收到 File 对象</text>
+    </g>
+  </g>
+</svg>

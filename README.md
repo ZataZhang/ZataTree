@@ -148,7 +148,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 按 `content/post/` 的实际目录结构生成，括号内为该分类的文章数。**本段由 `python3 tools/readme_index.py` 自动生成，请勿手工编辑** —— 增删文章后重新运行该脚本即可。
 
 <!-- BEGIN:CONTENT-INDEX -->
-## Agent 工程 (54)
+## Agent 工程 (55)
 
 ### 01-入门与全景
 
@@ -187,6 +187,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [SWE-bench 详解：任务、评分与榜单解读](content/post/Agent%20工程/03-工程化实践/SWE-bench%20详解：任务、评分与榜单解读/)
 - [ai返回数据的格式不稳定，存在解析错误的问题](content/post/Agent%20工程/03-工程化实践/ai返回数据的格式不稳定，存在解析错误的问题/)
 - [一个 Markdown 文件吃遍各家 Agent：SKILL.md 格式详解与协议演变](content/post/Agent%20工程/03-工程化实践/一个%20Markdown%20文件吃遍各家%20Agent：SKILL.md%20格式详解与协议演变/)
+- [多轮 Agent 后训练：模型怎样学会下一步](content/post/Agent%20工程/03-工程化实践/多轮%20Agent%20后训练：模型怎样学会下一步/)
 - [数字员工如何上岗：从 GitHub 仓库值班说起](content/post/Agent%20工程/03-工程化实践/数字员工如何上岗/)
 - [数据库初始化与迁移：从创建那一刻就要钉死的三件事](content/post/Agent%20工程/03-工程化实践/数据库初始化与迁移：从创建那一刻就要钉死的三件事/)
 - [相同LLM不同提示词的对比](content/post/Agent%20工程/03-工程化实践/相同LLM不同提示词的对比/)
@@ -269,7 +270,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [下拉框里显示 _all：Base UI 与 Radix Select 的一个行为差异](content/post/Vibe%20Coding/02-实战与调试/Base%20UI%20Select%20显示%20_all%20的坑/)
 - [用 AI 打造惊艳前端：从 Vibe Coding 到实战的艺术指南](content/post/Vibe%20Coding/02-实战与调试/art-of-ai-frontend-design/)
 
-## Web 开发 (18)
+## Web 开发 (19)
 
 ### 01-FastAPI
 
@@ -299,6 +300,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [React框架使用教程](content/post/Web%20开发/04-前端与跨端/React框架使用教程/)
 - [flutter_tutorial](content/post/Web%20开发/04-前端与跨端/flutter_tutorial/)
 - [Refine: 当 API 即界面，CRUD 不再是体力活](content/post/Web%20开发/04-前端与跨端/refine-meta-framework/)
+- [网页能指定从某个 App 选文件吗？](content/post/Web%20开发/04-前端与跨端/网页能指定从某个%20App%20选文件吗/)
 - [聊天附件的发送前预览](content/post/Web%20开发/04-前端与跨端/聊天附件的发送前预览/)
 
 ## 工程实践 (23)
