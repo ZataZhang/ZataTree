@@ -26,7 +26,7 @@ Ai2 发布 4B 参数的 DR-Tulu2-4B 和 DR-Anything：研究者可从文档集�
 
 [Amazon 发布面向编程与 Agent 工作流的开放权重模型 Ergo](https://www.aboutamazon.com/amazon-ergo)
 
-Ergo 是混合专家模型，总参数为 1.1 万亿、每个 token 激活 550 亿参数，并支持 100 万 token 上下文；Amazon 称其已通过 Bedrock 和 Kiro 提供。权重依照 Amazon Ergo Open-Weights License 发布，使用和再分发仍须遵守许可与可接受用途政策；速度和基准数据来自 Amazon 自测。
+Ergo 是混合专家模型，总参数为 1.1 万亿、每个 token 激活 550 亿参数，并支持 100 万 token 上下文；Amazon 称其已通过 Bedrock 和 Kiro 提供。权重依照 Amazon Ergo Open-Weights License 发布，使用和再分发仍须遵守许可与可接受用途政策。公告中的基准结果包含 Amazon 自测和独立运行的公开榜单数据，其中 Ergo 的 AutomationBench-AA 成绩来自后者。
 
 [AWS 预览用于约束 Agent 操作的 Greenlight](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/)
 

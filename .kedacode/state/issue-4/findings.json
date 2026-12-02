@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "issue_number": 4,
+  "last_updated": "2026-12-02T09:58:50+00:00",
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "人审清单与已发布的 Draft PR 不一致",
+      "description": "清单仍写着 PR 尚未创建。更新为 https://github.com/ZataZhang/ZataTree/pull/5 和 Draft 状态，保留实际验证结果、未验证限制、人工决策及关闭条件。Issue 要求仅提交文章改动，而本轮审阅明确要求分支内存在该清单。将差异明确记录在交接中，并将额外文件限定为这一项。",
+      "file": "tasks/evidence/issue-4/human-review-checklist.md",
+      "line": 6,
+      "status": "open",
+      "cycle_reported": 2
+    },
+    {
+      "severity": "medium",
+      "title": "Ergo 摘要将基准结果全部归为 Amazon 自测",
+      "description": "Amazon 原文区分自测与独立运行的公开榜单结果，并明确将 AutomationBench-AA 标为后者。请按原文区分来源，或删去摘要中未引用具体数字的笼统归因。[Amazon Ergo 发布公告](https://www.aboutamazon.com/amazon-ergo)",
+      "file": "content/post/科技月报/科技月报-2026/index.md",
+      "line": 29,
+      "status": "open",
+      "cycle_reported": 2
+    },
+    {
+      "severity": "low",
+      "title": "PR 提交差异的空白检查失败",
+      "description": "用空行代替该行末尾的 Markdown 硬换行空格，并对修复后的 PR 基线与头提交重跑 `git diff --check`。",
+      "file": "tasks/evidence/issue-4/human-review-checklist.md",
+      "line": 5,
+      "status": "open",
+      "cycle_reported": 2
+    }
+  ]
+}
