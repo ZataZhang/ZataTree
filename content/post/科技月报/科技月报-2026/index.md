@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-02
+lastmod: 2026-12-03
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,29 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月2日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月3日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第一周（12月1日—6日）
 
-本周主线：开放权重模型与模拟环境训练推动研究型 Agent 探索能力和可复现性，企业产品则补齐 Agent 的运行边界、模型部署与安全协作；相关评测和安全效果仍需结合真实工作负载验证。
+本周主线：开放权重模型与模拟环境训练推动研究型 Agent 探索，云服务则扩展模型部署、代码风险分析、数据查询和合规审计能力；预览功能、地域限制与实际效果仍需逐项验证。
+
+### 12月2日（周三）
+
+[AWS AI Factories 支持在客户数据中心运行 Claude 与 OpenAI 模型](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
+
+AWS 宣布通过 AI Factories 和 Amazon Bedrock，在客户自己的数据中心提供 Anthropic Claude 与 OpenAI 模型推理，面向有数据主权、安全或监管要求的工作负载。该方案使用专用的托管基础设施和 Bedrock API；具体模型的可用范围因地区而异，仍需核对部署地点与服务条款。
+
+[AWS Ops Agent 的代码变更风险分析正式可用](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/)
+
+该功能结合已连接仓库的代码依赖与应用拓扑，在部署前检查变更对监控告警、IAM 权限和数据流的潜在影响，可通过聊天、Webhook 或自动 PR 分析调用。团队可按分支选择静态分析或更深入的验证测试；它依赖已连接环境提供的上下文，结论仍需结合目标环境复核，且两种分析方式在2027年2月2日后将分别计费。
+
+[Google Cloud 将对话式分析扩展到 Bigtable 与 Firestore](https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud)
+
+Bigtable 和 Firestore 的对话式分析进入公开预览，允许用户用自然语言生成只读查询、查看结果与执行说明，开发者也可通过 API 接入应用。支持范围分别限于 Bigtable Enterprise／Enterprise Plus 和 Firestore Enterprise；生成的查询虽经过语法检查，业务含义与结果仍需使用者核对。
+
+[Google Cloud 开源机密 Agent 合规审计参考实现](https://cloud.google.com/blog/products/identity-security/how-confidential-agents-can-help-you-achieve-continuous-compliance)
+
+Google Cloud 发布 agentic compliance bridge 参考实现，用可信执行环境中的临时匿名化工具、远程证明和审计记录展示敏感数据处理流程。它提供合规检查的技术架构示例，仍需按组织的政策和监管要求配置与审查；开源参考实现本身不等于获得合规认证。
 
 ### 12月1日（周二）
 
