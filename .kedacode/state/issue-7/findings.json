@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "issue_number": 7,
+  "last_updated": "2026-12-03T10:00:34+00:00",
+  "findings": [
+    {
+      "severity": "medium",
+      "title": "人工审阅交接清单中的 PR 状态已过期",
+      "description": "清单写着“Draft PR 尚未由 runner 创建”，但 PR #8 已创建且处于 Draft 状态。按本次审阅交接要求，清单须与最终 PR 一致，并明确 PR URL、状态及远端 CI 尚未验证。",
+      "file": "tasks/evidence/issue-7/human-review-checklist.md",
+      "line": 4,
+      "status": "open",
+      "cycle_reported": 2
+    }
+  ]
+}
