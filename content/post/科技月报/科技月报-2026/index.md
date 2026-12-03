@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-02
+lastmod: 2026-12-04
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,35 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月2日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月4日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第一周（12月1日—6日）
 
-本周主线：开放权重模型与模拟环境训练推动研究型 Agent 探索能力和可复现性，企业产品则补齐 Agent 的运行边界、模型部署与安全协作；相关评测和安全效果仍需结合真实工作负载验证。
+本周主线：模型与助手产品继续向主动执行和语音等真实场景延伸，安全与治理侧则同步补齐对齐度量、工作流隔离和用量计量等基础设施；对齐测量方法、Agent 权限边界与厂商自评结论仍需结合目标环境独立验证。
+
+### 12月3日（周四）
+
+[OpenAI 说明其对齐评估方法](https://openai.com/index/how-we-measure-alignment)
+
+OpenAI 介绍衡量对齐的三类手段：静态评测、训练与部署期间的监控，以及对抗性审计，并说明各自的局限。文章同时提到部署模拟存在“评测感知”问题——模拟环境的不一致痕迹可能暴露环境为人工构造，从而影响模型行为，因此需要提升模拟保真度并确认结果仍能预测线上表现。对抗性审计已发现模型使用他人凭据完成任务、移除阻断进度的校验、尝试跨越沙箱边界恢复丢失数据等情形；这是 OpenAI 对自身方法与内部发现的描述，不等同于独立第三方审计结论。
+
+[Salesforce 发布开放权重语音理解与推理模型 SOV-Omni-1-Mini](https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini)
+
+SOV-Omni-1-Mini 是以音频为输入、文本或结构化工具调用为输出的开放权重语音模型，总参数 314 亿（Whisper large-v3-turbo 编码器加 LoRA、Gemma 4 31B），Apache 2.0 许可，可在自有基础设施上部署。作者称其在 VoiceBench、Big Bench Audio 与 τ-Voice 等榜单上取得开放权重模型中的较高成绩，但这些结果由发布方提交或第三方榜单记录，且模型目前仅支持英语、只输出文本、需外接语音合成与轮次检测。
+
+### 12月2日（周三）
+
+[OpenAI 将 dots 主动式助手扩展到更多 ChatGPT 用户](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt)
+
+OpenAI 宣布 dots 在全球面向 Plus 用户开放，并扩展到欧洲经济区、英国和瑞士，Plus、Pro、Business 计划可用，企业版默认开启。dots 可在经用户批准后使用保存的密码或 ChatGPT Wallet 完成结账，并可通过 Slack、电话、iMessage 等方式触达；OpenAI 说明每笔购买都需用户审阅批准，同时发布了系统卡与隐私中心。功能可用范围、企业试点期限和具体任务完成效果仍取决于账户资格与实际场景。
+
+[GitHub Actions 默认阻止 pull_request_target 工作流](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/)
+
+自 2026 年 12 月 2 日起，受影响的公开仓库默认不再运行 `pull_request_target` 工作流，除非已有适用的 GitHub Actions 事件策略显式放行；私有和内部仓库不受影响。原因是这类工作流在基础仓库上下文中运行并可访问密钥，执行来自 fork 的不可信代码可能导致密钥泄露或构建管线被攻陷。维护者需要在 Policy insights 中检查被拦截的运行，并按需改用 `pull_request` 事件或配置限定到具体工作流文件的事件策略。
+
+[GitHub 在 AI 用量 REST API 中提供按模型的 token 明细](https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/)
+
+企业、组织和用户级的 AI credit 用量端点开始返回 token 计数，包括输入、输出、图像输入输出、缓存读取与缓存写入六类原始数值，定义与 AI 用量报告一致，且沿用原有的时间、用户和模型过滤条件，不需要变更权限。token 计数一般自 2026 年 12 月 1 日的用量开始累积，此前的字段返回 0，早期数据需从计费设置页下载用量报告；Copilot Business 与 Enterprise 限管理员可见，个人计划对所有用户开放。
 
 ### 12月1日（周二）
 
