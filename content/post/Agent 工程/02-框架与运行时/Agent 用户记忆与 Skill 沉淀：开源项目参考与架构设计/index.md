@@ -2,6 +2,7 @@
 title: "Agent 用户记忆与 Skill 沉淀：开源项目参考与架构设计"
 description: "对比 Mem0、Letta、Zep、Graphiti、LangGraph、Agent Skills、OpenHands 与 Voyager，梳理可治理用户记忆和可演进 Skill 的架构设计。"
 date: 2026-08-31T18:00:00+08:00
+lastmod: 2026-12-04T14:36:00+08:00
 weight: 60
 image: images/index/index.svg
 categories:
@@ -25,6 +26,8 @@ draft: false
 3. 如何把这些机制组合成一个面向生产环境的 Agent Harness？
 
 ---
+
+延伸讨论：[Agent 应该边干活边学习吗：记忆写入、后台反思与执行负担]({{< relref "post/Agent 工程/03-工程化实践/Agent 应该边干活边学习吗：记忆写入、后台反思与执行负担/index.md" >}})。那篇文章从一次真实发布失败切入，专门讨论过程内记忆、后台整理与执行负担；本文保留架构总览的定位。
 
 ## 1. 先区分 Memory、Experience 和 Skill
 
