@@ -16,7 +16,7 @@ tags:
 
 ## 第一周（12月1日—6日）
 
-本周主线：Qwen4-35B-A3B 开放权重并支持本地运行，MiniMax M4 则公布了百万 token 上下文下的推理优化；主动式助手与语音能力继续扩展 Agent 的应用场景，云服务同步补齐模型部署、代码风险分析、数据查询和合规审计，安全与治理侧则推进对齐度量、工作流隔离、用量计量与后量子密码迁移；预览功能、地域限制、权限边界与厂商自评结论仍需结合目标环境独立验证。
+本周主线：Qwen4-35B-A3B 开放权重并支持本地运行；主动式助手与语音能力继续扩展 Agent 的应用场景，云服务同步补齐模型部署、代码风险分析、数据查询和合规审计，安全与治理侧则推进对齐度量、工作流隔离、用量计量与后量子密码迁移；预览功能、地域限制、权限边界与厂商自评结论仍需结合目标环境独立验证。
 
 ### 12月4日（周五）
 
@@ -24,9 +24,9 @@ tags:
 
 Qwen4-35B-A3B 是 Qwen4 系列首个开放权重模型，采用 Apache 2.0 许可；主模型约 350 亿参数、每 token 激活约 30 至 38 亿，模型卡另列出约 205 亿 n-gram 嵌入表与 20 亿多 token 预测模块，原生支持 100 万 token 上下文，可输入文本、图像和视频并输出文本。权重提供 BF16、FP8 与 GGUF 等格式，可在本地设备运行，Hugging Face 同步提供 transformers、vLLM、SGLang、llama.cpp 等框架支持。榜单对比由厂商与发布方给出，尚无独立复现；本次发布不含训练数据与训练代码。
 
-[MiniMax 发布原生多模态旗舰模型 M4](https://www.minimax.io/blog/m4)
+[GitHub CLI 2.106.1 为 gh skill 增加 WordPress Studio 支持](https://github.com/cli/cli/releases/tag/v2.106.1)
 
-M4 总参数 2.74 万亿、单 token 激活 660 亿参数，支持百万 token 上下文与原生多模态，已通过 API、M Plan 与 MiniMax Code 提供。其稀疏注意力机制 MSA2 与配套的 MFlashKV 缓存管理用于降低对 HBM 显存的依赖，模型已在华为昇腾 950DT 与阿里平头哥真武 M890 上完成推理部署。MiniMax 称在 100 token/秒输出速度下，950DT 上的 M4 吞吐约为英伟达 GB300 上 Kimi K3.1 的三倍（对比数据引用 SemiAnalysis）；榜单成绩由发布方提交，官方称与最强海外模型仍有差距，权重开放将在完成内部与第三方安全评估后进行。
+GitHub CLI 的 `gh skill` 命令新增对 WordPress Studio 的支持。认证流程现在会报告刷新令牌时遇到的凭据存储错误，并在即将过期的令牌无法刷新时发出警告。
 
 [富士通发布推理架构 Kozuchi PHOTON 与自研 35B A3B 模型](https://global.fujitsu/en-global/pr/news/2026/12/04-02)
 
