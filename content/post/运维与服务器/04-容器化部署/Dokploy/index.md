@@ -2,7 +2,7 @@
 title: Dokploy
 description: "Dokploy 自托管部署与运维教程，涵盖安装、Docker Swarm、应用配置，并梳理 v0.28.1 到 v0.31.0 的功能与安全更新。"
 date: 2026-02-22T15:43:30+08:00
-lastmod: 2026-11-07
+lastmod: 2026-12-04
 image: images/index/index.png
 categories:
     - 运维与服务器
@@ -28,6 +28,8 @@ Dokploy 可以理解为运行在自有服务器上的 Docker 应用交付控制�
 ### 应用代码与发布
 
 应用可以从 Git 仓库或已有 Docker 镜像部署。代码构建可选 Nixpacks、Dockerfile、Buildpacks 或静态站点模式；面板管理环境变量、构建参数、部署触发和发布记录，也能查看构建输出、运行日志及容器状态。Git/Webhook 等自动部署适合把提交或镜像更新接到发布流程里。[应用管理](https://docs.dokploy.com/docs/core/applications) · [构建类型](https://docs.dokploy.com/docs/core/applications/build-type)
+
+生产紧急修复需要单独上线、main 还在开发时，参见 [从生产基线发布 hotfix]({{< relref "../CICD/index.md" >}}#production-hotfix)。其中记录了本次实例中 tag webhook 与实际 clone ref 的区别，以及固定发布 tag 后的后续发版、验证和清理步骤。
 
 ### Compose 项目与数据库
 

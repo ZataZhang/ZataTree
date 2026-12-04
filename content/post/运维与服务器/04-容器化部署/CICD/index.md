@@ -1,7 +1,8 @@
 ---
 title: CICD
-description: ""
+description: "CI/CD 基础与实践：生产基线挑入 hotfix、Dokploy 发布目标核验、回滚与分支清理。"
 date: 2026-02-25T09:52:08+08:00
+lastmod: 2026-12-04
 image: images/index/index.png
 categories:
     - 运维与服务器
@@ -101,6 +102,112 @@ jobs:
 
 
 # 使用与配置
+
+## main 还在开发，怎样只把修复发布到生产 {#production-hotfix}
+
+2026-12-04 的一次实际发布遇到了这个问题：生产运行 `v1.0.24`，修复已经通过 PR 合并进 main，但 main 上还有尚未准备上线的功能。直接给 main 打新标签，会把这些功能一起发布。
+
+这次采用的路径是：从实际生产版本建立临时 hotfix 分支，只挑入修复，在这个基线上重新验证，再以 `v1.0.25` 发布。main 继续开发；生产获得修复；两个版本之间没有新增数据库迁移。下文的版本号来自这次案例，命令中的仓库路径、remote 和提交占位符需替换。
+
+![生产基线建立 hotfix，main 保持独立开发](images/index/hotfix-release.svg)
+
+图中 main 与 hotfix 各有一份语义相同的修复；cherry-pick 会产生新的提交 SHA。生产发布指向 hotfix 的 tag。
+
+### 先确定生产基线，再挑修复
+
+本地最新 tag 不一定就是线上版本。先核对部署记录、服务器检出的 commit，以及运行容器对应的镜像或构建版本。只有仓库检出更新了、容器却没有重建时，仍不能说新版本已经上线。
+
+确认生产基线后，用独立 worktree 承接 hotfix，避免切换正在开发的目录：
+
+```bash
+# 以下假定 origin 是实际发布仓库；先核对 remote。
+git fetch origin --prune --tags
+git worktree add -b hotfix/tool-call ../app-hotfix v1.0.24
+
+# 把 FIX_COMMIT_SHA 替换为已审查的修复提交。
+git -C ../app-hotfix cherry-pick -x FIX_COMMIT_SHA
+
+git -C ../app-hotfix log --oneline v1.0.24..HEAD
+git -C ../app-hotfix diff --stat v1.0.24 HEAD
+git -C ../app-hotfix diff v1.0.24 HEAD -- alembic/versions/
+```
+
+`cherry-pick` 把选定提交的改动应用到当前基线上，不会把 main 的完整历史合过来；`-x` 留下原提交来源。若修复来自普通 merge commit，要先确认应挑哪个提交或哪个主线父节点，不能直接套用单提交示例。[Git cherry-pick 文档](https://git-scm.com/docs/git-cherry-pick)
+
+**在 main 上通过测试，不代表在生产基线上也通过。** 修复可能依赖 main 新增的 helper、配置字段或数据库结构。没有 Git 冲突也要重新运行项目门禁、相关回归测试和可行的真实入口验证。若依赖过多，优先做最小 backport；不要为了让 cherry-pick 成功，把整批未发布功能一起带入。
+
+此次生产基线的常规测试和相关回归测试均通过，发布后又通过生产容器中的实际模型适配器，验证了两个 Azure 模型的同步和流式工具调用。这个证据覆盖服务端与上游调用，尚未覆盖 WorkBuddy 界面的完整用户流程。
+
+### Dokploy：触发部署与选择代码是两件事
+
+本次部署实例中，Compose 配置是 `triggerType=tag`、`branch=main`。检查实例内实际运行的源码发现：
+
+- **Webhook。** `pages/api/deploy/github.js` 收到 tag push 后创建部署任务。
+- **代码检出。** `cloneGithubRepository` 使用配置中的 `branch` 执行 `git clone --branch ...`，任务没有自动把该字段改成 webhook 中的 tag。
+
+因此，推送 `v1.0.25` 可以触发部署，却仍可能构建 main。这是本次实例的实测行为，不能推广成所有 Dokploy 版本、Git 来源和部署方式的统一规则；升级或换部署方式后，要重新核对。[Dokploy 自动部署说明](https://docs.dokploy.com/docs/core/auto-deploy)介绍了 webhook/API 触发入口，具体检出哪个 ref 仍应看配置、源码和构建日志。
+
+这次发布按以下顺序完成：
+
+1. **准备发布提交。** 在生产基线上挑入修复，完成审查和验证，确认新 tag 名没有被占用。
+2. **固定构建目标。** 将生产 Compose 的 `branch` 从 `main` 改为待发布的 `v1.0.25`；这是 Git clone 的 ref 字段，本次实例验证可填写 tag。记录原配置和回滚目标。
+3. **推送发布 tag。** 确认没有并行的手动部署、定时部署或其他 tag push，再推送标签触发构建。在 tag 尚未推送的短暂窗口里，不要启动部署。
+4. **核对实际产物。** 构建日志、检出 SHA、容器版本必须与 hotfix 提交对应；只看到任务名写着新 tag 不够。
+
+```bash
+# 在 hotfix worktree 中创建标签；这一步先只创建本地 tag。
+git tag -a v1.0.25 -m 'v1.0.25: tool-call compatibility hotfix (no database migration)'
+git rev-parse HEAD
+git rev-parse 'v1.0.25^{}'
+
+# 两个 SHA 应一致。确认面板构建目标已固定到此 tag 后再推送。
+# 此命令在本案例中会触发生产部署。
+git push origin refs/tags/v1.0.25
+```
+
+如果平台明确支持按 webhook commit SHA 构建，也可以直接绑定那个不可变提交；使用镜像部署时，应记录并绑定镜像 digest。共同要求是：生产实际运行的内容能追溯到本次验过的代码和产物。
+
+### 固定 tag 后，下一次发布也要更新目标
+
+此次发布后，生产保留 `branch=v1.0.25`。这样 hotfix 分支删除后仍可按 tag 重建；但以后只推 `v1.0.26`，也可能再次构建旧的 `v1.0.25`。
+
+下一次 main 正式发版时，应先验证拟发布提交，再创建对应 tag，更新生产构建目标并触发部署。不要为了恢复原来“推 tag 即上线”的习惯，提前把生产目标改回仍在开发的 main。
+
+还要检查同一 tag 是否同时触发多条部署链路。本次新标签又触发了一条已弃用的 GitHub Actions 部署工作流，它还在排队、没有执行；取消这次旧任务后，由 Dokploy 完成发布。长期应核对并清理废弃入口，避免离线 runner 恢复后执行陈旧任务。正式停用共享工作流前，需要确认没有其他环境依赖它。
+
+### 上线验证与回滚分别看什么
+
+| 检查层级 | 能证明的内容 | 不能单独证明的内容 |
+| --- | --- | --- |
+| 部署任务成功 | 构建和启动流程结束 | 用户问题已解决 |
+| 容器健康、HTTP 200 | 进程与入口基本可用 | 失败的业务路径已恢复 |
+| 真实业务调用 | 测试覆盖的调用路径可用 | 未执行的 UI 或客户端流程可用 |
+
+此次发布把容器健康、公网入口、实际模型调用分别验证。回滚目标保留为 `v1.0.24`；需要回滚时，把构建目标改回这个 tag 并重新部署，或切换到已保留的旧镜像。
+
+“保留 tag”不等于“能复现旧镜像”。如果重新构建会下载浮动依赖、拉取已变化的基础镜像，结果仍可能不同。应尽量保留已运行过的不可变镜像、部署配置和必要的恢复材料。本次没有数据库迁移；有 schema 或数据迁移时，还必须判断旧代码是否兼容新数据库，不能只回退容器。
+
+### hotfix 分支什么时候可以删
+
+发布验证通过、修复已经进入 main、发布 tag 和回滚产物已经保留后，就可以清理临时分支，不必等 main 下一次正式发布。若修复先发生在 hotfix，则应先把修复同步回 main；已经从 main 挑出的修复无需再把 hotfix 整分支合回去。
+
+```bash
+# 从原仓库目录执行，先确认 worktree 干净、发布 tag 指向正确提交。
+git -C ../app-hotfix status --short
+git rev-parse 'v1.0.25^{}'
+git -C ../app-hotfix rev-parse HEAD
+
+# 核对发布记录、main 中的原修复及实际产物之后再清理。
+git worktree remove ../app-hotfix
+git branch -d hotfix/tool-call
+git push origin --delete hotfix/tool-call
+```
+
+cherry-pick 的新提交可能没有按祖先关系合并到 main，因此 `git branch -d` 可能拒绝删除。此时核对 tag 是否保留该提交、原修复是否确实在 main，以及 worktree 是否干净；确认后才针对这一条分支使用 `git branch -D`，不要批量强删。`git worktree remove` 的使用边界见 [Git worktree 文档](https://git-scm.com/docs/git-worktree)。
+
+对只有一条生产线的小团队，这套临时 hotfix 流程通常已经够用。需要同时维护多个生产版本时，再考虑长期 release 分支；分支越多，补丁同步和验证成本也越高。
+
+
 
 
 ## 🚀 技巧分享：利用阿里云容器镜像服务解决 GitHub 镜像国内下载慢的问题
