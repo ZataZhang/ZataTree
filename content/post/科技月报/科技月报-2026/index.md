@@ -16,7 +16,7 @@ tags:
 
 ## 第一周（12月1日—6日）
 
-本周主线：模型与助手产品继续向主动执行和语音等真实场景延伸，安全与治理侧则同步补齐对齐度量、工作流隔离和用量计量等基础设施；对齐测量方法、Agent 权限边界与厂商自评结论仍需结合目标环境独立验证。
+本周主线：开放权重模型、主动式助手与语音能力继续扩展 Agent 的应用场景，云服务同步补齐模型部署、代码风险分析、数据查询和合规审计，安全与治理侧则推进对齐度量、工作流隔离和用量计量；预览功能、地域限制、权限边界与厂商自评结论仍需结合目标环境独立验证。
 
 ### 12月3日（周四）
 
@@ -41,6 +41,22 @@ OpenAI 宣布 dots 在全球面向 Plus 用户开放，并扩展到欧洲经济�
 [GitHub 在 AI 用量 REST API 中提供按模型的 token 明细](https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/)
 
 企业、组织和用户级的 AI credit 用量端点开始返回 token 计数，包括输入、输出、图像输入输出、缓存读取与缓存写入六类原始数值，定义与 AI 用量报告一致，且沿用原有的时间、用户和模型过滤条件，不需要变更权限。token 计数一般自 2026 年 12 月 1 日的用量开始累积，此前的字段返回 0，早期数据需从计费设置页下载用量报告；Copilot Business 与 Enterprise 限管理员可见，个人计划对所有用户开放。
+
+[AWS AI Factories 支持在客户数据中心运行 Claude 与 OpenAI 模型](https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/)
+
+AWS 宣布通过 AI Factories 和 Amazon Bedrock，在客户自己的数据中心提供 Anthropic Claude 与 OpenAI 模型推理，面向有数据主权、安全或监管要求的工作负载。该方案使用专用的托管基础设施和 Bedrock API；具体模型的可用范围因地区而异，仍需核对部署地点与服务条款。
+
+[AWS Ops Agent 的代码变更风险分析正式可用](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/)
+
+该功能结合已连接仓库的代码依赖与应用拓扑，在部署前检查变更对监控告警、IAM 权限和数据流的潜在影响，可通过聊天、Webhook 或自动 PR 分析调用。团队可按分支选择静态分析或更深入的验证测试；它依赖已连接环境提供的上下文，结论仍需结合目标环境复核，且两种分析方式在2027年2月2日后将分别计费。
+
+[Google Cloud 将对话式分析扩展到 Bigtable 与 Firestore](https://cloud.google.com/blog/products/databases/conversational-analytics-for-bigtable--firestore-on-google-cloud)
+
+Bigtable 和 Firestore 的对话式分析进入公开预览，允许用户用自然语言生成只读查询、查看结果与执行说明，开发者也可通过 API 接入应用。支持范围分别限于 Bigtable Enterprise／Enterprise Plus 和 Firestore Enterprise；生成的查询虽经过语法检查，业务含义与结果仍需使用者核对。
+
+[Google Cloud 开源机密 Agent 合规审计参考实现](https://cloud.google.com/blog/products/identity-security/how-confidential-agents-can-help-you-achieve-continuous-compliance)
+
+Google Cloud 发布 agentic compliance bridge 参考实现，用可信执行环境中的临时匿名化工具、远程证明和审计记录展示敏感数据处理流程。它提供合规检查的技术架构示例，仍需按组织的政策和监管要求配置与审查；开源参考实现本身不等于获得合规认证。
 
 ### 12月1日（周二）
 
