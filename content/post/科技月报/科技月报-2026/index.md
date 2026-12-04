@@ -16,7 +16,7 @@ tags:
 
 ## 第一周（12月1日—6日）
 
-本周主线：开放权重模型在长上下文与端侧部署上密集推进（M4、Qwen4-35B-A3B），推理架构效率与本地可运行性成为新的比较维度；主动式助手与语音能力继续扩展 Agent 的应用场景，云服务同步补齐模型部署、代码风险分析、数据查询和合规审计，安全与治理侧则推进对齐度量、工作流隔离、用量计量与后量子密码迁移；预览功能、地域限制、权限边界与厂商自评结论仍需结合目标环境独立验证。
+本周主线：Qwen4-35B-A3B 开放权重并支持本地运行，MiniMax M4 则公布了百万 token 上下文下的推理优化；主动式助手与语音能力继续扩展 Agent 的应用场景，云服务同步补齐模型部署、代码风险分析、数据查询和合规审计，安全与治理侧则推进对齐度量、工作流隔离、用量计量与后量子密码迁移；预览功能、地域限制、权限边界与厂商自评结论仍需结合目标环境独立验证。
 
 ### 12月4日（周五）
 
@@ -34,7 +34,7 @@ M4 总参数 2.74 万亿、单 token 激活 660 亿参数，支持百万 token �
 
 ### 12月3日（周四）
 
-[Google Research 发布开源医疗模型 MedGemma 2](https://www.research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers)
+[Google Research 发布开放医疗模型 MedGemma 2](https://www.research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers)
 
 MedGemma 2 基于 Gemma 4 构建，提供面向服务器的 26B 混合专家模型（每 token 激活约 40 亿参数）与面向端侧的 E4B，新增原生医疗工具调用与依据溯源能力，可生成 FHIR 与 SQL 查询并引用所依据的指南原文。Google 报告称在 MedAgentBench、AgentEHR 等基准上相对同尺寸 Gemma 4 有提升，但对比对象均为自家模型，且基准与挂载设置由厂商选定；官方明确这些模型只是开发起点，输出不用于直接诊断或治疗决策，仍需开发者自行验证。
 
