@@ -16,9 +16,27 @@ tags:
 
 ## 第一周（12月1日—6日）
 
-本周主线：开放权重模型、主动式助手与语音能力继续扩展 Agent 的应用场景，云服务同步补齐模型部署、代码风险分析、数据查询和合规审计，安全与治理侧则推进对齐度量、工作流隔离和用量计量；预览功能、地域限制、权限边界与厂商自评结论仍需结合目标环境独立验证。
+本周主线：Qwen4-35B-A3B 开放权重并支持本地运行；主动式助手与语音能力继续扩展 Agent 的应用场景，云服务同步补齐模型部署、代码风险分析、数据查询和合规审计，安全与治理侧则推进对齐度量、工作流隔离、用量计量与后量子密码迁移；预览功能、地域限制、权限边界与厂商自评结论仍需结合目标环境独立验证。
+
+### 12月4日（周五）
+
+[阿里巴巴发布首个 Qwen4 开放权重模型 Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+Qwen4-35B-A3B 是 Qwen4 系列首个开放权重模型，采用 Apache 2.0 许可；主模型约 350 亿参数、每 token 激活约 30 至 38 亿，模型卡另列出约 205 亿 n-gram 嵌入表与 20 亿多 token 预测模块，原生支持 100 万 token 上下文，可输入文本、图像和视频并输出文本。权重提供 BF16、FP8 与 GGUF 等格式，可在本地设备运行，Hugging Face 同步提供 transformers、vLLM、SGLang、llama.cpp 等框架支持。模型卡中的评测数据按来源区分：Terminal Bench 4.1 等四项引自 Artificial Analysis，APEX-Agents v1.1 引自 Mercor 榜单，Work360 为团队内部基准，其余为发布方给出；本次发布不含训练数据与训练代码。
+
+[GitHub CLI 2.106.1 为 gh skill 增加 WordPress Studio 支持](https://github.com/cli/cli/releases/tag/v2.106.1)
+
+GitHub CLI 的 `gh skill` 命令新增对 WordPress Studio 的支持。认证流程现在会报告刷新令牌时遇到的凭据存储错误，并在即将过期的令牌无法刷新时发出警告。
+
+[富士通发布推理架构 Kozuchi PHOTON 与自研 35B A3B 模型](https://global.fujitsu/en-global/pr/news/2026/12/04-02)
+
+富士通推出 Kozuchi Parallel Hierarchical Operation for Top-down Networks（Kozuchi PHOTON），把文本按语义单元自顶向下分层解析，以减少推理所需的计算与内存占用，并可转换已有的开放权重 Transformer 模型；同期发布自研的 Kozuchi PHOTON 35B A3B 与多模型编排组件，用于在企业私有环境中组合本地与外部模型而不外发高机密信息。富士通称在约百万 token 长文本的并行处理场景下推理吞吐提升约 10 倍，其 35B A3B 在 26 项基准上与 Gemma 4 26B A4B 相当或更优；这些结果均为富士通自测，12 月 4 日起开始面向客户的 PoC 试用。
 
 ### 12月3日（周四）
+
+[Google Research 发布开放医疗模型 MedGemma 2](https://www.research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers)
+
+MedGemma 2 基于 Gemma 4 构建，提供面向服务器的 26B 混合专家模型（每 token 激活约 40 亿参数）与面向端侧的 E4B，新增原生医疗工具调用与依据溯源能力，可生成 FHIR 与 SQL 查询并引用所依据的指南原文。Google 报告称在 MedAgentBench、AgentEHR 等基准上相对同尺寸 Gemma 4 有提升，但对比对象均为自家模型，且基准与挂载设置由厂商选定；官方明确这些模型只是开发起点，输出不用于直接诊断或治疗决策，仍需开发者自行验证。
 
 [OpenAI 说明其对齐评估方法](https://openai.com/index/how-we-measure-alignment)
 
@@ -57,6 +75,10 @@ Bigtable 和 Firestore 的对话式分析进入公开预览，允许用户用自
 [Google Cloud 开源机密 Agent 合规审计参考实现](https://cloud.google.com/blog/products/identity-security/how-confidential-agents-can-help-you-achieve-continuous-compliance)
 
 Google Cloud 发布 agentic compliance bridge 参考实现，用可信执行环境中的临时匿名化工具、远程证明和审计记录展示敏感数据处理流程。它提供合规检查的技术架构示例，仍需按组织的政策和监管要求配置与审查；开源参考实现本身不等于获得合规认证。
+
+[多家科技公司联合声明支持加快迁移到后量子密码标准](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography)
+
+Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI 与 Oracle 联合发表声明，支持美国政府关于尽快转向 NIST 后量子密码（PQC）标准算法的指导意见，并表示将协助组织与政府在全网范围落实迁移。此前 NSA、CISA 与国家网络总监办公室已发布联合声明，称前沿模型开发方披露了影响部分现行密码系统的发现，同时评估为尚不构成即时且广泛的威胁；声明未说明涉及哪些具体算法。相关进展指向加密资产盘点与密码敏捷性等迁移准备工作，但不等于现行加密体系已被攻破。
 
 ### 12月1日（周二）
 
