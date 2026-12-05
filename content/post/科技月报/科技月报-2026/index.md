@@ -22,7 +22,7 @@ tags:
 
 [阿里巴巴发布首个 Qwen4 开放权重模型 Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 
-Qwen4-35B-A3B 是 Qwen4 系列首个开放权重模型，采用 Apache 2.0 许可；主模型约 350 亿参数、每 token 激活约 30 至 38 亿，模型卡另列出约 205 亿 n-gram 嵌入表与 20 亿多 token 预测模块，原生支持 100 万 token 上下文，可输入文本、图像和视频并输出文本。权重提供 BF16、FP8 与 GGUF 等格式，可在本地设备运行，Hugging Face 同步提供 transformers、vLLM、SGLang、llama.cpp 等框架支持。榜单对比由厂商与发布方给出，尚无独立复现；本次发布不含训练数据与训练代码。
+Qwen4-35B-A3B 是 Qwen4 系列首个开放权重模型，采用 Apache 2.0 许可；主模型约 350 亿参数、每 token 激活约 30 至 38 亿，模型卡另列出约 205 亿 n-gram 嵌入表与 20 亿多 token 预测模块，原生支持 100 万 token 上下文，可输入文本、图像和视频并输出文本。权重提供 BF16、FP8 与 GGUF 等格式，可在本地设备运行，Hugging Face 同步提供 transformers、vLLM、SGLang、llama.cpp 等框架支持。模型卡中的评测数据按来源区分：Terminal Bench 4.1 等四项引自 Artificial Analysis，APEX-Agents v1.1 引自 Mercor 榜单，Work360 为团队内部基准，其余为发布方给出；本次发布不含训练数据与训练代码。
 
 [GitHub CLI 2.106.1 为 gh skill 增加 WordPress Studio 支持](https://github.com/cli/cli/releases/tag/v2.106.1)
 
