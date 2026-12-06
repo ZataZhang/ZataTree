@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-04
+lastmod: 2026-12-06
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,37 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月4日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月6日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第一周（12月1日—6日）
 
-本周主线：开放权重模型、主动式助手与语音能力继续扩展 Agent 的应用场景，云服务同步补齐模型部署、代码风险分析、数据查询和合规审计，安全与治理侧则推进对齐度量、工作流隔离和用量计量；预览功能、地域限制、权限边界与厂商自评结论仍需结合目标环境独立验证。
+本周主线：开放权重模型继续向百万级上下文与多模态方向扩展，TypeScript 7.1 候选版与 GitHub Copilot 服务端认证把工具链和 Agent 身份推向可组合的一侧；安全与治理方面，密码体系迁移与前沿能力度量同时进入公开讨论，Anthropic 与 OpenAI 就“用什么指标衡量并限制前沿速度”给出了不同主张。厂商自评数据、预览范围、迁移节奏与权限边界仍需结合目标环境独立验证。
+
+### 12月6日（周日）
+
+[OpenAI 与 Anthropic 就密码学最新进展发布联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography/)
+
+OpenAI 与 Anthropic 联合声明，两家在测试尚未发布的模型时分别发现部分互联网密码体系底层数学存在弱点。声明称这些弱点不涉及 NIST 的后量子密码标准，也不构成对公众的即时威胁，两家公司已将发现上报美国政府并限制相关访问权限，同时把自身系统向后量子密码迁移的计划从数年后提前到 2027 年上半年。两家公司表示测试模型的密码学能力属于发布前的常规评估做法，并说明相关方法与发现时间不予公开。该页面标注的发布日期为美西时间 12 月 5 日，按北京时间为 12 月 6 日。
+
+### 12月5日（周六）
+
+[TypeScript 7.1 RC 发布](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)
+
+微软发布 TypeScript 7.1 候选版，npm 上以 `typescript@rc` 提供。相比 Beta，新加入了在 ambient module 声明中支持 import attributes、source phase imports 进入类型层，以及拆分为 `typescript/sync`、`typescript/async`、`typescript/fs`、`typescript/ast` 等入口的新编译器 API，并附带实验性的 wasip1 WebAssembly 包；官方给出的五个开源项目数据显示构建时间下降约 16.9%–54.2%、峰值内存下降约 26.6%–49.2%，这些为厂商自测结果。候选版还收紧了分布式类型参数的检查，部分既有代码会出现新的类型错误。RC 阶段的类型声明与 API 仍可能调整，官方预计正式版在两周左右发布。该页面标注日期为 12 月 4 日，对应北京时间 12 月 5 日。
+
+### 12月4日（周五）
+
+[Anthropic 发布预训练损失曲线并回应前沿节奏度量](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
+
+Anthropic 联合创始人兼首席科学官 Jared Kaplan 发布文章，公开 Anthropic 自 Claude 1 以来的预训练损失曲线，回应 OpenAI 首席科学家 Jakub Pachocki 关于以损失为共同参考设定“limits”的建议。他指出损失无法反映强化学习带来的能力增益、容易因训练策略而失真，且只限制预训练会激励实验室转向更多强化学习。文中以 Anthropic 内部的能力指数 AECI 说明 Claude 3.5、3.6、3.7 Sonnet 损失几乎相同而分数分别为 130、133、140，并援引公开数据称今年发布的多数 Claude 模型训练算力低于 1e26 FLOPs。Kaplan 主张综合训练后能力、模型规避监控能力的内部评估、以及 AI 加速 AI 研究的程度等多项指标，并支持引入具备员工级权限的独立评估者；文中的对齐结论由作者自述为初步且仅供参考。
+
+[GitHub Copilot 服务端到服务端认证正式可用](https://github.blog/changelog/2026-12-04-github-copilot-server-to-server-authentication-is-now-generally-available/)
+
+GitHub 宣布 Copilot 的服务端到服务端认证从公开预览转为正式可用，基于 Copilot SDK 构建的服务与 Agent 可使用短期的 GitHub App installation token，代替已登录用户凭据代表组织发起请求。用量归属并计费到应用安装所在组织，组织既有的模型策略、预算与支出控制继续生效，管理员可在 AI 用量 CSV 报表中识别应用归属的用量，并通过挂起或卸载应用终止其访问权限。已在预览期接入的部署无需改动配置。
+
+[阿里 Qwen 开放 Qwen4-35B-A3B 权重](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+Qwen 团队在 Hugging Face 发布 Qwen4-35B-A3B 权重，采用 Apache 2.0 许可，是 Qwen4 系列首个开放权重模型（旗舰 Qwen4-Max 此前仅提供 API）。模型为原生多模态 MoE，语言部分 350 亿总参数、每 token 激活 30 亿，另含 200 亿 n-gram 嵌入与 20 亿 MTP 模块，原生上下文 100 万 token，支持图像与视频输入，量化后可在单卡运行。模型卡给出的 DeepSWE 61.8、GPQA 86.9 等成绩来自发布方或第三方榜单记录，其中部分引用 Artificial Analysis 等外部来源，Work360 为自建基准，实际效果仍取决于本地推理栈与硬件。
 
 ### 12月3日（周四）
 
