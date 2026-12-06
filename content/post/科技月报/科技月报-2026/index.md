@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-06
+lastmod: 2026-12-07
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,7 +12,29 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月6日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月7日（北京时间），各条日期按来源页面的发布日期归档。
+
+## 第二周（12月7日—13日）
+
+本周主线：Agent 与编码工具链继续补齐权限与隔离能力，Qwen Code 为托管 Agent 会话加入受限 Shell 配置与按服务器粒度的 MCP 信任声明，微软 FreeHand 预览版把多家云模型的连接、模型列表与推理档位统一到一套命令行配置中；推理侧 llama.cpp 为 Metal 补上原生 F8_E4M3 内核，MCP 参考服务器则集中修复一批仓库配置执行与目录逃逸问题。各项性能与兼容性数字多来自发布方自测，工具仍处于预览或早期版本阶段，生产使用前需结合自身环境复核。
+
+### 12月7日（周一）
+
+[Qwen Code v0.29.5 发布](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
+
+Qwen Code 发布 v0.29.5，主要变化集中在 Agent 会话与扩展能力上：会话级 JavaScript REPL 工具模式在同一会话内多次调用间共享同一个 QuickJS 运行时；托管 Agent 会话可选用受限 Shell 配置，提供只读镜像、私有临时存储且默认无网络；托管 Agent 扩展包可声明按服务器的 MCP 信任策略，由运维方策略以失败即关闭的方式把关。该版本同时优化了大型会话记录的索引与跨会话搜索路径，并修复了托管 Harness 的技能授权、租约续期等问题，官方标注本次没有已知破坏性变更。
+
+[llama.cpp b13030 为 Metal 增加原生 F8_E4M3 支持](https://github.com/ggml-org/llama.cpp/releases/tag/b13030)
+
+llama.cpp 发布 b13030，为 Metal 后端补上 F8_E4M3 的反量化与内核实现，覆盖 MUL_MAT、MUL_MAT_ID、GET_ROWS、CPY、ADD 和 FLASH_ATTN_EXT 等算子，未对齐的 k 维 MUL_MAT 回落到矩阵向量路径。发布方称这使 Qwen3.8-27B-NVFP4 可以完全在 Metal 上运行，图切分数由 290 降到 2，提示处理速度由 4.5 t/s 提升到约 340 t/s、生成速度由约 3 t/s 提升到约 25 t/s，这些为项目方在特定硬件上的自测结果；同版本给出的 test-backend-ops 各算子用例均通过。
+
+[llama.cpp b13033 修正 CUDA 后端 MUL_MAT_ID 与 ADD_ID 的空槽处理](https://github.com/ggml-org/llama.cpp/releases/tag/b13033)
+
+llama.cpp 发布 b13033，修复 CUDA 后端在 MUL_MAT_ID 和 ADD_ID 中对 id 为 -1 的跳过槽处理不一致的问题：MUL_MAT_ID 为该槽返回零行，ADD_ID 则复制 src0，CUDA 后端此前未做同样处理，导致相关用例此前被排除在 test-backend-ops 之外。该版本还限制了 MUL_MAT_ID 置零块的规模并裁剪了排序回退路径，避免在工作轮询停滞等情况下出现性能回退，并新增了 600 token 的跳过槽测试用例。
+
+[微软 FreeHand v0.1.3 预览版更新](https://github.com/microsoft/FreeHand/releases/tag/v0.1.3)
+
+微软发布 FreeHand v0.1.3 预览版，新增云服务预设，可从命令行或设置页连接 Amazon Bedrock、Azure OpenAI、Foundry 中的 Claude 以及 Google Vertex AI，并可保存每个连接各自提供的模型列表；推理档位选择器按各服务实际支持的档位提供，映射到最接近的受支持档位时会给出提示。用量信息读取自单独登录的 Codex CLI 账号，聊天补全的工具结果改为以字符串发送以兼容部分网关，无头模式 `freehand -p` 支持展开消息形式的斜杠命令、技能、`/init` 与 `/review`。该项目仍处于预览阶段，官方在发布说明中列出了会话保存与模型档位支持方面的具体修复。
 
 ## 第一周（12月1日—6日）
 
