@@ -38,10 +38,6 @@ Cursor 在 12 月 7 日的更新日志中说明，Cloud Agents 现在默认面�
 
 OpenSSH 开发分支合入 ES384 FIDO 密钥支持，新增 `sk-ecdsa-sha2-nistp384@openssh.com` 与对应的 `sk-ecdsa-sha2-nistp384-cert-v01@openssh.com` 两种类型，把 FIDO 安全密钥从此前仅支持的 NIST-P256 扩展到 NIST-P384 曲线：签名仍按 FIDO2/CTAP2 规范使用 SHA-256 摘要，外层 ECDSA 签名则改用 SHA-384。提交说明标注已在 Yubikey 与（修改过的）OpenSK 上测试通过。改动同时更新了 PROTOCOL.u2f 文档版本，并为 ssh-keygen、ssh-add、ssh-keyscan 等默认身份文件路径加入 `id_ecdsa384_sk`。该提交已进入上游开发树但尚未包含在任何稳定发行版中，生产环境需要等待后续版本与各发行版的跟进。
 
-[Simon Willison 发布 Datasette Agent 介绍视频](https://simonwillison.net/2026/dec/5/datasette-agent/)
-
-Datasette 作者 Simon Willison 在 Datasette Advent 第五天发布视频，介绍 Datasette Agent——针对 Datasette 的 AI 助手，可协助分析与探索存放在 SQLite 数据库中的数据。演示还展示了它与 Datasette Charts 的集成，包括让 Agent 为图表添加标注、解释可视化数据中的空缺。视频使用可通过 GitHub 登录试用的 agent.datasette.io 预览实例录制，登录仅用于限制滥用。该条目属于 Datasette Advent 系列的第 5 天，视频中演示的 datasette-apps 插件本身早在此前发布。该页面标注的发布日期为美西时间 12 月 5 日，按北京时间为 12 月 6 日。
-
 [Qwen Code v0.29.5 发布](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
 
 Qwen Code 发布 v0.29.5，主要变化集中在 Agent 会话与扩展能力上：会话级 JavaScript REPL 工具模式在同一会话内多次调用间共享同一个 QuickJS 运行时；托管 Agent 会话可选用受限 Shell 配置，提供只读镜像、私有临时存储且默认无网络；托管 Agent 扩展包可声明按服务器的 MCP 信任策略，由运维方策略以失败即关闭的方式把关。该版本同时优化了大型会话记录的索引与跨会话搜索路径，并修复了托管 Harness 的技能授权、租约续期等问题，官方标注本次没有已知破坏性变更。
@@ -59,6 +55,10 @@ llama.cpp 发布 b13030，为 Metal 后端补上 F8_E4M3 的反量化与内核�
 OpenAI 与 Anthropic 联合声明，两家在测试尚未发布的模型时分别发现部分互联网密码体系底层数学存在弱点。声明称这些弱点不涉及 NIST 的后量子密码标准，也不构成对公众的即时威胁，两家公司已将发现上报美国政府并限制相关访问权限，同时把自身系统向后量子密码迁移的计划从数年后提前到 2027 年上半年。两家公司表示测试模型的密码学能力属于发布前的常规评估做法，并说明相关方法与发现时间不予公开。该页面标注的发布日期为美西时间 12 月 5 日，按北京时间为 12 月 6 日。
 
 ### 12月5日（周六）
+
+[Simon Willison 发布 Datasette Agent 介绍视频](https://simonwillison.net/2026/dec/5/datasette-agent/)
+
+Datasette 作者 Simon Willison 在 12 月 5 日发布 Datasette Advent 第五天的视频，介绍可协助分析与探索 SQLite 数据的 AI 助手 Datasette Agent，本文按来源页面发布日期归档。演示展示了它与 Datasette Charts 的集成，包括让 Agent 为图表添加标注、解释可视化数据中的空缺。视频使用可通过 GitHub 登录试用的 agent.datasette.io 预览实例录制，登录仅用于限制滥用。视频中演示的 datasette-apps 插件此前已发布，本条动态为介绍视频而非插件首发。
 
 [OpenSSH 上游合入 ML-DSA-87 与 ECDSA P-384 复合签名](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94)
 
