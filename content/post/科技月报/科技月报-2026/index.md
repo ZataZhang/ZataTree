@@ -16,7 +16,7 @@ tags:
 
 ## 第二周（12月7日—13日）
 
-本周主线：llama.cpp 修复 CUDA 后端矩阵乘法与加法对跳过槽的处理。
+本周主线：llama.cpp 修复 CUDA 后端矩阵乘法与加法对跳过槽的处理，Cursor 将云端 Agent 改为默认支持团队多人协作。
 
 ### 12月7日（周一）
 
@@ -24,11 +24,23 @@ tags:
 
 llama.cpp 发布 b13033，修复 CUDA 后端在 MUL_MAT_ID 和 ADD_ID 中对 id 为 -1 的跳过槽处理不一致的问题：MUL_MAT_ID 为该槽返回零行，ADD_ID 则复制 src0，CUDA 后端此前未做同样处理，导致相关用例此前被排除在 test-backend-ops 之外。该版本还限制了 MUL_MAT_ID 置零块的规模并裁剪了排序回退路径，避免在工作轮询停滞等情况下出现性能回退，并新增了 600 token 的跳过槽测试用例。
 
+[Cursor 将 Cloud Agents 改为默认支持团队多人协作](https://cursor.com/changelog/multiplayer-slack)
+
+Cursor 在 12 月 7 日的更新日志中说明，Cloud Agents 现在默认面向多人协作：用户在 Slack、Microsoft Teams、Linear、GitHub、Jira 等共享界面提及 @Build 后，同事可以中途加入、补充上下文或改写 Agent 的执行方向，Agent 也会即时确认任务并持续回报进度。在共享界面启动的 Agent 改用团队所有的服务账号运行，不再挂载创建者的个人密钥、文件与技能，因此不会因多人共用而暴露个人凭据。计费与归属跟随当前正在引导该 Agent 的成员，提交与 PR 归属也记在其名下；但这需要开启 Cloud Agents 设置中的 Team Followups，且在限制成员单独访问 Cloud Agent 的团队、个人自托管环境等场景下会回退为个人账号行为。
+
 ## 第一周（12月1日—6日）
 
-本周主线：开放权重模型继续扩展长上下文与本地运行，Qwen Code 和 Copilot 完善 Agent 权限与认证，FreeHand 增加云模型连接预设，llama.cpp 扩展 Metal 支持，后量子密码迁移与前沿模型评估进入公开讨论。
+本周主线：开放权重模型继续扩展长上下文与本地运行，Qwen Code 和 Copilot 完善 Agent 权限与认证，FreeHand 增加云模型连接预设，llama.cpp 扩展 Metal 支持，后量子密码迁移与前沿模型评估进入公开讨论，MCP 参考服务器与 OpenSSH 签名默认值同步调整。
 
 ### 12月6日（周日）
+
+[OpenSSH 上游支持 ES384 FIDO 密钥](https://github.com/openssh/openssh-portable/commit/67e5abf85fb0c6cab8d963e029f97ea3c5417941)
+
+OpenSSH 开发分支合入 ES384 FIDO 密钥支持，新增 `sk-ecdsa-sha2-nistp384@openssh.com` 与对应的 `sk-ecdsa-sha2-nistp384-cert-v01@openssh.com` 两种类型，把 FIDO 安全密钥从此前仅支持的 NIST-P256 扩展到 NIST-P384 曲线：签名仍按 FIDO2/CTAP2 规范使用 SHA-256 摘要，外层 ECDSA 签名则改用 SHA-384。提交说明标注已在 Yubikey 与（修改过的）OpenSK 上测试通过。改动同时更新了 PROTOCOL.u2f 文档版本，并为 ssh-keygen、ssh-add、ssh-keyscan 等默认身份文件路径加入 `id_ecdsa384_sk`。该提交已进入上游开发树但尚未包含在任何稳定发行版中，生产环境需要等待后续版本与各发行版的跟进。
+
+[Simon Willison 发布 Datasette Agent 介绍视频](https://simonwillison.net/2026/dec/5/datasette-agent/)
+
+Datasette 作者 Simon Willison 在 Datasette Advent 第五天发布视频，介绍 Datasette Agent——针对 Datasette 的 AI 助手，可协助分析与探索存放在 SQLite 数据库中的数据。演示还展示了它与 Datasette Charts 的集成，包括让 Agent 为图表添加标注、解释可视化数据中的空缺。视频使用可通过 GitHub 登录试用的 agent.datasette.io 预览实例录制，登录仅用于限制滥用。该条目属于 Datasette Advent 系列的第 5 天，视频中演示的 datasette-apps 插件本身早在此前发布。该页面标注的发布日期为美西时间 12 月 5 日，按北京时间为 12 月 6 日。
 
 [Qwen Code v0.29.5 发布](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
 
@@ -47,6 +59,14 @@ llama.cpp 发布 b13030，为 Metal 后端补上 F8_E4M3 的反量化与内核�
 OpenAI 与 Anthropic 联合声明，两家在测试尚未发布的模型时分别发现部分互联网密码体系底层数学存在弱点。声明称这些弱点不涉及 NIST 的后量子密码标准，也不构成对公众的即时威胁，两家公司已将发现上报美国政府并限制相关访问权限，同时把自身系统向后量子密码迁移的计划从数年后提前到 2027 年上半年。两家公司表示测试模型的密码学能力属于发布前的常规评估做法，并说明相关方法与发现时间不予公开。该页面标注的发布日期为美西时间 12 月 5 日，按北京时间为 12 月 6 日。
 
 ### 12月5日（周六）
+
+[OpenSSH 上游合入 ML-DSA-87 与 ECDSA P-384 复合签名](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94)
+
+OpenSSH 开发分支在 12 月 5 日合入基于 IETF draft-ietf-sshm-composite-sigs-01 的复合签名支持，新增 `ssh-mldsa87-p384` 密钥类型与对应的 `ssh-mldsa87-p384-cert` 证书类型，把 NIST 后量子签名标准 ML-DSA-87 与 ECDSA P-384 组合起来。提交信息明确写明「尚未默认启用」，且截至 12 月 6 日官网列出的最新稳定版仍是 11 月 5 日的 Portable OpenSSH 10.6p2，因此生产环境暂不受影响；同期该开发树还调整了默认签名算法偏好顺序，把 ML-DSA-44/Ed25519 混合签名排在首位、ECDSA P-384 次之。混合方案要求连接两端同时支持才能生效，迁移节奏仍取决于各发行版与托管服务的跟进情况。
+
+[MCP 参考服务器 v2.7.0 修复 32 个安全公告](https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0)
+
+Model Context Protocol 项目在 12 月 5 日发布参考服务器 v2.7.0，同步修复 32 个安全公告，其中 5 个严重、11 个高危、9 个中危、7 个低危，20 个集中在 mcp-server-git。严重级别的几条路径指向同一类问题：仓库自身定义的 Git 配置被当作可信输入，例如 git_merge 与 git_branch 会执行仓库指定的 gpg.program，git_add 在 gitlink 模式不是 160000 时会运行子模块的 filter 命令，另有 sparse index 与裸仓库路径可绕过 --repository 的隔离检查；影响范围是 mcp-server-git 与 mcp-server-fetch 在 2026.12.5 之前的所有版本、server-filesystem 2.4.2 之前、server-memory 2.2.3 之前与 server-everything 2.4.1 之前。公告以 GHSA 编号而非 CVE 标识，官方未在页面中列出对应的 CVE；server-memory 同时有一处行为变化：MEMORY_FILE_PATH 所在目录不存在时读接口改为返回错误而非空图谱。
 
 [TypeScript 7.1 RC 发布](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)
 
