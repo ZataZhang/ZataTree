@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-07
+lastmod: 2026-12-08
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,33 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月7日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月8日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第二周（12月7日—13日）
 
-本周主线：llama.cpp 修复 CUDA 后端矩阵乘法与加法对跳过槽的处理。
+本周主线：编码 Agent 工具链连续迭代，OpenCode 与 Claude Code 各自扩展能力边界并收紧安全策略；开放权重语音与多模态模型继续补齐本地部署生态，浏览器侧也在推进新一批 Web 标准。
+
+### 12月8日（周二）
+
+[OpenCode v2.4.6 发布](https://github.com/anomalyco/opencode/releases/tag/v2.4.6)
+
+OpenCode 发布 v2.4.6。主要变化集中在媒体处理与远程访问控制：在 Gemini 原生接口（generate-content 与 interactions）上，read 工具可直接识别并读取 15 种音视频格式，并配有滚动媒体预算与按体积估算的压缩策略；会话在服务商拒绝过多附件或请求体过大时，会自动裁剪较早的内联媒体后再回退到压缩，带密码保护的 PDF 会在发送前被拦截。企业管理员可用托管策略禁用 experimental.server.pair，阻断配对链接、已配对会话、非回环地址请求与远程隧道启动，同时保留本地访问。桌面端支持在输入框中以 @ 引用已附带的图片和文件，粘贴图片会自动插入引用标记。版本还升级了 Code Mode 的 JavaScript 引擎，并允许子代理自动化指定目标模型。
+
+[Firefox 162 发布](https://developer.mozilla.org/docs/Mozilla/Firefox/Releases/162)
+
+Mozilla 于 12 月 8 日发布 Firefox 162，面向 Web 开发者的变更包括：默认启用 CSS Typed Object Model，支持多个 `<script type="importmap">` 元素与 HTTP 流式请求体，正则表达式新增 `\A` 与 `\z` 边界断言，HTML 侧新增 `sectionheader`/`sectionfooter` ARIA 角色与默认开启的 `headingoffset` 属性。另有若干移除与废弃项，包括部分仅 Firefox 支持的 Gamepad 属性转为废弃。这些是浏览器实现层面的能力变化，跨浏览器行为是否一致仍需在目标环境实测。
+
+[Claude Code v2.1.339 发布](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)
+
+Anthropic 发布 Claude Code v2.1.339。主要变化包括：Bedrock、Vertex 与 Foundry 上的 `/model` 选择器新增 Haiku 5.5；Code Mode 增加 Remote Control、`/background` 与 `/fork`，Remote Control 会话新增查看运行中命令的实时输出；同一会话切换到不同账号或组织继续时，终端会先提示退出、切换登录或在副本中继续。版本同时对自动模式（auto mode）的本地分类器安全检查发出结束提示：直接连接 Anthropic 或经由网关但未收到服务端检查的会话将出现警告，官方文档说明后续这类操作需要逐条批准，没有网关透传时该回退路径不提供任何安全检查。面向自托管运行器的用户还需注意两项破坏性变更，包括 `--trust-workspace false` 的主机配置需提前写入 `settings.json`，以及 Kubernetes 挂载配置的读取方式调整。该版本 npm 发布时间为美西时间 12 月 7 日晚间，按北京时间为 12 月 8 日。
+
+[Cohere 发布开放权重语音识别模型 Transcribe 2 与 Transcribe 2 Nano](https://cohere.com/blog/transcribe-2)
+
+Cohere 发布 Transcribe 2（20 亿参数）与 Transcribe 2 Nano（4.5 亿参数）两款开放权重语音识别模型，采用 Apache 2.0 许可，支持 14 种语言，新增词级时间戳、自动语种识别以及逐字与润稿两种转写模式。官方称 Transcribe 2 在 Hugging Face Open ASR Leaderboard 的英语与多语两个赛道均排名第一，7 个公开英语数据集平均词错误率 4.39%，较上一代下降 1.87 个百分点；Nano 版以约四分之一体积达到上一代的准确度，并在英语基准上优于 ElevenLabs Scribe v3 与 Mistral Voxtral Mini Transcribe 3。上述数字均为 Cohere 自行评测并提交的结果，其人工评测也由发布方组织；该博客与技术报告标注的日期为 12 月 7 日，按北京时间为 12 月 8 日。权重已在 Hugging Face 提供，支持 Transformers 与 vLLM 部署。
+
+[蚂蚁 inclusionAI 开源 Ling-3.2-flash 权重](https://huggingface.co/inclusionAI/Ling-3.2-flash)
+
+蚂蚁集团旗下 inclusionAI 公开 Ling-3.2-flash 权重，采用 MIT 许可，可下载、可自部署与微调。该模型是原生多模态混合专家模型，总参数 5600 亿、每 token 激活 250 亿，原生支持文本、图像与视频输入；架构为 63 层 KDA 线性注意力与 9 层 Gated MLA 交替的 7:1 混合线性布局，512 个路由专家加 1 个共享专家、每 token 激活 8 个。模型卡称其 DeepSWE 得分 72.1%、Terminal-Bench-Science 0.1 为 19.1%、Artificial Analysis 智能指数由 30 升至 33；这些均为 inclusionAI 自评，未见独立复现。1M 上下文通过 YaRN 缩放实现，原始长度为 262144，官方给出的部署参考为 8 张 141GB 级 GPU 或 4 卡 Blackwell 节点，普通单机难以承载。官方公告发布于美西时间 12 月 7 日，对应北京时间 12 月 8 日。
 
 ### 12月7日（周一）
 
