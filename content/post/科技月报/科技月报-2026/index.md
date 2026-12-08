@@ -26,7 +26,7 @@ llama.cpp 发布 b13033，修复 CUDA 后端在 MUL_MAT_ID 和 ADD_ID 中对 id 
 
 [Cursor 将 Cloud Agents 改为默认支持团队多人协作](https://cursor.com/changelog/multiplayer-slack)
 
-Cursor 在 12 月 7 日的更新日志中说明，Cloud Agents 现在默认面向多人协作：用户在 Slack、Microsoft Teams、Linear、GitHub、Jira 等共享界面提及 @Build 后，同事可以中途加入、补充上下文或改写 Agent 的执行方向，Agent 也会即时确认任务并持续回报进度。在共享界面启动的 Agent 改用团队所有的服务账号运行，不再挂载创建者的个人密钥、文件与技能，因此不会因多人共用而暴露个人凭据。计费与归属跟随当前正在引导该 Agent 的成员，提交与 PR 归属也记在其名下；但这需要开启 Cloud Agents 设置中的 Team Followups，且在限制成员单独访问 Cloud Agent 的团队、个人自托管环境等场景下会回退为个人账号行为。
+Cursor 在 12 月 7 日的更新日志中说明，Cloud Agents 现在默认面向多人协作：用户在 Slack、Microsoft Teams 的频道或线程中提及 `@Build`，或在 GitHub PR 中提及 `@cursor` 后，同事可以中途加入、补充上下文或改写 Agent 的执行方向，Agent 也会即时确认任务并持续回报进度。在共享界面启动的 Agent 改用团队所有的服务账号运行，不再挂载创建者的个人密钥、文件与技能，因此不会因多人共用而暴露个人凭据。计费与归属跟随当前正在引导该 Agent 的成员，提交与 PR 归属也记在其名下；但这需要开启 Cloud Agents 设置中的 Team Followups，且在限制成员单独访问 Cloud Agent 的团队、个人自托管环境等场景下会回退为个人账号行为。
 
 ## 第一周（12月1日—6日）
 
