@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-07
+lastmod: 2026-12-09
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,35 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月7日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月9日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第二周（12月7日—13日）
 
-本周主线：llama.cpp 修复 CUDA 后端矩阵乘法与加法对跳过槽的处理，Cursor 将云端 Agent 改为默认支持团队多人协作。
+本周主线：图像与视频模型转向可编辑、可控生成，Cloudflare 统一命令行工具正式发布，Hugging Face 推进后量子 SSH 迁移，编码 Agent 工具链继续补齐 MCP 连接管理与插件策略。
+
+### 12月9日（周三）
+
+[OpenCode v2.5.0 发布](https://opencode.ai/changelog/v2.5.0)
+
+OpenCode 发布 v2.5.0，主要变化集中在 MCP 连接管理与插件策略收紧：远程 MCP 服务器在所有打开的目录之间共享同一条连接，不再按目录重复建立，此前多目录并行时可能累积数百条连接，可为单个服务器设置 `pool: false` 退出该行为；`plugin.use` 策略改为按 npm 实际安装到的内容校验，Git 或 URL 来源的插件需要精确的允许规则，`allow acme-*` 一类通配不再匹配，且在存在任意 deny 规则时 npm 无法解析的插件说明会被拦截。该版本还为 Copilot Auto 增加 Efficiency、Balance、Intelligence 三个档位并支持 `COPILOT_GITHUB_TOKEN` 连接加载模型，桌面端 Home 搜索可按标题检索整个服务端的会话，并新增实验性的 MCP 应用资源与调用端点（默认关闭，需开启 `mcp_apps`）。相应地，当提供商拒绝过多附件或请求体过大时，会话会先裁剪较旧的行内媒体再回退到压缩，这些行为变化可能影响既有工作流。
+
+### 12月8日（周二）
+
+[Google DeepMind 发布图像模型 Nano Banana 3，主打对象级编辑与图层拆分](https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/)
+
+Google DeepMind 发布新一代图像模型 Nano Banana 3，官方称其为迄今最精确的图像模型：通过点击、涂抹或提示词定位场景中的单个对象后只修改该部分，其余画面保持不变；模型还可把平面图拆分为背景、对象与文字等可编辑图层（通常 3–6 层），并补全被前景遮挡的部分。其它能力包括按 hex 色值改色、按字体名重排文字、原生透明背景输出，API 与 Google Flow 可导出带实时可编辑文字的分层 SVG，最高支持 8K 放大，多轮编辑下的主体一致性有所提升。该模型自 12 月 8 日起在 Gemini 应用、Google Search、Google AI Studio、Gemini API 付费层以及 Adobe、Comfy、Figma Weave 等第三方工具陆续上线，全部产物带 SynthID 隐形水印与 C2PA 内容凭证。需要注意，官方评测由 DeepMind 自行给出并以此前 Nano Banana 系列与同类模型为对比，其中强风格化任务上此前版本的得分仍略高；各产品的可用范围与订阅限制并不一致。
+
+[阿里发布新一代视频生成模型 HappyWan，单次可直出 45 秒视频](https://www.alibabacloud.com/zh/campaign/ai-scene-video)
+
+阿里巴巴发布新一代视频生成模型 HappyWan，由整合 Wan 与 HappyHorse 团队的 ATH 多模态生成实验室打造，官方称其为全球首个可单次生成 45 秒视频的生成模型，此前同类模型单段上限为 30 秒。模型支持最多 70 个全模态参考输入（50 张图片、10 个视频、10 个音频），覆盖数十种语言与方言，并支持按时间戳对人物、物品、动作与台词做分段精准编辑而不重新生成整段视频。模型已在千问创作、千问 App 与阿里云百炼上线，标准版 480P／720P／1080P 的 API 定价分别为 0.3／0.6／1.2 元/秒，另有功能相同但更快的 happywan-prime 版本；阿里云百炼「模型发布与更新」文档中该模型条目的记录日期为 12 月 7 日。上述规格与价格均为厂商自述，实际可用区域、生成时长与排队情况仍需自行验证。
+
+[Cloudflare CLI（cf）1.0 正式可用](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)
+
+Cloudflare 宣布统一命令行工具 cf 1.0 正式可用，并称其为所有新旧 Cloudflare 项目的推荐默认 CLI。该版本提供 2,900 余条直接由 Cloudflare API schema 生成的命令，每条 API 命令向标准输出写结构化 JSON、向标准错误写提示与分页元数据，并统一支持 `--dry-run` 预览请求，因而在交互式终端、shell 管道与编码 Agent 中行为一致。配置方式由 wrangler.jsonc / wrangler.toml 迁移到带类型检查的 cloudflare.config.ts，现有项目可用 `cf migrate` 转换；构建默认接入 Cloudflare Vite plugin 2.0 与 Vite 8，Cloudflare 引用 Rolldown 官方基准称其比 Rollup 快 10–30 倍。从候选版升级存在多处破坏性变更，包括多条命令改名、`cf init workers` 移除、部署前校验账号一致性等；Wrangler 本身未被弃用，仍可继续使用。
+
+[Hugging Face 轮换 Hub SSH 主机密钥并启用后量子混合密钥交换](https://huggingface.co/blog/ssh-post-quantum)
+
+Hugging Face 公告将于 12 月 9 日 09:00 UTC 轮换 hf.co、ssh.hf.space 与 ssh.hf.jobs 的 SSH 主机密钥，每组新密钥都包含一个后量子主机密钥；三个端点自 12 月 3 日起提供 mlkem768x25519-sha256 混合后量子密钥交换，自 12 月 7 日起用户可在账号中登记 ssh-mldsa44-ed25519 密钥（OpenSSH 10.6 起支持，属可选项而非必须）。轮换后服务端将拒绝使用 SHA-1 签名的 RSA（ssh-rsa），也不再接受 DSA 密钥，Ed25519、ECDSA 与使用 SHA-2 签名的 RSA 继续可用；HTTPS 与令牌访问不受影响。官方同时说明服务器未实现 UpdateHostKeys 扩展，客户端不会自动获取新密钥，用户需按公告公布的指纹手动更新 known_hosts，并建议不要使用未经认证的 ssh-keyscan 结果填充。
 
 ### 12月7日（周一）
 
