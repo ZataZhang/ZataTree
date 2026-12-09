@@ -26,9 +26,9 @@ OpenCode 发布 v2.5.0，主要变化集中在 MCP 连接管理与插件策略�
 
 ### 12月8日（周二）
 
-[Google DeepMind 发布图像模型 Nano Banana 3，主打对象级编辑与图层拆分](https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/)
+[Google DeepMind 发布图像模型 Nano Banana 3，主打对象级编辑与图层拆分](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
 
-Google DeepMind 发布新一代图像模型 Nano Banana 3，官方称其为迄今最精确的图像模型：通过点击、涂抹或提示词定位场景中的单个对象后只修改该部分，其余画面保持不变；模型还可把平面图拆分为背景、对象与文字等可编辑图层（通常 3–6 层），并补全被前景遮挡的部分。其它能力包括按 hex 色值改色、按字体名重排文字、原生透明背景输出，API 与 Google Flow 可导出带实时可编辑文字的分层 SVG，最高支持 8K 放大，多轮编辑下的主体一致性有所提升。该模型自 12 月 8 日起在 Gemini 应用、Google Search、Google AI Studio、Gemini API 付费层以及 Adobe、Comfy、Figma Weave 等第三方工具陆续上线，全部产物带 SynthID 隐形水印与 C2PA 内容凭证。需要注意，官方评测由 DeepMind 自行给出并以此前 Nano Banana 系列与同类模型为对比，其中强风格化任务上此前版本的得分仍略高；各产品的可用范围与订阅限制并不一致。
+Google DeepMind 发布新一代图像模型 Nano Banana 3，官方称其为迄今最精确的图像模型：通过点击、涂抹或提示词定位场景中的单个对象后只修改该部分，其余画面保持不变；模型还可把平面图拆分为背景、对象与文字等可编辑图层，并补全被前景遮挡的部分。其它能力包括按 hex 色值改色、按字体名重排文字、原生透明背景输出，API 与 Google Flow 可导出带实时可编辑文字的分层 SVG，最高支持 8K 放大，多轮编辑下的主体一致性有所提升。该模型自 12 月 8 日起在 Gemini 应用、Google Search、Google AI Studio、Gemini API 付费层以及 Adobe、Comfy、Figma Weave 等第三方工具陆续上线，全部产物带 SynthID 隐形水印与 C2PA 内容凭证。具体功能的可用范围因产品而异。
 
 [千问创作首发上线视频生成模型 HappyWan，单次可生成 45 秒视频](https://www.sina.cn/news/detail/5373654170861594.html)
 
@@ -36,11 +36,11 @@ Google DeepMind 发布新一代图像模型 Nano Banana 3，官方称其为迄�
 
 [Cloudflare CLI（cf）1.0 正式可用](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)
 
-Cloudflare 宣布统一命令行工具 cf 1.0 正式可用，并称其为所有新旧 Cloudflare 项目的推荐默认 CLI。该版本提供 2,900 余条直接由 Cloudflare API schema 生成的命令，每条 API 命令向标准输出写结构化 JSON、向标准错误写提示与分页元数据，并统一支持 `--dry-run` 预览请求，因而在交互式终端、shell 管道与编码 Agent 中行为一致。配置方式由 wrangler.jsonc / wrangler.toml 迁移到带类型检查的 cloudflare.config.ts，现有项目可用 `cf migrate` 转换；构建默认接入 Cloudflare Vite plugin 2.0 与 Vite 8，Cloudflare 引用 Rolldown 官方基准称其比 Rollup 快 10–30 倍。从候选版升级存在多处破坏性变更，包括多条命令改名、`cf init workers` 移除、部署前校验账号一致性等；Wrangler 本身未被弃用，仍可继续使用。
+Cloudflare 宣布统一命令行工具 cf 1.0 正式可用，并称其为所有新旧 Cloudflare 项目的推荐默认 CLI。该版本提供 2,900 余条直接由 Cloudflare API schema 生成的命令，每条 API 命令向标准输出写结构化 JSON、向标准错误写提示与分页元数据，并统一支持 `--dry-run` 预览请求，因而在交互式终端、shell 管道与编码 Agent 中行为一致。配置方式由 wrangler.jsonc / wrangler.toml 迁移到带类型检查的 cloudflare.config.ts，现有项目可用 `cf migrate` 转换；默认构建方案集成 Cloudflare Vite plugin 2.0 与 Vite 8，Cloudflare 引用 Rolldown 官方基准称其比 Rollup 快 10–30 倍；既有非 Vite Worker 仍由 Wrangler 的 esbuild 打包器构建。从候选版升级存在多处破坏性变更，包括多条命令改名、`cf init workers` 移除、部署前校验账号一致性等；Wrangler 本身未被弃用，仍可继续使用。
 
 [Hugging Face 轮换 Hub SSH 主机密钥并启用后量子混合密钥交换](https://huggingface.co/blog/ssh-post-quantum)
 
-Hugging Face 公告将于 12 月 9 日 09:00 UTC 轮换 hf.co、ssh.hf.space 与 ssh.hf.jobs 的 SSH 主机密钥，每组新密钥都包含一个后量子主机密钥；三个端点自 12 月 3 日起提供 mlkem768x25519-sha256 混合后量子密钥交换，自 12 月 7 日起用户可在账号中登记 ssh-mldsa44-ed25519 密钥（OpenSSH 10.6 起支持，属可选项而非必须）。轮换后服务端将拒绝使用 SHA-1 签名的 RSA（ssh-rsa），也不再接受 DSA 密钥，Ed25519、ECDSA 与使用 SHA-2 签名的 RSA 继续可用；HTTPS 与令牌访问不受影响。官方同时说明服务器未实现 `UpdateHostKeys` 扩展，客户端需核对公告公布的指纹后手动更新 `known_hosts`，应避免使用未经认证的 `ssh-keyscan` 结果。官方在 12 月 9 日补充说明，OpenSSH 10.6 之前的客户端应跳过 `ssh-mldsa44-ed25519` 主机密钥条目，已添加的应移除。加入这类条目会导致 `ssh-keygen -R` 和 `ssh-keygen -H` 拒绝处理整个 `known_hosts` 文件，连其他主机的密钥维护也会受影响。
+Hugging Face 公告将于 12 月 9 日 09:00 UTC 轮换 hf.co、ssh.hf.space 与 ssh.hf.jobs 的 SSH 主机密钥，每组新密钥都包含一个后量子主机密钥；三个端点自 12 月 3 日起提供 mlkem768x25519-sha256 混合后量子密钥交换，自 12 月 7 日起用户可在账号中登记 ssh-mldsa44-ed25519 密钥（OpenSSH 10.6 起支持，属可选项而非必须）。轮换后服务端将拒绝使用 SHA-1 签名的 RSA（ssh-rsa），也不再接受 DSA 密钥，Ed25519、ECDSA 与使用 SHA-2 签名的 RSA 继续可用；HTTPS 与令牌访问不受影响。官方同时说明服务器未实现 `UpdateHostKeys` 扩展，客户端需核对公告公布的指纹后手动更新 `known_hosts`，应避免使用未经认证的 `ssh-keyscan` 结果。官方在 12 月 9 日补充说明，OpenSSH 10.6 之前的客户端应跳过 `ssh-mldsa44-ed25519` 主机密钥条目，已添加的应移除，因为这类条目会导致 `ssh-keygen -R` 和 `ssh-keygen -H` 拒绝处理整个 `known_hosts` 文件，连其他主机的密钥维护也会受影响。
 
 ### 12月7日（周一）
 
