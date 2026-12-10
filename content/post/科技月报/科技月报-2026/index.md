@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-08
+lastmod: 2026-12-10
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,56 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月8日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月10日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第二周（12月7日—13日）
 
-本周主线：编码 Agent 工具链连续迭代，OpenCode 与 Claude Code 各自扩展能力边界并收紧安全策略；开放权重语音与多模态模型继续补齐本地部署生态，浏览器侧也在推进新一批 Web 标准。
+本周主线：图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Hugging Face 一边推进后量子 SSH 迁移一边发布编码 Agent 记忆基准，Meta 开源跨模态脑记录基础模型，HashiCorp 因未授权访问暂停 HCP Terraform。
 
+### 12月10日（周四）
+
+[Midjourney 发布 V9 图像模型并设为默认版本](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version)
+
+Midjourney 官方版本文档写明 V9 于 12 月 9 日作为默认版本发布，官方发布帖时间为 12 月 9 日 20:19 UTC，对应北京时间 12 月 10 日凌晨，本文按北京时间归档。按文档说明，V9 比早期版本更贴合提示词，提示长度最高可达 V8.2 的四倍，文字（含较长段落）渲染更可靠，小物体与细纹理也更清晰；新增 Thinking 模式，可在提示末尾加 `--thinking` 或在图像菜单中开启；随附的 4K 放大器取代原有的 Subtle 与 Creative 放大器，标清图放大 4 倍、高清图放大 2 倍，统一输出到 4096 像素。文档同时说明，对 V9 图像的编辑仍使用随本次发布更新的 V8.2 编辑模型，因此编辑结果是 V8.2 图像，用户可随时切回 V8.2；官方文档未给出基准分数或价格调整说明。
+
+[HashiCorp 在 HCP Terraform 中发现未授权访问并暂停服务](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844)
+
+HashiCorp 在安全公告 HCSEC-2026-64 的 12 月 9 日 16:13 UTC 更新（北京时间 12 月 10 日 00:13）中说明，已在 HCP Terraform（原 Terraform Cloud）环境中发现未授权访问，正按事件响应流程调查，并采取暂停 HCP Terraform 服务的措施，状态页显示该服务为完全中断。公告称自托管与本地部署的 Vault、Terraform、Packer、Boundary、Consul、Nomad 不在此次访问范围内，releases.hashicorp.com 与 IBM Passport Advantage 上发布的产品版本以及 HashiCorp 维护的 Terraform provider（含 AWS、Azure、GCP）与 Vault 插件已核验为真实且未被篡改，第三方与社区 provider 不参与其 CI 与签名流程。官方建议用户检查活动日志中与公告所列指标（3 个 IP 地址与 2 个域名）相关的异常、用依赖锁文件固定 Terraform 依赖、仅从官方渠道获取 provider，并在调查完成前暂时避免自动升级。公告未说明入侵方式、起始时间以及是否有客户数据被访问，仅表示若确认客户或客户数据受影响将另行通知，整体调查仍在进行。
+
+### 12月9日（周三）
+
+[OpenCode v2.5.0 发布](https://github.com/anomalyco/opencode/releases/tag/v2.5.0)
+
+OpenCode 发布 v2.5.0，主要变化集中在 MCP 连接管理与插件策略收紧：仅使用 2026-07-28 版 MCP 协议的远程服务器可在配置相同的目录间复用同一条连接，可为单个服务器设置 `pool: false` 以保留每个目录各自的连接；`plugin.use` 策略改为按 npm 实际安装到的内容校验，Git 或 URL 来源的插件需要精确的允许规则，`allow acme-*` 一类通配不再匹配，且在存在任意 deny 规则时 npm 无法解析的插件说明会被拦截。该版本还为 Copilot Auto 增加 Efficiency、Balance、Intelligence 三个档位并支持 `COPILOT_GITHUB_TOKEN` 连接加载模型，桌面端 Home 搜索可按标题检索整个服务端的会话，并新增实验性的 MCP 应用资源与调用端点（默认关闭，需开启 `mcp_apps`）。相应地，当提供商拒绝过多附件或请求体过大时，会话会先裁剪较旧的行内媒体再回退到压缩，这些行为变化可能影响既有工作流。
+
+[Google 向全球开放 Gemini agent，并在 Workspace 中推出 minis 协作 Agent](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace)
+
+Google 于 12 月 9 日宣布 Gemini agent 面向各种规模的组织全球开放：它接受目标而非分步指令，可在 Gmail、Chat、Docs、Sheets、Slides、Drive 等 Workspace 应用内跨应用执行多步任务，并在云端持续运行；同期推出处于预览阶段的专用协作 Agent「minis」，分个人与团队两种，团队 minis 拥有独立的企业身份、专属邮箱地址与 Workspace 账号，默认零访问权限。官方称该 Agent 针对 Gemini 4 Neon 优化，常规步骤会路由到更快更便宜的模型，管理员可选择启用 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型预计下周进入预览，并通过 300 余个 MCP 连接器与 20 余个验证插件接入外部系统，管理员可在统一管理控制台中管理 Agent、策略、用量与支出。推送范围上，Workspace 博客写明先向新的自助购买 Business Standard 与 Business Plus 客户（应用内与独立网页及移动端）以及 Business Starter 客户（仅独立端）逐步开放，既有符合条件的 Business 与 Enterprise 客户将在未来数周内分批获得，Enterprise Starter、Workspace for Education 与个人 Google One 账号暂不在范围内，受监管行业的数据驻留与合规控制预计 2027 年初逐步扩展。文中模型选择、连接器数量等均为 Google 自述，未见独立验证。
+
+[Hugging Face 发布编码 Agent 记忆基准 recall-eval](https://huggingface.co/blog/recall-eval)
+
+Hugging Face 于 12 月 9 日发布开源数据集与评测工具 recall-eval，用于衡量记忆工具能否在真实的编码 Agent 会话记录中找回答案：共 676 道问题、6 个子集，覆盖英文、中文与葡萄牙语，其中四个子集取自 Hub 上公开的真实编码 Agent 会话（Claude Code、Codex、pi 等），另两个为不含工具调用的 ShareGPT 对照集，并附带消息级标注、零依赖评分脚本与基线工具。官方给出的基线结果显示，在编码 Agent 子集上仅按单条消息做 BM25 检索时，有 19%–33% 的问题答案进不了前 30 个候选，重排序无法挽回；而不含工具调用的聊天对照集上，同一方法几乎都能命中。作者同时说明自家记忆工具 funes 在该数据集上调过参，因此其成绩不构成中立对比；该基准刚发布，尚无独立第三方复现结果。
+
+[Meta 发布覆盖五类脑记录模态的 Universal Brain Model](https://github.com/facebookresearch/universal-brain)
+
+Meta Brain & AI 团队于 12 月 9 日发布 Universal Brain Model，用一个共享 Transformer 编码器配合各设备专属的输入层，统一读取 EEG、MEG、颅内 EEG、fMRI 与 fNIRS 五类脑活动记录；模型在约 11.3 万小时公开记录上以掩码自编码方式预训练，遮盖 75% 的脑信号 token，并预测文本、语音、图像与视频刺激的特征。目前开放 XTiny（160 万参数）、Tiny（530 万）、Small（2100 万）与 Base（8500 万）四种编码器规模，3.08 亿参数的 Large 版本标注为即将推出；代码以 MIT 许可发布，权重为 CC BY-NC 4.0、仅限非商业用途，且已发布的 v0.1 权重仅在部分预训练研究数据上训练。论文称其 Large 版本在 Meta 自建的 NeuralBench（74 项任务、60 个对比模型）五类设备基准上均取得最高总分，官方同时把临床诊断、推断个人特质或心理状态列为超出适用范围，并说明预训练所用的公开数据集不代表所有人群与设备。
 ### 12月8日（周二）
+
+[Google DeepMind 发布图像模型 Nano Banana 3，主打对象级编辑与图层拆分](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
+
+Google DeepMind 发布新一代图像模型 Nano Banana 3，官方称其为迄今最精确的图像模型：通过点击、涂抹或提示词定位场景中的单个对象后只修改该部分，其余画面保持不变；模型还可把平面图拆分为背景、对象与文字等可编辑图层，并补全被前景遮挡的部分。其它能力包括按 hex 色值改色、按字体名重排文字、原生透明背景输出，API 与 Google Flow 可导出带实时可编辑文字的分层 SVG，最高支持 8K 放大，多轮编辑下的主体一致性有所提升。该模型自 12 月 8 日起在 Gemini 应用、Google Search、Google AI Studio、Gemini API 付费层以及 Adobe、Comfy、Figma Weave 等第三方工具陆续上线，全部产物带 SynthID 隐形水印与 C2PA 内容凭证。具体功能的可用范围因产品而异。
+
+[千问创作首发上线视频生成模型 HappyWan，单次可生成 45 秒视频](https://www.sina.cn/news/detail/5373654170861594.html)
+
+千问官方于 12 月 8 日宣布，视频生成模型 HappyWan 首发上线千问创作。按公告介绍，模型单次可生成 45 秒视频，支持按时间戳逐秒编辑，可组合使用 70 组全模态参考素材，并覆盖数十种语言与方言。千问创作同时预告将推出首次生成免会员活动。
+
+[Cloudflare CLI（cf）1.0 正式可用](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/)
+
+Cloudflare 宣布统一命令行工具 cf 1.0 正式可用，并称其为所有新旧 Cloudflare 项目的推荐默认 CLI。该版本提供 2,900 余条直接由 Cloudflare API schema 生成的命令，每条 API 命令向标准输出写结构化 JSON、向标准错误写提示与分页元数据，并统一支持 `--dry-run` 预览请求，因而在交互式终端、shell 管道与编码 Agent 中行为一致。配置方式由 wrangler.jsonc / wrangler.toml 迁移到带类型检查的 cloudflare.config.ts，现有项目可用 `cf migrate` 转换；默认构建方案集成 Cloudflare Vite plugin 2.0 与 Vite 8，Cloudflare 引用 Rolldown 官方基准称其比 Rollup 快 10–30 倍；既有非 Vite Worker 仍由 Wrangler 的 esbuild 打包器构建。从候选版升级存在多处破坏性变更，包括多条命令改名、`cf init workers` 移除、部署前校验账号一致性等；Wrangler 本身未被弃用，仍可继续使用。
+
+[Hugging Face 轮换 Hub SSH 主机密钥并启用后量子混合密钥交换](https://huggingface.co/blog/ssh-post-quantum)
+
+Hugging Face 公告将于 12 月 9 日 09:00 UTC 轮换 hf.co、ssh.hf.space 与 ssh.hf.jobs 的 SSH 主机密钥，每组新密钥都包含一个后量子主机密钥；三个端点自 12 月 3 日起提供 mlkem768x25519-sha256 混合后量子密钥交换，自 12 月 7 日起用户可在账号中登记 ssh-mldsa44-ed25519 密钥（OpenSSH 10.6 起支持，属可选项而非必须）。轮换后服务端将拒绝使用 SHA-1 签名的 RSA（ssh-rsa），也不再接受 DSA 密钥，Ed25519、ECDSA 与使用 SHA-2 签名的 RSA 继续可用；HTTPS 与令牌访问不受影响。官方同时说明服务器未实现 `UpdateHostKeys` 扩展，客户端需核对公告公布的指纹后手动更新 `known_hosts`，应避免使用未经认证的 `ssh-keyscan` 结果。官方在 12 月 9 日补充说明，OpenSSH 10.6 之前的客户端应跳过 `ssh-mldsa44-ed25519` 主机密钥条目，已添加的应移除，因为这类条目会导致 `ssh-keygen -R` 和 `ssh-keygen -H` 拒绝处理整个 `known_hosts` 文件，连其他主机的密钥维护也会受影响。
 
 [OpenCode v2.4.6 发布](https://github.com/anomalyco/opencode/releases/tag/v2.4.6)
 
@@ -46,11 +89,19 @@ Cohere 发布 Transcribe 2（20 亿参数）与 Transcribe 2 Nano（4.5 亿参�
 
 llama.cpp 发布 b13033，修复 CUDA 后端在 MUL_MAT_ID 和 ADD_ID 中对 id 为 -1 的跳过槽处理不一致的问题：MUL_MAT_ID 为该槽返回零行，ADD_ID 则复制 src0，CUDA 后端此前未做同样处理，导致相关用例此前被排除在 test-backend-ops 之外。该版本还限制了 MUL_MAT_ID 置零块的规模并裁剪了排序回退路径，避免在工作轮询停滞等情况下出现性能回退，并新增了 600 token 的跳过槽测试用例。
 
+[Cursor 将 Cloud Agents 改为默认支持团队多人协作](https://cursor.com/changelog/multiplayer-slack)
+
+Cursor 在 12 月 7 日的更新日志中说明，Cloud Agents 现在默认面向多人协作：用户在 Slack、Microsoft Teams 的频道或线程中提及 `@Build`，或在 GitHub PR 中提及 `@cursor` 后，同事可以中途加入、补充上下文或改写 Agent 的执行方向，Agent 也会即时确认任务并持续回报进度。在共享界面启动的 Agent 改用团队所有的服务账号运行，不再挂载创建者的个人密钥、文件与技能，因此不会因多人共用而暴露个人凭据。计费与归属跟随当前正在引导该 Agent 的成员，提交与 PR 归属也记在其名下；但这需要开启 Cloud Agents 设置中的 Team Followups，且在限制成员单独访问 Cloud Agent 的团队、个人自托管环境等场景下会回退为个人账号行为。
+
 ## 第一周（12月1日—6日）
 
-本周主线：开放权重模型继续扩展长上下文与本地运行，Qwen Code 和 Copilot 完善 Agent 权限与认证，FreeHand 增加云模型连接预设，llama.cpp 扩展 Metal 支持，后量子密码迁移与前沿模型评估进入公开讨论。
+本周主线：开放权重模型继续扩展长上下文与本地运行，Qwen Code 和 Copilot 完善 Agent 权限与认证，FreeHand 增加云模型连接预设，llama.cpp 扩展 Metal 支持，后量子密码迁移与前沿模型评估进入公开讨论，MCP 参考服务器与 OpenSSH 签名默认值同步调整。
 
 ### 12月6日（周日）
+
+[OpenSSH 上游支持 ES384 FIDO 密钥](https://github.com/openssh/openssh-portable/commit/67e5abf85fb0c6cab8d963e029f97ea3c5417941)
+
+OpenSSH 开发分支合入 ES384 FIDO 密钥支持，新增 `sk-ecdsa-sha2-nistp384@openssh.com` 与对应的 `sk-ecdsa-sha2-nistp384-cert-v01@openssh.com` 两种类型，把 FIDO 安全密钥从此前仅支持的 NIST-P256 扩展到 NIST-P384 曲线：签名仍按 FIDO2/CTAP2 规范使用 SHA-256 摘要，外层 ECDSA 签名则改用 SHA-384。提交说明标注已在 Yubikey 与（修改过的）OpenSK 上测试通过。改动同时更新了 PROTOCOL.u2f 文档版本，并为 ssh-keygen、ssh-add、ssh-keyscan 等默认身份文件路径加入 `id_ecdsa384_sk`。该提交已进入上游开发树但尚未包含在任何稳定发行版中，生产环境需要等待后续版本与各发行版的跟进。
 
 [Qwen Code v0.29.5 发布](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5)
 
@@ -69,6 +120,18 @@ llama.cpp 发布 b13030，为 Metal 后端补上 F8_E4M3 的反量化与内核�
 OpenAI 与 Anthropic 联合声明，两家在测试尚未发布的模型时分别发现部分互联网密码体系底层数学存在弱点。声明称这些弱点不涉及 NIST 的后量子密码标准，也不构成对公众的即时威胁，两家公司已将发现上报美国政府并限制相关访问权限，同时把自身系统向后量子密码迁移的计划从数年后提前到 2027 年上半年。两家公司表示测试模型的密码学能力属于发布前的常规评估做法，并说明相关方法与发现时间不予公开。该页面标注的发布日期为美西时间 12 月 5 日，按北京时间为 12 月 6 日。
 
 ### 12月5日（周六）
+
+[Simon Willison 发布 Datasette Agent 介绍视频](https://simonwillison.net/2026/dec/5/datasette-agent/)
+
+Datasette 作者 Simon Willison 在 12 月 5 日发布 Datasette Advent 第五天的视频，介绍可协助分析与探索 SQLite 数据的 AI 助手 Datasette Agent，本文按来源页面发布日期归档。演示展示了它与 Datasette Charts 的集成，包括让 Agent 为图表添加标注、解释可视化数据中的空缺。视频使用可通过 GitHub 登录试用的 agent.datasette.io 预览实例录制，登录仅用于限制滥用。视频中演示的 datasette-apps 插件此前已发布，本条动态为介绍视频而非插件首发。
+
+[OpenSSH 上游合入 ML-DSA-87 与 ECDSA P-384 复合签名](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94)
+
+OpenSSH 开发分支在 12 月 5 日合入基于 IETF draft-ietf-sshm-composite-sigs-01 的复合签名支持，新增 `ssh-mldsa87-p384` 密钥类型与对应的 `ssh-mldsa87-p384-cert` 证书类型，把 NIST 后量子签名标准 ML-DSA-87 与 ECDSA P-384 组合起来。提交信息明确写明「尚未默认启用」，且截至 12 月 6 日官网列出的最新稳定版仍是 11 月 5 日的 Portable OpenSSH 10.6p2，因此生产环境暂不受影响；同期该开发树还调整了默认签名算法偏好顺序，把 ML-DSA-44/Ed25519 混合签名排在首位、ECDSA P-384 次之。混合方案要求连接两端同时支持才能生效，迁移节奏仍取决于各发行版与托管服务的跟进情况。
+
+[MCP 参考服务器 v2.7.0 修复 32 个安全公告](https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0)
+
+Model Context Protocol 项目在 12 月 5 日发布参考服务器 v2.7.0，同步修复 32 个安全公告，其中 5 个严重、11 个高危、9 个中危、7 个低危，20 个集中在 mcp-server-git。严重级别的几条路径指向同一类问题：仓库自身定义的 Git 配置被当作可信输入，例如 git_merge 与 git_branch 会执行仓库指定的 gpg.program，git_add 在 gitlink 模式不是 160000 时会运行子模块的 filter 命令，另有 sparse index 与裸仓库路径可绕过 --repository 的隔离检查；影响范围是 mcp-server-git 与 mcp-server-fetch 在 2026.12.5 之前的所有版本、server-filesystem 2.4.2 之前、server-memory 2.2.3 之前与 server-everything 2.4.1 之前。公告以 GHSA 编号而非 CVE 标识，官方未在页面中列出对应的 CVE；server-memory 同时有一处行为变化：MEMORY_FILE_PATH 所在目录不存在时读接口改为返回错误而非空图谱。
 
 [TypeScript 7.1 RC 发布](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)
 
