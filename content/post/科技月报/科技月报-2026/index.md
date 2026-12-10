@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-09
+lastmod: 2026-12-10
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,17 +12,39 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月9日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月10日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第二周（12月7日—13日）
 
-本周主线：图像与视频模型转向可编辑、可控生成，Cloudflare 统一命令行工具正式发布，Hugging Face 推进后量子 SSH 迁移，编码 Agent 工具链继续补齐 MCP 连接管理与插件策略。
+本周主线：图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Hugging Face 一边推进后量子 SSH 迁移一边发布编码 Agent 记忆基准，Meta 开源跨模态脑记录基础模型，HashiCorp 因未授权访问暂停 HCP Terraform。
+
+### 12月10日（周四）
+
+[Midjourney 发布 V9 图像模型并设为默认版本](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version)
+
+Midjourney 官方版本文档写明 V9 于 12 月 9 日作为默认版本发布，官方发布帖时间为 12 月 9 日 20:19 UTC，对应北京时间 12 月 10 日凌晨，本文按北京时间归档。按文档说明，V9 比早期版本更贴合提示词，提示长度最高可达 V8.2 的四倍，文字（含较长段落）渲染更可靠，小物体与细纹理也更清晰；新增 Thinking 模式，可在提示末尾加 `--thinking` 或在图像菜单中开启；随附的 4K 放大器取代原有的 Subtle 与 Creative 放大器，标清图放大 4 倍、高清图放大 2 倍，统一输出到 4096 像素。文档同时说明，对 V9 图像的编辑仍使用随本次发布更新的 V8.2 编辑模型，因此编辑结果是 V8.2 图像，用户可随时切回 V8.2；官方文档未给出基准分数或价格调整说明。
+
+[HashiCorp 在 HCP Terraform 中发现未授权访问并暂停服务](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844)
+
+HashiCorp 在安全公告 HCSEC-2026-64 的 12 月 9 日 16:13 UTC 更新（北京时间 12 月 10 日 00:13）中说明，已在 HCP Terraform（原 Terraform Cloud）环境中发现未授权访问，正按事件响应流程调查，并采取暂停 HCP Terraform 服务的措施，状态页显示该服务为完全中断。公告称自托管与本地部署的 Vault、Terraform、Packer、Boundary、Consul、Nomad 不在此次访问范围内，releases.hashicorp.com 与 IBM Passport Advantage 上发布的产品版本以及 HashiCorp 维护的 Terraform provider（含 AWS、Azure、GCP）与 Vault 插件已核验为真实且未被篡改，第三方与社区 provider 不参与其 CI 与签名流程。官方建议用户检查活动日志中与公告所列指标（3 个 IP 地址与 2 个域名）相关的异常、用依赖锁文件固定 Terraform 依赖、仅从官方渠道获取 provider，并在调查完成前暂时避免自动升级。公告未说明入侵方式、起始时间以及是否有客户数据被访问，仅表示若确认客户或客户数据受影响将另行通知，整体调查仍在进行。
 
 ### 12月9日（周三）
 
 [OpenCode v2.5.0 发布](https://github.com/anomalyco/opencode/releases/tag/v2.5.0)
 
 OpenCode 发布 v2.5.0，主要变化集中在 MCP 连接管理与插件策略收紧：仅使用 2026-07-28 版 MCP 协议的远程服务器可在配置相同的目录间复用同一条连接，可为单个服务器设置 `pool: false` 以保留每个目录各自的连接；`plugin.use` 策略改为按 npm 实际安装到的内容校验，Git 或 URL 来源的插件需要精确的允许规则，`allow acme-*` 一类通配不再匹配，且在存在任意 deny 规则时 npm 无法解析的插件说明会被拦截。该版本还为 Copilot Auto 增加 Efficiency、Balance、Intelligence 三个档位并支持 `COPILOT_GITHUB_TOKEN` 连接加载模型，桌面端 Home 搜索可按标题检索整个服务端的会话，并新增实验性的 MCP 应用资源与调用端点（默认关闭，需开启 `mcp_apps`）。相应地，当提供商拒绝过多附件或请求体过大时，会话会先裁剪较旧的行内媒体再回退到压缩，这些行为变化可能影响既有工作流。
+
+[Google 向全球开放 Gemini agent，并在 Workspace 中推出 minis 协作 Agent](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace)
+
+Google 于 12 月 9 日宣布 Gemini agent 面向各种规模的组织全球开放：它接受目标而非分步指令，可在 Gmail、Chat、Docs、Sheets、Slides、Drive 等 Workspace 应用内跨应用执行多步任务，并在云端持续运行；同期推出处于预览阶段的专用协作 Agent「minis」，分个人与团队两种，团队 minis 拥有独立的企业身份、专属邮箱地址与 Workspace 账号，默认零访问权限。官方称该 Agent 针对 Gemini 4 Neon 优化，常规步骤会路由到更快更便宜的模型，管理员可选择启用 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型预计下周进入预览，并通过 300 余个 MCP 连接器与 20 余个验证插件接入外部系统，管理员可在统一管理控制台中管理 Agent、策略、用量与支出。推送范围上，Workspace 博客写明先向新的自助购买 Business Standard 与 Business Plus 客户（应用内与独立网页及移动端）以及 Business Starter 客户（仅独立端）逐步开放，既有符合条件的 Business 与 Enterprise 客户将在未来数周内分批获得，Enterprise Starter、Workspace for Education 与个人 Google One 账号暂不在范围内，受监管行业的数据驻留与合规控制预计 2027 年初逐步扩展。文中模型选择、连接器数量等均为 Google 自述，未见独立验证。
+
+[Hugging Face 发布编码 Agent 记忆基准 recall-eval](https://huggingface.co/blog/recall-eval)
+
+Hugging Face 于 12 月 9 日发布开源数据集与评测工具 recall-eval，用于衡量记忆工具能否在真实的编码 Agent 会话记录中找回答案：共 676 道问题、6 个子集，覆盖英文、中文与葡萄牙语，其中四个子集取自 Hub 上公开的真实编码 Agent 会话（Claude Code、Codex、pi 等），另两个为不含工具调用的 ShareGPT 对照集，并附带消息级标注、零依赖评分脚本与基线工具。官方给出的基线结果显示，在编码 Agent 子集上仅按单条消息做 BM25 检索时，有 19%–33% 的问题答案进不了前 30 个候选，重排序无法挽回；而不含工具调用的聊天对照集上，同一方法几乎都能命中。作者同时说明自家记忆工具 funes 在该数据集上调过参，因此其成绩不构成中立对比；该基准刚发布，尚无独立第三方复现结果。
+
+[Meta 发布覆盖五类脑记录模态的 Universal Brain Model](https://github.com/facebookresearch/universal-brain)
+
+Meta Brain & AI 团队于 12 月 9 日发布 Universal Brain Model，用一个共享 Transformer 编码器配合各设备专属的输入层，统一读取 EEG、MEG、颅内 EEG、fMRI 与 fNIRS 五类脑活动记录；模型在约 11.3 万小时公开记录上以掩码自编码方式预训练，遮盖 75% 的脑信号 token，并预测文本、语音、图像与视频刺激的特征。目前开放 XTiny（160 万参数）、Tiny（530 万）、Small（2100 万）与 Base（8500 万）四种编码器规模，3.08 亿参数的 Large 版本标注为即将推出；代码以 MIT 许可发布，权重为 CC BY-NC 4.0、仅限非商业用途，且已发布的 v0.1 权重仅在部分预训练研究数据上训练。论文称其 Large 版本在 Meta 自建的 NeuralBench（74 项任务、60 个对比模型）五类设备基准上均取得最高总分，官方同时把临床诊断、推断个人特质或心理状态列为超出适用范围，并说明预训练所用的公开数据集不代表所有人群与设备。
 
 ### 12月8日（周二）
 
