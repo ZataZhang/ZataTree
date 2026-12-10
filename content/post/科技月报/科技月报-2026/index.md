@@ -45,7 +45,6 @@ Hugging Face 于 12 月 9 日发布开源数据集与评测工具 recall-eval，
 [Meta 发布覆盖五类脑记录模态的 Universal Brain Model](https://github.com/facebookresearch/universal-brain)
 
 Meta Brain & AI 团队于 12 月 9 日发布 Universal Brain Model，用一个共享 Transformer 编码器配合各设备专属的输入层，统一读取 EEG、MEG、颅内 EEG、fMRI 与 fNIRS 五类脑活动记录；模型在约 11.3 万小时公开记录上以掩码自编码方式预训练，遮盖 75% 的脑信号 token，并预测文本、语音、图像与视频刺激的特征。目前开放 XTiny（160 万参数）、Tiny（530 万）、Small（2100 万）与 Base（8500 万）四种编码器规模，3.08 亿参数的 Large 版本标注为即将推出；代码以 MIT 许可发布，权重为 CC BY-NC 4.0、仅限非商业用途，且已发布的 v0.1 权重仅在部分预训练研究数据上训练。论文称其 Large 版本在 Meta 自建的 NeuralBench（74 项任务、60 个对比模型）五类设备基准上均取得最高总分，官方同时把临床诊断、推断个人特质或心理状态列为超出适用范围，并说明预训练所用的公开数据集不代表所有人群与设备。
-
 ### 12月8日（周二）
 
 [Google DeepMind 发布图像模型 Nano Banana 3，主打对象级编辑与图层拆分](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
@@ -63,6 +62,26 @@ Cloudflare 宣布统一命令行工具 cf 1.0 正式可用，并称其为所有�
 [Hugging Face 轮换 Hub SSH 主机密钥并启用后量子混合密钥交换](https://huggingface.co/blog/ssh-post-quantum)
 
 Hugging Face 公告将于 12 月 9 日 09:00 UTC 轮换 hf.co、ssh.hf.space 与 ssh.hf.jobs 的 SSH 主机密钥，每组新密钥都包含一个后量子主机密钥；三个端点自 12 月 3 日起提供 mlkem768x25519-sha256 混合后量子密钥交换，自 12 月 7 日起用户可在账号中登记 ssh-mldsa44-ed25519 密钥（OpenSSH 10.6 起支持，属可选项而非必须）。轮换后服务端将拒绝使用 SHA-1 签名的 RSA（ssh-rsa），也不再接受 DSA 密钥，Ed25519、ECDSA 与使用 SHA-2 签名的 RSA 继续可用；HTTPS 与令牌访问不受影响。官方同时说明服务器未实现 `UpdateHostKeys` 扩展，客户端需核对公告公布的指纹后手动更新 `known_hosts`，应避免使用未经认证的 `ssh-keyscan` 结果。官方在 12 月 9 日补充说明，OpenSSH 10.6 之前的客户端应跳过 `ssh-mldsa44-ed25519` 主机密钥条目，已添加的应移除，因为这类条目会导致 `ssh-keygen -R` 和 `ssh-keygen -H` 拒绝处理整个 `known_hosts` 文件，连其他主机的密钥维护也会受影响。
+
+[OpenCode v2.4.6 发布](https://github.com/anomalyco/opencode/releases/tag/v2.4.6)
+
+OpenCode 发布 v2.4.6。主要变化集中在媒体处理与远程访问控制：在 Gemini 原生接口（generate-content 与 interactions）上，read 工具可直接识别并读取 15 种音视频格式，并配有滚动媒体预算与按体积估算的压缩策略；会话在服务商拒绝过多附件或请求体过大时，会自动裁剪较早的内联媒体后再回退到压缩，带密码保护的 PDF 会在发送前被拦截。企业管理员可用托管策略禁用 experimental.server.pair，阻断配对链接、已配对会话、非回环地址请求与远程隧道启动，同时保留本地访问。桌面端支持在输入框中以 @ 引用已附带的图片和文件，粘贴图片会自动插入引用标记。版本还升级了 Code Mode 的 JavaScript 引擎，并允许子代理自动化指定目标模型。
+
+[Firefox 162 发布](https://developer.mozilla.org/docs/Mozilla/Firefox/Releases/162)
+
+Mozilla 于 12 月 8 日发布 Firefox 162，面向 Web 开发者的变更包括：默认启用 CSS Typed Object Model，支持多个 `<script type="importmap">` 元素与 HTTP 流式请求体，正则表达式新增 `\A` 与 `\z` 边界断言，HTML 侧新增 `sectionheader`/`sectionfooter` ARIA 角色与默认开启的 `headingoffset` 属性。另有若干移除与废弃项，包括部分仅 Firefox 支持的 Gamepad 属性转为废弃。这些是浏览器实现层面的能力变化，跨浏览器行为是否一致仍需在目标环境实测。
+
+[Claude Code v2.1.339 发布](https://github.com/anthropics/claude-code/releases/tag/v2.1.339)
+
+Anthropic 发布 Claude Code v2.1.339。主要变化包括：Bedrock、Vertex 与 Foundry 上的 `/model` 选择器新增 Haiku 5.5；Code Mode 增加 Remote Control、`/background` 与 `/fork`，Remote Control 会话新增查看运行中命令的实时输出；同一会话切换到不同账号或组织继续时，终端会先提示退出、切换登录或在副本中继续。版本同时对自动模式（auto mode）的本地分类器安全检查发出结束提示：直接连接 Anthropic 或经由网关但未收到服务端检查的会话将出现警告，官方文档说明后续这类操作需要逐条批准，没有网关透传时该回退路径不提供任何安全检查。面向自托管运行器的用户还需注意两项破坏性变更，包括 `--trust-workspace false` 的主机配置需提前写入 `settings.json`，以及 Kubernetes 挂载配置的读取方式调整。该版本 npm 发布时间为美西时间 12 月 7 日晚间，按北京时间为 12 月 8 日。
+
+[Cohere 发布开放权重语音识别模型 Transcribe 2 与 Transcribe 2 Nano](https://cohere.com/blog/transcribe-2)
+
+Cohere 发布 Transcribe 2（20 亿参数）与 Transcribe 2 Nano（4.5 亿参数）两款开放权重语音识别模型，采用 Apache 2.0 许可，支持 14 种语言，新增词级时间戳、自动语种识别以及逐字与润稿两种转写模式。官方称 Transcribe 2 在 Hugging Face Open ASR Leaderboard 的英语与多语两个赛道均排名第一，7 个公开英语数据集平均词错误率 4.39%，较上一代下降 1.87 个百分点；Nano 版以约四分之一体积达到上一代的准确度，并在英语基准上优于 ElevenLabs Scribe v3 与 Mistral Voxtral Mini Transcribe 3。上述数字均为 Cohere 自行评测并提交的结果，其人工评测也由发布方组织；该博客与技术报告标注的日期为 12 月 7 日，按北京时间为 12 月 8 日。权重已在 Hugging Face 提供，支持 Transformers 与 vLLM 部署。
+
+[蚂蚁 inclusionAI 开源 Ling-3.2-flash 权重](https://huggingface.co/inclusionAI/Ling-3.2-flash)
+
+蚂蚁集团旗下 inclusionAI 公开 Ling-3.2-flash 权重，采用 MIT 许可，可下载、可自部署与微调。该模型是原生多模态混合专家模型，总参数 5600 亿、每 token 激活 250 亿，原生支持文本、图像与视频输入；架构为 63 层 KDA 线性注意力与 9 层 Gated MLA 交替的 7:1 混合线性布局，512 个路由专家加 1 个共享专家、每 token 激活 8 个。模型卡称其 DeepSWE 得分 72.1%、Terminal-Bench-Science 0.1 为 19.1%、Artificial Analysis 智能指数由 30 升至 33；这些均为 inclusionAI 自评，未见独立复现。1M 上下文通过 YaRN 缩放实现，原始长度为 262144，官方给出的部署参考为 8 张 141GB 级 GPU 或 4 卡 Blackwell 节点，普通单机难以承载。官方公告发布于美西时间 12 月 7 日，对应北京时间 12 月 8 日。
 
 ### 12月7日（周一）
 
