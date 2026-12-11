@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-10
+lastmod: 2026-12-11
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,21 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月10日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月11日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第二周（12月7日—13日）
 
-本周主线：图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Hugging Face 一边推进后量子 SSH 迁移一边发布编码 Agent 记忆基准，Meta 开源跨模态脑记录基础模型，HashiCorp 因未授权访问暂停 HCP Terraform。
+本周主线：图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Anthropic 让主动式工作 Agent 走出研究预览，语音转写与可观测性领域出现面向自托管的专用模型，Hugging Face 一边推进后量子 SSH 迁移一边发布编码 Agent 记忆基准，Meta 开源跨模态脑记录基础模型，HashiCorp 因未授权访问暂停 HCP Terraform。
+
+### 12月11日（周五）
+
+[Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转文字模型](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/)
+
+Google 官方博客的发布时间为 12 月 10 日 17:00 UTC（北京时间 12 月 11 日 01:00），本文按北京时间归档；两款模型是首批采用新命名体系的 Gemini Audio 模型，Transcribe Live 1 面向实时流式的级联语音 Agent 与 8kHz 电话通话、支持 88 种语言，Transcribe 1 面向最长 8 小时的预录长音频、支持 93 种语言并提供词级时间戳与最多 8 位说话人分离，两者都支持单次请求传入最多 1000 个自定义术语并自动返回语种标签。官方称在 Voice Arena 上 Transcribe Live 1 的流式词错误率与实体准确度排名第一，在 Artificial Analysis 上其流式词错误率为 2.6%、Transcribe 1 的非流式词错误率由前代 Gemini 3.5 Transcribe 的 2.6% 降至 2.2%，处理预录音频比前代快约 30%。两款模型即日起通过 Gemini API、Google AI Studio 与 Gemini for business 提供，并在 Gemini 应用与 YouTube 自动字幕上线，Chrome 与 Google Antigravity 陆续推送。上述基准与排名由 Google 自行选取并引用，文中合作伙伴评价为官方挑选的早期用户反馈，尚无独立第三方评测。
+
+[OpenAI 于 12 月 11 日停用 gpt-5 系列与 o3 等六个 API 模型](https://developers.openai.com/api/docs/deprecations)
+
+OpenAI 官方弃用页列明，gpt-5、gpt-5-mini、gpt-5-nano、gpt-5-pro、o3 与 o3-pro 及其日期快照的停用日期均为 12 月 11 日，通知日期为 6 月 11 日，符合官方对正式可用模型至少提前六个月通知的承诺。官方逐条给出的替代模型为：gpt-5 与 o3 迁移到 gpt-6.2-sol，gpt-5-mini 迁移到 gpt-6.1-terra，gpt-5-nano 迁移到 gpt-6-luna，gpt-5-pro 与 o3-pro 则在 Responses API 中改用 gpt-6.2-sol 并开启 reasoning.mode: pro。按页面说明，弃用状态下的模型在停用日前仍可调用，停用后不再接受标准 API 请求；迁移前需要用真实流量对比替代模型的输出、延迟与单价，不同档位的定价并不相同。同一页面显示下一批停用集中在 2027 年 1 月 6 日、14 日与 20 日，涉及 tts-1、GPT-4o、GPT-4.1 等音频与 GPT-4 时代的模型。
 
 ### 12月10日（周四）
 
@@ -27,6 +37,18 @@ Midjourney 官方版本文档写明 V9 于 12 月 9 日作为默认版本发布�
 [HashiCorp 在 HCP Terraform 中发现未授权访问并暂停服务](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844)
 
 HashiCorp 在安全公告 HCSEC-2026-64 的 12 月 9 日 16:13 UTC 更新（北京时间 12 月 10 日 00:13）中说明，已在 HCP Terraform（原 Terraform Cloud）环境中发现未授权访问，正按事件响应流程调查，并采取暂停 HCP Terraform 服务的措施，状态页显示该服务为完全中断。公告称自托管与本地部署的 Vault、Terraform、Packer、Boundary、Consul、Nomad 不在此次访问范围内，releases.hashicorp.com 与 IBM Passport Advantage 上发布的产品版本以及 HashiCorp 维护的 Terraform provider（含 AWS、Azure、GCP）与 Vault 插件已核验为真实且未被篡改，第三方与社区 provider 不参与其 CI 与签名流程。官方建议用户检查活动日志中与公告所列指标（3 个 IP 地址与 2 个域名）相关的异常、用依赖锁文件固定 Terraform 依赖、仅从官方渠道获取 provider，并在调查完成前暂时避免自动升级。公告未说明入侵方式、起始时间以及是否有客户数据被访问，仅表示若确认客户或客户数据受影响将另行通知，整体调查仍在进行。
+
+[Anthropic 结束 Claude Duet 研究预览并取消候补名单](https://claude.com/resources/articles/claude-duet-waitlist-lifted)
+
+Anthropic 更新日志与发布文章标注日期为 12 月 10 日。Claude Duet 是独立应用形式的主动式工作 Agent，默认运行 Claude Opus 5.5，在云端拥有自己的计算机与浏览器，会在一天中检查已连接的邮箱、日历等工具并自行接手任务，每天早晨发送一份简报；本次面向 150 余个国家的 Pro、Max、Ultra 与 Team 订阅用户在 iOS、Android、Mac 与网页端开放，欧洲经济区、英国与瑞士暂未覆盖，Enterprise 需申请私有测试版。官方称相比研究预览版，Duet 在邮件、日历与文档类工作开始前的询问次数减少约三分之一，需要决策时会附带建议；付款与删除等高风险操作仍需批准，用户可设置常驻规则，并可在新的 Tasks 页查看进行中、已保存与历史任务，也可实时观看其浏览器并随时接管。Duet 的用量计入与 Claude、Claude Code 相同的套餐额度，复杂任务的消耗会明显高于普通对话；"减少约三分之一"等改进为 Anthropic 自述，未提供外部基准。
+
+[Grafana Labs 发布开放权重可观测性模型 O11y-1 Flash 与 Agent 判定模型 Gavel-1](https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models)
+
+Grafana Labs 新闻稿标注日期为 12 月 10 日。O11y-1 Flash 基于 Qwen3.8-27B，用 11,976 条由 Grafana Assistant 在内部评测任务中配合合成数据生成的助手回合样本微调，用于在团队自有基础设施上建仪表盘、写查询与排查故障，权重以 Apache 2.0 提供 BF16 与 FP8 两个版本，需自行部署并通过开源 Grafana MCP 服务器接入；Gavel-1 则用于阅读 Agent 会话并判断其是否完成了用户要求。官方称在公开基准 o11y-bench 上，O11y-1 Flash 三次尝试全部通过的任务为 64 项中的 52 项（81.3%），而该榜单上 Qwen3.8-27B 的最好成绩为 41 项（64.1%）；Gavel-1 在其内部 JudgeBench 上得分 88 分，高于此前判定模型的 66 分，单次判定约 1.1 秒。发布范围上，O11y-1 Flash 仅支持自托管，不进入 Grafana Cloud，也不被 Grafana Assistant 使用；Gavel-1 完整版目前只在 Grafana Cloud 的 Agent Observability 中私有预览，较小的 Gavel-1 Flash 与 Gavel-1 Nano 为开放权重。上述基准为 Grafana 自建或内部评测，训练数据来自内部任务与合成数据，尚无独立第三方复现。
+
+[Google DeepMind 发布 AlphaFold Kinome 并公开 1.5 亿余条激酶信号预测](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)
+
+Google DeepMind 博客标注日期为 12 月 10 日。AlphaFold Kinome 基于 AlphaFold 3，把激酶、全长靶蛋白与必需的化学辅因子放在同一三维空间中建模，预测哪些激酶会在蛋白的哪个位点添加磷酸基团；官方称目前跨物种超过 95% 的已知蛋白磷酸化位点仍不清楚由哪个激酶负责。官方评测称，在人类未见位点上对全部 372 个活性丝氨酸与苏氨酸激酶排序时，已知激酶平均进入前 12 位，而湿实验肽段筛选约为前 33 位，可把需要验证的候选名单缩短近三分之二；模型同时给出成对互作概率与位点可信度两项分数，最低可信度档用于提示放弃判断而非给出弱猜测。与 EMBL-EBI 合作，DeepMind 在 AlphaFold 数据库中公开了覆盖人类与小鼠、果蝇、线虫、芽殖酵母、裂殖酵母六种物种的 1.5 亿余条预测，并免费供非商业研究使用，同时提供面向 Google Antigravity 的 AlphaFold Kinome Science Skill。文中裂殖酵母的活细胞验证来自与 Francis Crick 研究所 Paul Nurse 实验室的合作，准确度数字均为 DeepMind 自评，未见独立复现。
 
 ### 12月9日（周三）
 
