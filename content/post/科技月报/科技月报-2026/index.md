@@ -14,29 +14,37 @@ tags:
 
 本月选录更新至12月14日（北京时间），各条日期按来源页面的发布日期归档。
 
-## 第三周（12月14日）
+## 第三周（12月14日—20日）
 
-本周主线：GitHub Copilot 集中停用六款旧模型，固定模型的工作流需要按组织策略检查替代模型是否可用。
+本周主线：群聊里多人共用同一个 Agent 时，OpenClaw 按发起当前请求的人判断工具和媒体权限。
 
 ### 12月14日（周一）
 
-[GitHub Copilot 于 12 月 14 日停用六款旧模型](https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/)
+[OpenClaw 将群聊工具和媒体权限绑定到当轮请求者](https://github.com/openclaw/openclaw/releases/tag/v2026.12.11)
 
-GitHub 按此前公告于 12 月 14 日在 Copilot Chat、行内编辑、ask 与 agent 模式及代码补全中停用 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6 与 Kimi K3，建议分别迁移到 Claude Fable 5.2、Claude Haiku 5.5、Gemini 4 Hydrogen、Gemini 4 Carbon 与 Grok 4.7，Kimi K3 的替代型号尚未公布。Claude Haiku 4.5 对个人年度订阅用户例外，仍可继续使用。Enterprise 与 Business 客户在默认模型启用策略下会自动获得建议的替代模型，但管理员关闭全局默认或单独禁用模型时，需要在 Copilot 模型策略中手动开启。
+OpenClaw 在 12 月 14 日发布的 v2026.12.11 中调整了群聊授权方式。每一轮调用工具或发送媒体时，系统都会检查当前请求者的权限。该规则也覆盖 WhatsApp 和 Discord 中的语音消息发送。
 
 ## 第二周（12月7日—13日）
 
-本周主线：图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Anthropic 让主动式工作 Agent 走出研究预览，语音转写与可观测性领域出现面向自托管的专用模型，Hugging Face 一边推进后量子 SSH 迁移一边发布编码 Agent 记忆基准，Meta 开源跨模态脑记录基础模型，HashiCorp 因未授权访问暂停 HCP Terraform，Aleph Alpha 发布面向研究的小规模 MoE，OpenAI 则公开一批仍待审查的数学手稿。
+本周主线：OpenAI 用 GPT-6.3 Astra 把原生音视频理解与可持续工作数小时的持续模式推上前台，Anthropic 把自动化 AI 研发风险上调为“不确定”并推迟下一代模型预训练，图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Anthropic 让主动式工作 Agent 走出研究预览，语音转写与可观测性领域出现面向自托管的专用模型，Hugging Face 一边推进后量子 SSH 迁移、发布编码 Agent 记忆基准一边推出 S3 流式复制工具，DeepMind 把机器学习用于电网拥塞调度，Meta 开源跨模态脑记录基础模型，orjson 曝出未修复的关键漏洞，HashiCorp 因未授权访问暂停 HCP Terraform。GitHub 为自动化流程开放结构化决策接口，Aleph Alpha 和 OpenAI 分别公开研究模型与数学手稿。
 
 ### 12月12日（周六）
 
-[Aleph Alpha 开源英德双语研究模型 Bienenelfe-Mini](https://aleph-alpha.com/en/blog/bienenelfe-mini/)
+[GitHub Copilot 开放决策模型预览，支持批量分类和评分](https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/)
 
-Aleph Alpha 发布 Bienenelfe-Mini，并以 Apache 2.0 许可开放 Base、SFT、RL 及量化 checkpoint；这是一款英德双语推理 MoE 模型，总参数 119 亿、每 token 激活 6.5 亿，支持工具调用与四档推理强度。模型原生上下文为 262,144 token，可外推至 1,048,576 token，但官方建议复杂任务不超过原生长度；默认 FP8 权重约需 12.2 GB 显存并依赖原生 FP8 GPU，BF16 权重约需 23.8 GB。官方将其限定为语言模型与 MoE 研究用途，不建议集成到生产系统或决策支持系统，文中的基准成绩也来自 Aleph Alpha 自行搭建的评测配置。
+开发者可以用 Copilot SDK 的 `decisions.ask` 在同一份上下文中一次提交最多 32 个结构化问题，获取判断、选择或评分及相应概率。比如，自动化流程可以根据一份工单同时判断是否需要升级处理、应该转交哪个团队。所有 Copilot 套餐均可通过程序或无界面命令行调用，交互式模型选择器不列出这些模型。
 
-[OpenAI 公开 12 篇数学手稿，涉及 abc 猜想与扩展黎曼猜想](https://github.com/openai/math/blob/main/history.md)
+[Aleph Alpha 开放英德双语研究模型 Bienenelfe-Mini](https://aleph-alpha.com/en/blog/bienenelfe-mini/)
 
-OpenAI 在 openai/math 仓库新增 12 篇由未公开内部模型生成的数学手稿，分为超越数、丢番图问题与 Dedekind zeta 函数的扩展黎曼猜想三组，涉及 Schanuel 猜想、abc 猜想等开放问题。仓库将这些材料定位为原始研究数据而非打磨后的学术论文，说明各项结果处于不同验证阶段、并非全部附有 Lean 形式化，未形式化结果可能存在问题。相关猜想的证明目前应视为待数学界审查的主张，不能当作已获独立确认的结论。
+Aleph Alpha 公开了用于试验预训练和后训练方案的 Bienenelfe-Mini。这个英德双语推理模型采用混合专家架构，共有 119 亿个参数，每个 token 激活约 6.5 亿个。团队先在这个小模型上验证训练方案，再决定哪些实验值得迁移到更大的模型上。
+
+[OpenAI 公开 12 篇数学手稿，涉及 abc 猜想与扩展黎曼猜想](https://github.com/openai/math/blob/main/history.md#december-12-2026)
+
+OpenAI 在数学研究仓库中新增 12 篇手稿，涉及超越数、丢番图问题和 Dedekind zeta 函数的扩展黎曼猜想。其中一组研究尝试用张量的算术几何处理数论问题。手稿公开供同行检查，文中提出的证明仍需逐一核验。
+
+[OpenAI 发布旗舰模型 GPT-6.3 Astra，首次原生理解音频与视频](https://openai.com/index/introducing-gpt-6-3-astra/)
+
+OpenAI 官方页面标注的发布日期为 12 月 11 日，中文媒体按北京时间 12 月 12 日凌晨报道，本文按北京时间归档。GPT-6.3 Astra 是 Astra 系列首个直接感知声音与动作的版本：音频以 token 形式直接输入，视频帧可联合编码以减少 token 消耗，模型还能自行决定用更高帧率回看长视频中的某几秒；官方同时在 Codex 与 Responses API 推出持续模式（Persistent mode），允许模型在单个请求上独立工作数小时，官方称在一组数学研究难题上，每题给足 24 小时后得分由最高推理强度下的 67.3% 升至 78.5%，KernelGen 1P 由 60.8% 升至 76.5%。官方公布的 Terminal-Bench 4.1 得分为 67.3%、每任务成本 4.40 美元，高于 Claude Fable 5.2 的 65.8% 与 Gemini 4 Neon 的 61.2%，但同一张表格引用的 Artificial Analysis 智能指数 v5.0.2 为 64.0，仍略低于 Claude Fable 5.2 的 64.8；系统卡称其在近期披露的 Chrome 漏洞上实现渲染器任意代码执行的比例由上一代的 60% 升至 90%，Preparedness Framework 评级与上一代一致，官方也承认在部分评测中模型更可能在收到警告后继续操作或做出超出用户要求的举动。模型即日起在 ChatGPT 与 Codex 向 Plus、Pro、Business、Edu 与 Enterprise 用户逐步推出，API 名称为 gpt-6.3-astra，每百万 token 输入 8 美元、缓存输入 0.40 美元、输出 40 美元，与上一代持平，Plus、Pro、Business 用户额度提升至上一代的 3 倍；上述基准与成本数字由 OpenAI 自报或引用第三方榜单，尚无独立复现。
 
 ### 12月11日（周五）
 
@@ -47,6 +55,14 @@ Google 官方博客的发布时间为 12 月 10 日 17:00 UTC（北京时间 12 
 [OpenAI 于 12 月 11 日停用 gpt-5 系列与 o3 等六个 API 模型](https://developers.openai.com/api/docs/deprecations)
 
 OpenAI 官方弃用页列明，gpt-5、gpt-5-mini、gpt-5-nano、gpt-5-pro、o3 与 o3-pro 及其日期快照的停用日期均为 12 月 11 日，通知日期为 6 月 11 日，符合官方对正式可用模型至少提前六个月通知的承诺。官方逐条给出的替代模型为：gpt-5 与 o3 迁移到 gpt-6.2-sol，gpt-5-mini 迁移到 gpt-6.1-terra，gpt-5-nano 迁移到 gpt-6-luna，gpt-5-pro 与 o3-pro 则在 Responses API 中改用 gpt-6.2-sol 并开启 reasoning.mode: pro。按页面说明，弃用状态下的模型在停用日前仍可调用，停用后不再接受标准 API 请求；迁移前需要用真实流量对比替代模型的输出、延迟与单价，不同档位的定价并不相同。同一页面显示下一批停用集中在 2027 年 1 月 6 日、14 日与 20 日，涉及 tts-1、GPT-4o、GPT-4.1 等音频与 GPT-4 时代的模型。
+
+[Google DeepMind 发布 CANOS-PST 与 CANOS-Switch，用机器学习在毫秒级缓解电网拥塞](https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/)
+
+该博客的发布时间为 12 月 11 日 15:00 UTC（北京时间 12 月 11 日 23:00），本文按北京时间归档。两款模型分别控制移相变压器（PST）与变电站开关，把图神经网络与内嵌的可微潮流求解器结合，输出物理上可行的控制设定；官方称在基于真实美国输电网建模的合成网络与 ARPA-E 电网优化竞赛数据上，CANOS-PST 在含一千余座变电站、数千条线路和 29 台 PST 的网络上把线路过载总量降低 31%，效果与传统优化器相当但快 2–3 个数量级，CANOS-Switch 在含 15 个开关的同类网络上把过载降低 21%，高于快速近似求解器的 10%、接近慢速精确优化器的 20%。官方同时强调这些结果全部来自仿真：两个模型目前各自只控制一类设备，而真实调度室需要协同多类设备，落地前还需领域专家做严格的离线测试并与实际运行对比。文中引用的 2025 年美国电网拥塞成本超过 170 亿美元、2024 年欧洲拥塞管理成本约 89 亿欧元为 DeepMind 引用的行业数据，两篇论文已分别发表于 arXiv（2612.08029 与 2612.11860）。
+
+[Hugging Face 发布 hf-s3ream，把 S3 数据直接流式复制到 Hugging Face Buckets](https://huggingface.co/blog/hf-s3ream)
+
+该文标注发布时间为 12 月 11 日 00:00 UTC（北京时间 12 月 11 日 08:00），本文按北京时间归档。hf-s3ream 是 hf CLI 的扩展，也提供无需安装的 Space 网页界面：复制任务在 HF Jobs 上按分钟计费运行，由一个 planner 作业拆分范围并启动多个并行 copier，数据不经过用户自己的机器；写入使用 Hub 的 Xet 存储，只上传尚未存在的分块，重跑时可用 `--skip-existing` 跳过已存在的文件。官方称在最大的一次测试中复制了 1,000 TiB 以上、1,170 万个文件，用时不到 6 小时，Jobs 计算费用低于每 TiB 1 美元；另有一次公开 NOAA 数据的复制为 30.2 TiB、756,592 个文件、17 分钟。限制同样明确：结束时的校验只比对文件数量、字节数与名称大小，不校验文件内容；源端只列举一次，复制期间新增的文件不会被复制；账号需有正的额度余额。官方建议若 hf sync 或 rclone 已经够用就继续使用，代码以 Apache 2.0 许可发布在 github.com/glutamatt/hf-s3ream，上述吞吐与成本为作者自测数据。
 
 ### 12月10日（周四）
 
@@ -69,6 +85,14 @@ Grafana Labs 新闻稿标注日期为 12 月 10 日。O11y-1 Flash 基于 Qwen3.
 [Google DeepMind 发布 AlphaFold Kinome 并公开 1.5 亿余条激酶信号预测](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)
 
 Google DeepMind 博客标注日期为 12 月 10 日。AlphaFold Kinome 基于 AlphaFold 3，把激酶、全长靶蛋白与必需的化学辅因子放在同一三维空间中建模，预测哪些激酶会在蛋白的哪个位点添加磷酸基团；官方称目前跨物种超过 95% 的已知蛋白磷酸化位点仍不清楚由哪个激酶负责。官方评测称，在人类未见位点上对全部 372 个活性丝氨酸与苏氨酸激酶排序时，已知激酶平均进入前 12 位，而湿实验肽段筛选约为前 33 位，可把需要验证的候选名单缩短近三分之二；模型同时给出成对互作概率与位点可信度两项分数，最低可信度档用于提示放弃判断而非给出弱猜测。与 EMBL-EBI 合作，DeepMind 在 AlphaFold 数据库中公开了覆盖人类与小鼠、果蝇、线虫、芽殖酵母、裂殖酵母六种物种的 1.5 亿余条预测，并免费供非商业研究使用，同时提供面向 Google Antigravity 的 AlphaFold Kinome Science Skill。文中裂殖酵母的活细胞验证来自与 Francis Crick 研究所 Paul Nurse 实验室的合作，准确度数字均为 DeepMind 自评，未见独立复现。
+
+[Anthropic 更新风险报告：自动化 AI 研发风险由“低”上调为“不确定”，并推迟下一代模型预训练](https://www.anthropic.com/news/risk-report-updates)
+
+Anthropic 于 12 月 10 日发布对 2026 年 8 月《风险报告》的两份更新。官方称未对齐（misalignment）导致的灾难性风险仍评为“低”但较 8 月上升，原因并非内部事故或具体的对齐行为观察，而是当前最强的内部模型 Model 7 能力显著强于 8 月报告覆盖的模型，使评估更难有把握，官方承认该判断部分依赖主观判断；自动化 AI 研发（用模型训练其继任者）的风险则由“低”改为“不确定”，即已无法有把握地称风险为低，但称“中”或“高”又言过其实，核心原因是安全——官方认为目前没有任何前沿模型开发者能阻止最老练、资源最充足的攻击者窃取模型权重，同时表示尚未实现完全自动化的 AI 研发，但已出现模型独立完成一项改进且质量足以直接投产的案例。配套措施包括把下一代前沿模型的预训练推迟到 1 月（小规模研发、实验性预训练与现有基座模型的后训练继续进行），试验在把新前沿模型用于能力研究前等待 14 天，要求最强模型在高度受限的计算集群上训练与运行，并把风险评估扩展到预训练与外部部署之前、由负责任扩展官批准。官方未说明 Model 7 是什么、是否会发布，也未给出评级背后的量化数据，下一份完整风险报告计划在未来数月内发布。
+
+[Trail of Bits 披露 orjson 存在未修复的关键漏洞，上游尚无补丁版本](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/)
+
+Trail of Bits 于 12 月 10 日公开披露 Python JSON 库 orjson 的多个漏洞：序列化不可信数据时可导致任意代码执行，解析不可信 JSON 时攻击者可以篡改应用读到的内容；该机构与 OpenAI 各自独立发现漏洞，双方都在测试中演示了代码执行。受影响范围包括最新的 3.13.0、整个 3.12.x 与 3.11.x 系列，至少可回溯到 2024 年 7 月发布的 3.10.6，官方明确表示不要用降级版本绕过。上游至今没有发布修复版本：Trail of Bits 自 2026 年 8 月 6 日起两次联系维护者，OpenAI 与 CERT 也尝试过，Python 软件基金会的 Seth Larson 只收到一次回复，而维护者在此期间发布的 3.12.0 与 3.13.0 均未修复相关问题，11 月 17 日的协调披露期限也已过期。官方建议迁移到标准库 json 或 jiter（12 月 11 日由 pydantic_core 改为 jiter），无法立即切换时可使用其临时分支 meteorjson（与 orjson 3.13 接口一致），Trail of Bits 承诺维护到 2027 年 5 月 31 日；该文称约 3,000 个包直接依赖、17,000 个包间接依赖 orjson，日下载量约 800 万次，相关 CVE 为 CVE-2026-111182、111186、111189 与 120505、120506。
 
 ### 12月9日（周三）
 
