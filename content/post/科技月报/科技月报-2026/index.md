@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-11
+lastmod: 2026-12-14
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,31 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月11日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月14日（北京时间），各条日期按来源页面的发布日期归档。
+
+## 第三周（12月14日）
+
+本周主线：GitHub Copilot 集中停用六款旧模型，固定模型的工作流需要按组织策略检查替代模型是否可用。
+
+### 12月14日（周一）
+
+[GitHub Copilot 于 12 月 14 日停用六款旧模型](https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/)
+
+GitHub 按此前公告于 12 月 14 日在 Copilot Chat、行内编辑、ask 与 agent 模式及代码补全中停用 Claude Fable 5、Claude Haiku 4.5、Gemini 3.8 Flash、Gemini 4 Argon、Grok 4.6 与 Kimi K3，建议分别迁移到 Claude Fable 5.2、Claude Haiku 5.5、Gemini 4 Hydrogen、Gemini 4 Carbon 与 Grok 4.7，Kimi K3 的替代型号尚未公布。Claude Haiku 4.5 对个人年度订阅用户例外，仍可继续使用。Enterprise 与 Business 客户在默认模型启用策略下会自动获得建议的替代模型，但管理员关闭全局默认或单独禁用模型时，需要在 Copilot 模型策略中手动开启。
 
 ## 第二周（12月7日—13日）
 
-本周主线：图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Anthropic 让主动式工作 Agent 走出研究预览，语音转写与可观测性领域出现面向自托管的专用模型，Hugging Face 一边推进后量子 SSH 迁移一边发布编码 Agent 记忆基准，Meta 开源跨模态脑记录基础模型，HashiCorp 因未授权访问暂停 HCP Terraform。
+本周主线：图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Anthropic 让主动式工作 Agent 走出研究预览，语音转写与可观测性领域出现面向自托管的专用模型，Hugging Face 一边推进后量子 SSH 迁移一边发布编码 Agent 记忆基准，Meta 开源跨模态脑记录基础模型，HashiCorp 因未授权访问暂停 HCP Terraform，Aleph Alpha 发布面向研究的小规模 MoE，OpenAI 则公开一批仍待审查的数学手稿。
+
+### 12月12日（周六）
+
+[Aleph Alpha 开源英德双语研究模型 Bienenelfe-Mini](https://aleph-alpha.com/en/blog/bienenelfe-mini/)
+
+Aleph Alpha 发布 Bienenelfe-Mini，并以 Apache 2.0 许可开放 Base、SFT、RL 及量化 checkpoint；这是一款英德双语推理 MoE 模型，总参数 119 亿、每 token 激活 6.5 亿，支持工具调用与四档推理强度。模型原生上下文为 262,144 token，可外推至 1,048,576 token，但官方建议复杂任务不超过原生长度；默认 FP8 权重约需 12.2 GB 显存并依赖原生 FP8 GPU，BF16 权重约需 23.8 GB。官方将其限定为语言模型与 MoE 研究用途，不建议集成到生产系统或决策支持系统，文中的基准成绩也来自 Aleph Alpha 自行搭建的评测配置。
+
+[OpenAI 公开 12 篇数学手稿，涉及 abc 猜想与扩展黎曼猜想](https://github.com/openai/math/blob/main/history.md)
+
+OpenAI 在 openai/math 仓库新增 12 篇由未公开内部模型生成的数学手稿，分为超越数、丢番图问题与 Dedekind zeta 函数的扩展黎曼猜想三组，涉及 Schanuel 猜想、abc 猜想等开放问题。仓库将这些材料定位为原始研究数据而非打磨后的学术论文，说明各项结果处于不同验证阶段、并非全部附有 Lean 形式化，未形式化结果可能存在问题。相关猜想的证明目前应视为待数学界审查的主张，不能当作已获独立确认的结论。
 
 ### 12月11日（周五）
 
