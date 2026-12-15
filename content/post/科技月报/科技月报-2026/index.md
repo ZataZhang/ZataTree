@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-12
+lastmod: 2026-12-14
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,35 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月12日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月14日（北京时间），各条日期按来源页面的发布日期归档。
+
+## 第三周（12月14日—20日）
+
+本周主线：群聊里多人共用同一个 Agent 时，OpenClaw 按发起当前请求的人判断工具和媒体权限。
+
+### 12月14日（周一）
+
+[OpenClaw 将群聊工具和媒体权限绑定到当轮请求者](https://github.com/openclaw/openclaw/releases/tag/v2026.12.11)
+
+OpenClaw 在 12 月 14 日发布的 v2026.12.11 中调整了群聊授权方式。每一轮调用工具或发送媒体时，系统都会检查当前请求者的权限。该规则也覆盖 WhatsApp 和 Discord 中的语音消息发送。
 
 ## 第二周（12月7日—13日）
 
-本周主线：OpenAI 用 GPT-6.3 Astra 把原生音视频理解与可持续工作数小时的持续模式推上前台，Anthropic 把自动化 AI 研发风险上调为“不确定”并推迟下一代模型预训练，图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Anthropic 让主动式工作 Agent 走出研究预览，语音转写与可观测性领域出现面向自托管的专用模型，Hugging Face 一边推进后量子 SSH 迁移、发布编码 Agent 记忆基准一边推出 S3 流式复制工具，DeepMind 把机器学习用于电网拥塞调度，Meta 开源跨模态脑记录基础模型，orjson 曝出未修复的关键漏洞，HashiCorp 因未授权访问暂停 HCP Terraform。
+本周主线：OpenAI 用 GPT-6.3 Astra 把原生音视频理解与可持续工作数小时的持续模式推上前台，Anthropic 把自动化 AI 研发风险上调为“不确定”并推迟下一代模型预训练，图像模型继续转向可编辑、可控生成，Google 把通用 Agent 与 minis 推进 Workspace 并开放第三方模型，Anthropic 让主动式工作 Agent 走出研究预览，语音转写与可观测性领域出现面向自托管的专用模型，Hugging Face 一边推进后量子 SSH 迁移、发布编码 Agent 记忆基准一边推出 S3 流式复制工具，DeepMind 把机器学习用于电网拥塞调度，Meta 开源跨模态脑记录基础模型，orjson 曝出未修复的关键漏洞，HashiCorp 因未授权访问暂停 HCP Terraform。GitHub 为自动化流程开放结构化决策接口，Aleph Alpha 和 OpenAI 分别公开研究模型与数学手稿。
 
 ### 12月12日（周六）
+
+[GitHub Copilot 开放决策模型预览，支持批量分类和评分](https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/)
+
+开发者可以用 Copilot SDK 的 `decisions.ask` 在同一份上下文中一次提交最多 32 个结构化问题，获取判断、选择或评分及相应概率。比如，自动化流程可以根据一份工单同时判断是否需要升级处理、应该转交哪个团队。所有 Copilot 套餐均可通过程序或无界面命令行调用，交互式模型选择器不列出这些模型。
+
+[Aleph Alpha 开放英德双语研究模型 Bienenelfe-Mini](https://aleph-alpha.com/en/blog/bienenelfe-mini/)
+
+Aleph Alpha 公开了用于试验预训练和后训练方案的 Bienenelfe-Mini。这个英德双语推理模型采用混合专家架构，共有 119 亿个参数，每个 token 激活约 6.5 亿个。团队先在这个小模型上验证训练方案，再决定哪些实验值得迁移到更大的模型上。
+
+[OpenAI 公开 12 篇数学手稿，涉及 abc 猜想与扩展黎曼猜想](https://github.com/openai/math/blob/main/history.md#december-12-2026)
+
+OpenAI 在数学研究仓库中新增 12 篇手稿，涉及超越数、丢番图问题和 Dedekind zeta 函数的扩展黎曼猜想。其中一组研究尝试用张量的算术几何处理数论问题。手稿公开供同行检查，文中提出的证明仍需逐一核验。
 
 [OpenAI 发布旗舰模型 GPT-6.3 Astra，首次原生理解音频与视频](https://openai.com/index/introducing-gpt-6-3-astra/)
 
