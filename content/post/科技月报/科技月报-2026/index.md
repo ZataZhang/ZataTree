@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-14
+lastmod: 2026-12-16
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,35 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月14日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月16日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第三周（12月14日—20日）
 
-本周主线：群聊里多人共用同一个 Agent 时，OpenClaw 按发起当前请求的人判断工具和媒体权限。
+本周主线：桌面与跨应用 Agent 继续增强持续执行和主动协作能力，模型更新开始把并行工具调用与计算机操作作为重点。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。
+
+### 12月15日（周二）
+
+[Google 推出新版 Gemini Agent，并将后台任务能力带入 Gemini Live](https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/)
+
+Google 在澳大利亚、美国、加拿大与韩国推出新版 Gemini Agent，面向 18 岁以上个人账号免费开放，覆盖 Android、iOS、网页、macOS 与 Windows，并在未来数天逐步推送。新的 Agent 标签页把问答、计划和后台任务放在同一会话中，可跨 Gmail、Calendar、Drive、Docs、Sheets 与网页执行任务，发送邮件或修改共享日历等重要操作需用户确认；Gemini Live 也在移动端接入 Gemini 4 Live，支持用相机或屏幕分享发起任务，并在对话结束后继续执行。Google 称个人 Workspace 内容不用于训练生成式 AI 模型，后台网页任务运行在硬件隔离的虚拟机中，但这些设计与实际任务效果仍需结合账户设置和具体场景核验。
+
+[GitHub Dependabot 版本更新可通过 REST API 触发](https://blog.github.com/changelog/2026-12-15-trigger-version-updates-from-the-dependabot-api-ga/)
+
+GitHub 将 Dependabot 版本更新触发接口转为正式可用，可按 `dependabot.yml` 中的包生态、目录及可选目标分支启动单个条目，也可启动整个多生态组并更新其合并 PR。接口支持查询任务状态和任务创建的 PR，便于把依赖更新接入发布流程，但请求会受到账号级与仓库级限流。该功能已在 github.com 面向所有计划开放，GitHub Enterprise Server 则需等待 3.25 版本。
+
+[GitHub Package Firewall 公开预览 PyPI 包检查](https://blog.github.com/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/)
+
+GitHub Package Firewall 从此前仅覆盖 npm 扩展到 Python：将包管理器指向企业的防火墙端点后，经该端点下载的 PyPI 包会在安装前按策略检查，可拦截已知恶意软件、达到指定严重级别的漏洞、发布时间不足最小期限的版本及证明降级。企业管理员可允许或拦截特定包并处理例外申请，直接绕过该端点的安装不在这一检查路径内。功能面向 GitHub Enterprise Cloud（含数据驻留）公开预览，预览期间免费。
 
 ### 12月14日（周一）
+
+[OpenAI 发布桌面计算机操作界面 Skydive](https://openai.com/index/meet-skydive/)
+
+OpenAI 在 ChatGPT macOS 桌面应用中推出 Skydive，用户可通过文字或语音让它查看屏幕并点击、输入和切换应用；其实现把连续桌面视频与实时音频送入模型，取代反复请求截图的循环，并可在屏幕上叠加文字、图形与标注。OpenAI 自报在 OSWorld 2.1 上，同一模型的任务成功率与原有计算机操作功能相近，平均每项任务由 11 分钟缩短至约 2 分钟，动作响应速度在 Default 与 Fastest 档分别提高 17 倍与 26 倍，尚无独立复现。首发范围为欧洲经济区、英国与瑞士以外的 Pro 用户及全球 Business Premium 用户，相关地区 Pro 用户和 Windows 版本仍待后续开放，用量计入现有 ChatGPT 与 Codex 额度。
+
+[DeepSeek 发布 V4.1-Flash-1214，增强并行工具调用与计算机操作](https://api-docs.deepseek.com/news/news261214/)
+
+DeepSeek 将 V4.1-Flash-1214 上线网页、App 与 API，API 调用方式保持不变；新版本通过并行工具调用缩短编码与长程任务的端到端耗时，并支持在具备相应框架、权限和明确指令时读取屏幕及操作桌面应用。官方计算机使用指南说明，DeepSeek Harness 中该能力默认关闭，支持 macOS 14 及以上和 Windows 11 x64，不支持 WSL，部分系统应用、锁屏与 UAC 提示也会阻断执行。DeepSeek 称其在 DeepSWE v1.1 与 Terminal-Bench 4.1 的性能—耗时边界有所改善，整体表现接近数倍规模的开放模型但仍落后于领先闭源模型；这些结论来自发布方评测，包含两项内部基准，尚无独立复现。
 
 [OpenClaw 将群聊工具和媒体权限绑定到当轮请求者](https://github.com/openclaw/openclaw/releases/tag/v2026.12.11)
 
