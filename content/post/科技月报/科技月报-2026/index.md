@@ -16,9 +16,25 @@ tags:
 
 ## 第三周（12月14日—20日）
 
-本周主线：桌面与跨应用 Agent 继续增强持续执行和主动协作能力，模型更新开始把并行工具调用与计算机操作作为重点。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。
+本周主线：桌面与跨应用 Agent 继续增强持续执行、云端计算机操作和主动协作能力，Anthropic 公布内部 Agent 团队扩展实验，OpenAI 展示模型在漏洞利用运行时动态调整路径的能力。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。
 
 ### 12月15日（周二）
+
+[OpenAI 发布动态 Weird Machine Programming，让模型在漏洞利用过程中实时调整路径](https://openai.com/index/dynamic-weird-machine-programming/)
+
+OpenAI 在针对 NGINX HTTP/2 漏洞 CVE-2026-123007 的测试中，让 GPT-6 Cyber 根据实时披露的堆内存内容选择后续利用步骤，而不是完全遵循预先写死的利用逻辑。在其高负载 Rocky Linux 测试环境中，传统脚本每次都中止，模型驱动方式每次都实现代码执行；这是 OpenAI 自报的受控实验结果，不代表其他环境也能达到同样可靠性。F5 已在 NGINX Open Source 1.31.9 与 1.30.7 中修复该漏洞，OpenAI 建议防御方把 AI 辅助验证纳入可利用性评估并优先升级。
+
+[Anthropic 发布内部 Agent 团队扩展实验报告](https://www.anthropic.com/institute/scaling-agents)
+
+Anthropic 报告了其内部多 Agent 协作的规模与受控实验：在 14 项内部任务中，10、30、100 个 Agent 分别运行 180、60、18 小时，100 Agent 团队达到最终成绩 95% 的速度约为 10 Agent 团队的 10 倍，输出 token 用量约为后者的 1.14 倍；不同任务的扩展系数为 0.38–0.91，收益取决于任务能否拆分。报告还称，截至 10 月其最常用内部平台同时运行约 4.3 万个 Agent，约 72% 处于 10 个及以上的团队。这些数字来自 Anthropic 的内部系统与测试，任务耗时和开放性也由 Claude 估算，不能直接视为跨组织通用的生产率结论。
+
+[Moonshot AI 开放权重模型 Kimi K3.1 Pro 正式登陆 GitHub Copilot](https://github.blog/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/)
+
+Kimi K3.1 Pro 面向多步编码任务，由 GitHub 通过 Fireworks AI 托管，正在 VS Code、Visual Studio、Copilot CLI、云端 Agent、JetBrains IDE、Xcode 等入口逐步开放。用量按 Moonshot AI 的 token 标价计入 GitHub AI Credits，覆盖采用按量计费的 Copilot Pro、Pro+、Max、Business 与 Enterprise 套餐，仍使用 premium requests 的年度订阅不包含该模型；Business 与 Enterprise 默认关闭，需管理员在策略中启用。
+
+[GitHub Copilot 云端会话支持计算机操作](https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/)
+
+Copilot 现在可以在云端沙箱中直接操作桌面应用和预装浏览器，无需用户在本机搭建环境即可运行、测试和调试应用，并可分享操作截图与视频供复核。该能力覆盖支持云端会话的 GitHub Copilot App、VS Code、github.com 与 GitHub Mobile，实际可用性仍取决于相应入口的云端会话支持。
 
 [Google 推出新版 Gemini Agent，并将后台任务能力带入 Gemini Live](https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/)
 
