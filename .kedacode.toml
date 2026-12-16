@@ -148,7 +148,7 @@ auto_advance = false
 [agent_runner.validation]
 # 是否启用 Realistic Validation 证据门禁
 enabled = true
-# worktree 内证据目录根（默认 tasks/evidence，按任务分子目录；.md 报告经 .gitignore 白名单进版本库，原始产物被排除；显式配置其它值如 .iar/evidence 则保持整目录排除的旧行为）
+# worktree 内证据目录根（默认 tasks/evidence，按任务分子目录；.md 报告经 .gitignore 白名单进版本库，原始产物被排除；显式配置其它值如 .kedacode/evidence 则保持整目录排除的旧行为）
 evidence_dir = "tasks/evidence"
 # orphan 证据分支前缀
 branch_prefix = "kc-evidence/"
