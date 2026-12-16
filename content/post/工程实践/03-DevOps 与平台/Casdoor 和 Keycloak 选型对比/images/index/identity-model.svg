@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title"><title id="title">身份中心与应用权限的分工</title>
+<rect width="960" height="390" rx="24" fill="#0b1220"/>
+<text x="48" y="70" font-family="sans-serif" font-size="36" font-weight="bold" fill="#f8fafc">身份中心与应用权限的分工</text>
+<rect x="48" y="109" width="420" height="232" rx="16" fill="#172338"/>
+<text x="72" y="156" font-family="sans-serif" font-size="29" fill="#7dd3fc">身份中心</text>
+<text x="72" y="205" font-family="sans-serif" font-size="25" fill="#e2e8f0">验证手机号或微信身份</text>
+<text x="72" y="254" font-family="sans-serif" font-size="25" fill="#e2e8f0">通过 OIDC 返回身份</text>
+<text x="72" y="303" font-family="sans-serif" font-size="25" fill="#e2e8f0">用户标识由 iss + sub 组成</text>
+<rect x="492" y="109" width="420" height="232" rx="16" fill="#172338"/>
+<text x="516" y="156" font-family="sans-serif" font-size="29" fill="#c4b5fd">业务应用</text>
+<text x="516" y="205" font-family="sans-serif" font-size="25" fill="#e2e8f0">映射到内部 user_id</text>
+<text x="516" y="254" font-family="sans-serif" font-size="25" fill="#e2e8f0">判断角色和资源权限</text>
+<text x="516" y="303" font-family="sans-serif" font-size="25" fill="#e2e8f0">订单和项目跟随内部账号</text>
+</svg>

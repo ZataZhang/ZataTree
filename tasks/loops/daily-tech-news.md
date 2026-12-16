@@ -8,6 +8,7 @@ issue_type: feature
 agent: mcode
 labels:
   - direct-pr
+  - auto-merge
 output: issue
 queue_ready: true
 run_now: false

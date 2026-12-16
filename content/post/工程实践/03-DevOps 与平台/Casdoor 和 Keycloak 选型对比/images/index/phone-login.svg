@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title"><title id="title">手机号验证码登录的接入差异</title>
+<rect width="960" height="390" rx="24" fill="#0b1220"/>
+<text x="48" y="70" font-family="sans-serif" font-size="36" font-weight="bold" fill="#f8fafc">手机号验证码登录的接入差异</text>
+<rect x="48" y="109" width="420" height="232" rx="16" fill="#172338"/>
+<text x="72" y="156" font-family="sans-serif" font-size="29" fill="#7dd3fc">Casdoor</text>
+<text x="72" y="205" font-family="sans-serif" font-size="25" fill="#e2e8f0">内置验证码登录</text>
+<text x="72" y="254" font-family="sans-serif" font-size="25" fill="#e2e8f0">配置国内短信 Provider</text>
+<text x="72" y="303" font-family="sans-serif" font-size="25" fill="#e2e8f0">确认首登开户与绑定规则</text>
+<rect x="492" y="109" width="420" height="232" rx="16" fill="#172338"/>
+<text x="516" y="156" font-family="sans-serif" font-size="29" fill="#c4b5fd">Keycloak</text>
+<text x="516" y="205" font-family="sans-serif" font-size="25" fill="#e2e8f0">自定义 Browser Flow</text>
+<text x="516" y="254" font-family="sans-serif" font-size="25" fill="#e2e8f0">实现发码、验码和用户匹配</text>
+<text x="516" y="303" font-family="sans-serif" font-size="25" fill="#e2e8f0">维护 Authenticator 扩展</text>
+</svg>

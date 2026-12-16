@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title"><title id="title">用同一个应用试接两套方案</title>
+<rect width="960" height="390" rx="24" fill="#0b1220"/>
+<text x="48" y="70" font-family="sans-serif" font-size="36" font-weight="bold" fill="#f8fafc">用同一个应用试接两套方案</text>
+<rect x="48" y="109" width="420" height="232" rx="16" fill="#172338"/>
+<text x="72" y="156" font-family="sans-serif" font-size="29" fill="#7dd3fc">账号登录与绑定</text>
+<text x="72" y="205" font-family="sans-serif" font-size="25" fill="#e2e8f0">首次登录与异常验证码</text>
+<text x="72" y="254" font-family="sans-serif" font-size="25" fill="#e2e8f0">已有账号换号和绑定微信</text>
+<text x="72" y="303" font-family="sans-serif" font-size="25" fill="#e2e8f0">验证业务数据仍归原账号</text>
+<rect x="492" y="109" width="420" height="232" rx="16" fill="#172338"/>
+<text x="516" y="156" font-family="sans-serif" font-size="29" fill="#c4b5fd">多应用访问</text>
+<text x="516" y="205" font-family="sans-serif" font-size="25" fill="#e2e8f0">会员站与运营后台共用身份</text>
+<text x="516" y="254" font-family="sans-serif" font-size="25" fill="#e2e8f0">普通会员进后台时拒绝</text>
+<text x="516" y="303" font-family="sans-serif" font-size="25" fill="#e2e8f0">观察禁用和退出后的会话</text>
+</svg>

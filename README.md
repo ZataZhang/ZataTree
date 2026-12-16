@@ -304,7 +304,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [网页能指定从某个 App 选文件吗？](content/post/Web%20开发/04-前端与跨端/网页能指定从某个%20App%20选文件吗/)
 - [聊天附件的发送前预览](content/post/Web%20开发/04-前端与跨端/聊天附件的发送前预览/)
 
-## 工程实践 (23)
+## 工程实践 (24)
 
 ### 01-可观测性
 
@@ -323,6 +323,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 
 ### 03-DevOps 与平台
 
+- [Casdoor 和 Keycloak 怎么选？从手机号登录到多应用权限](content/post/工程实践/03-DevOps%20与平台/Casdoor%20和%20Keycloak%20选型对比/)
 - [Docker 和 Traefik 一键安装脚本](content/post/工程实践/03-DevOps%20与平台/Docker-Traefik一键安装脚本/)
 - [给 Keycloak 加了验证码登录之后：未验证邮箱、自带注册页和联系方式绑定](content/post/工程实践/03-DevOps%20与平台/Keycloak%20加验证码登录后要补的账号安全/)
 - [Keycloak 多应用权限怎么设计：账号、角色和管理员边界](content/post/工程实践/03-DevOps%20与平台/Keycloak%20多应用权限怎么设计：账号、角色和管理员边界/)
@@ -451,13 +452,14 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [setuptools-打包python项目为egg / 安装库函数](content/post/构建与打包/02-打包发布/setuptools-打包python项目为egg/)
 - [给 KedaCode 申请免费的 Windows 代码签名](content/post/构建与打包/02-打包发布/给%20KedaCode%20申请免费的%20Windows%20代码签名/)
 
-## 深度学习 (24)
+## 深度学习 (25)
 
 ### 01-模型与机制
 
 - [Clef 与 Clef-flash：决策模型第一次有了开源权重](content/post/深度学习/01-模型与机制/Clef%20与%20Clef-flash：决策模型第一次有了开源权重/)
 - [DeepSeek_NSA](content/post/深度学习/01-模型与机制/Deepseek_NSA/)
 - [ICL-上下文学习](content/post/深度学习/01-模型与机制/ICL-上下文学习/)
+- [JEPA 详解：从图像补全到机器人规划](content/post/深度学习/01-模型与机制/JEPA%20详解：从图像补全到机器人规划/)
 - [Jev：不写字的决策模型，和它真正适合解决的问题](content/post/深度学习/01-模型与机制/Jev：不写字的决策模型，和它真正适合解决的问题/)
 - [MoE](content/post/深度学习/01-模型与机制/MoE/)
 - [Attention](content/post/深度学习/01-模型与机制/attention注意力机制/)
@@ -621,7 +623,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [内网文件传输工具LocalSend](content/post/软件试用/05-桌面效率工具/内网文件传输工具LocalSend/)
 - [实用软件工具｜好用软件推荐](content/post/软件试用/05-桌面效率工具/实用软件工具/)
 
-## 运维与服务器 (38)
+## 运维与服务器 (41)
 
 ### 01-服务器与系统
 
@@ -673,6 +675,12 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [redis](content/post/运维与服务器/05-存储与数据库/redis/)
 - [数据库全景与选型：从 MySQL、Doris 到向量数据库](content/post/运维与服务器/05-存储与数据库/数据库全景与选型：从%20MySQL、Doris%20到向量数据库/)
 - [数据库备份实战](content/post/运维与服务器/05-存储与数据库/数据库备份实战/)
+
+### 产品追踪
+
+- [Docker Engine 版本追踪：升级前该看什么](content/post/运维与服务器/产品追踪/Docker%20版本追踪/)
+- [Dokploy 版本追踪：安全公告先看利用条件](content/post/运维与服务器/产品追踪/Dokploy%20版本追踪/)
+- [产品版本与安全更新追踪](content/post/运维与服务器/产品追踪/产品追踪总览/)
 
 ### 邮件服务
 
