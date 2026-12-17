@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-16
+lastmod: 2026-12-17
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,39 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月16日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月17日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第三周（12月14日—20日）
 
-本周主线：桌面与跨应用 Agent 继续增强持续执行、云端计算机操作和主动协作能力，Anthropic 公布内部 Agent 团队扩展实验，OpenAI 展示模型在漏洞利用运行时动态调整路径的能力。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。
+本周主线：桌面与跨应用 Agent 继续增强持续执行、云端计算机操作和主动协作能力，Anthropic 公布内部 Agent 团队扩展实验，OpenAI 展示模型在漏洞利用运行时动态调整路径的能力。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。面向 Agent 的决策模型在同一天迎来 Google 与 NVIDIA 的新版本，Hugging Face 把扩散模型推理带进浏览器，Google 以受限渠道推出网络安全专用模型，Anthropic 将 Claude 平台的可观测性接口转为正式可用。
+
+### 12月16日（周三）
+
+[Google DeepMind 推出网络安全专用模型 Gemini Titanium，仅向审核通过的伙伴开放](https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/)
+
+Gemini Titanium 面向漏洞发现、渗透测试、补丁生成、恶意软件逆向分析和 AI 红队等安全测试流程，通过 Fairwind Program 新增的 Fairwind Beacon 层级提供，该层级面向关键基础设施运营方、盟友政府机构以及获得授权的红队与安全研究方，设有额外审核和更严格的管控。Google 称 Chrome 安全团队将其接入自动漏洞发现与修复 Agent CodeMender 后，在 Chromium 中发现 140 个此前未知的漏洞；五名外部研究人员在 48 小时早期测试中报告了 100 多个零日漏洞，均按负责任披露流程处理。这些数字来自 Google 及其合作伙伴的自述，模型未向公众开放，也没有开放权重。
+
+[火山引擎上线豆包 Seed 2.2 Turbo 与 Coze 2.2 Turbo 模型](https://ark.volcengine.com/docs/model-release-announcement)
+
+火山方舟模型发布公告新增 `doubao-seed-2-2-turbo-261215` 与 `coze-2-2-turbo-261215` 两款深度思考模型，并升级 `doubao-seed-evolving`，为其加入音频输入。公告称 Seed 2.2 Turbo 侧重通用 Agent、办公与知识工作中的任务规划和工具调用，Coze 2.2 Turbo 是 Coze 系列首款模型，侧重 Coding 与 Agent 场景；两者调整了思考强度的默认档位与兼容映射规则，图片理解也改用新的 detail 档位和上传限制。公告未给出评测数据，已有调用方需按公告中的兼容规则核对配置。
+
+[Anthropic 将 Claude 平台的 OpenTelemetry 正式可用，并公测 Rust SDK](https://support.claude.com/en/articles/12138966-release-notes)
+
+Anthropic 在 12 月 16 日的更新日志中将 Claude Platform 的 OpenTelemetry 支持转为正式可用，可把 Claude 请求的链路追踪接入已有的可观测性平台；同日 Claude API 的 Rust SDK 进入公开测试，提供带类型的请求与响应。日志还记录了“使用 Claude 账号登录插件”的测试版，以及 Claude Enterprise 上 MCP 隧道的正式可用，后者用于连接私有网络内的 MCP 服务器。以上为更新日志的简述，具体接口与配额以官方文档为准。
 
 ### 12月15日（周二）
+
+[Google DeepMind 发布决策模型 Gemini Decision 2](https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/)
+
+Gemini Decision 2 通过 Gemini Decisions API 在 Google AI Studio 提供，并在 Gemini for business 中公开预览。决策模型不逐字生成文本，而是对文本、图像、音频、视频或 PDF 输入直接返回每个选项的概率，适用于合规检查、路由和重排等封闭选项任务。Google 称其在 Artificial Analysis Decision Index 上以 79 分并列第一，比上一代高 13 分，端到端 API 延迟为 120–170 毫秒，定价保持每百万输入 token 0.10 美元、输出免费。这些成绩和 Decisions API 上线以来累计 300 亿次决策的用量均由 Google 报告，该模型仅以托管 API 形式提供，未开放权重。
+
+[NVIDIA 发布开放决策模型 Nemotron 3.5 Decision](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents)
+
+Nemotron 3.5 Decision 是 NVIDIA 首个决策模型，为 80 亿参数的开放模型，输入状态、问题和候选项后返回各选项的概率，不生成文本，面向工具选择、操作前安全检查、文档或工单分类以及是否升级到更大模型等 Agent 环节。它提供两种模式：快速模式只读一次状态并回答全部问题，精确模式把状态与每个问题一起读取；可用 NeMo AutoModel 和 PyTorch 的开放配方后训练，权重以 NVFP4 与 BF16 两种格式提供。NVIDIA 称其在 Hugging Face Decision Index 上是 50 亿至 100 亿参数模型中每次决策延迟最低的，在单张 RTX PRO 6000 上约为 18 毫秒；文中合作伙伴的效果数字由 NVIDIA 及相关公司报告，未说明独立复核。
+
+[Hugging Face 发布 Diffusers.js，在浏览器本地运行扩散模型](https://huggingface.co/blog/diffusersjs)
+
+Diffusers.js 以预览版发布，是基于 WebGPU 的 JavaScript 库，可在浏览器内生成、编辑和放大图像，生成短视频与音乐，无需服务器或 API 密钥，提示词和生成结果不离开用户设备。首批支持 8 个模型系列，模型可按作者发布的 safetensors、GGUF、MLX 和 bitsandbytes NF4 格式直接从 Hub 加载，接口沿用 Python 版 Diffusers 的写法并支持 LoRA 与 CPU 卸载。官方列出的限制包括：只能加载内置清单中的模型仓库，首次运行需下载数 GB 权重，最大的模型需要高端 GPU，目前推荐 Chrome 或 Edge 等基于 Chromium 的浏览器；预览版 API 可能变化，各模型权重仍适用各自许可。Hugging Face 自报在 M4 Max 上单步去噪耗时与 Python 版接近或略快，该对比不包含完整生成流程。
 
 [OpenAI 发布动态 Weird Machine Programming，让模型在漏洞利用过程中实时调整路径](https://openai.com/index/dynamic-weird-machine-programming/)
 
