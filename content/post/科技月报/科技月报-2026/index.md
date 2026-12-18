@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-17
+lastmod: 2026-12-18
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,35 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月17日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月18日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第三周（12月14日—20日）
 
-本周主线：桌面与跨应用 Agent 继续增强持续执行、云端计算机操作和主动协作能力，Anthropic 公布内部 Agent 团队扩展实验，OpenAI 展示模型在漏洞利用运行时动态调整路径的能力。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。面向 Agent 的决策模型在同一天迎来 Google 与 NVIDIA 的新版本，Hugging Face 把扩散模型推理带进浏览器，Google 以受限渠道推出网络安全专用模型，Anthropic 将 Claude 平台的可观测性接口转为正式可用。
+本周主线：桌面与跨应用 Agent 继续增强持续执行、云端计算机操作和主动协作能力，Anthropic 公布内部 Agent 团队扩展实验，OpenAI 展示模型在漏洞利用运行时动态调整路径的能力。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。面向 Agent 的决策模型在同一天迎来 Google 与 NVIDIA 的新版本，Hugging Face 把扩散模型推理带进浏览器，Google 以受限渠道推出网络安全专用模型，Anthropic 将 Claude 平台的可观测性接口转为正式可用。随后几天，Mistral 与 NVIDIA 联合预训练的两款开放权重模型以预览版发布，Google 推出可同时看、听、说的全双工语音模型，Perplexity 面向安全检测推出决策模型，Cohere 更新文档解析模型并推出企业编码平台。
+
+### 12月17日（周四）
+
+[Mistral 预览与 NVIDIA 联合预训练的开放权重模型 Mistral 5 Nano 与 Flash](https://mistral.ai/news/mistral-5)
+
+Mistral 5 Nano 与 Mistral 5 Flash（内部昵称 NemoChonks）以预览版发布，两者均为混合专家模型：Nano 为 950 亿参数、激活 70 亿，Mistral 称可在单张 NVIDIA Hopper GPU 上运行；Flash 为 4220 亿参数、激活 240 亿。模型由 Mistral 与 Nemotron 预训练团队在 DSX AI Factory 平台上合作预训练，后训练由 Mistral 完成。Mistral 称 Flash 在 Artificial Analysis Intelligence Index 上得分 40.4，两款模型位列开放权重模型前五，并在其由 200 个未参与训练的内部 PR 构成的评测中把解决率提升到 77%，这些均为 Mistral 自报结果。权重可在 Hugging Face 获取，也可通过 OpenRouter 与 Mistral 平台调用，预览期 API 价格为 Flash 每百万输入 token 0.21 美元、输出 0.60 美元，Nano 减半。许可证为修改版 MIT 的 Mistral Ecosystem Open-Weight 5，模型托管方和规模较大的公司需另行签约；官方表示预览版之后还会继续改进。
+
+[Cohere 发布文档解析模型 Parse 5.1，语言覆盖扩展到 80 种](https://cohere.com/blog/parse-5-1)
+
+Parse 5.1 把合同、财报、扫描件和手机拍摄页面的图像转为 Markdown，供搜索、RAG 和 Agent 使用，支持语言从此前的 9 种扩展到 80 种，新增简体中文、印地语、俄语、越南语、泰语等。Cohere 称其在 12 项基准（其中 9 项为公开数据集）上平均得分 78.5，是所测专用解析模型中最高的，仅次于 Claude Opus 5.5，比 Parse 5.0 高 9 分以上；单张 H100 上处理速度为每秒 8.7 页，约为 Parse 5.0 的四倍。以上评测与吞吐数字由 Cohere 报告，没有独立复核。模型现可通过 Cohere API、Model Vault、Microsoft Foundry、Amazon SageMaker 及私有部署使用，API 价格为每千页 1 美元；切换只需把模型名改为 `parse-v5.1`，`parse-v5.0` 将于 2027 年 2 月 15 日下线。
+
+[Cohere 推出企业 AI 编码平台 North Code](https://cohere.com/blog/introducing-north-code)
+
+North Code 把编码 Agent、每个拉取请求上的可选安全审查和集中治理放进同一平台，即日起面向企业部署，运行在为单个组织预留的 Cohere 专用基础设施上，客户自有云账号和本地部署计划在 2027 年提供。管理员可以限定各团队能使用的模型、工具、命令和 MCP 服务器，设置需要人工审批的动作，按人和团队设定预算，并在可导出的审计日志中记录每次模型调用；模型与具体厂商无关，可接入 Cohere Model Vault、自托管端点或 Amazon Bedrock、Microsoft Azure、Google Vertex AI。安全审查由 Cohere 自行训练、尚未单独发布的安全模型驱动，代码审查能力来自 2026 年 11 月收购的 cubic。Cohere 称内部工程师对它的使用量达到此前主力编码工具的三倍以上，这是其内部数据，官方未公布定价和外部评测结果。
 
 ### 12月16日（周三）
+
+[Google DeepMind 发布实时语音模型 Gemini Live 1 与全双工的 Gemini Live Duplex 1](https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/)
+
+Gemini Live Duplex 1 是 Google 首个全双工模型，把输入音频、实时视频和自身语音合入同一连续流，因此可以在说话的同时继续看和听，用户能随时插话，它也会给出简短的倾听回应或主动打断纠正；Gemini Live 1 则面向大规模部署的语音 Agent，支持 70 多种语言和 2000 多种音色。Google 称两款模型在 Artificial Analysis Speech-to-Speech Index 上分别排名第一和第三，Gemini Live 1 把 Tau-Bench 3.0 Voice 的任务完成率从此前的 79.2% 提高到 88.0%，这些排名与成绩由 Google 报告。两款模型均可在 Google AI Studio 中试用并通过 Live Interactions API 调用，均支持隐式上下文缓存，缓存命中的输入 token 享 95% 折扣；Gemini Live 1 已在移动端 Gemini 应用的 Gemini Live 中上线。Gemini Live Duplex 1 主要针对英语优化，其他语言的表现和音质可能不稳定，模型卡也注明仍可能出现幻觉和偶发超时。
+
+[Perplexity 发布安全检测决策模型 Guardian 1 Decider](https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity)
+
+Guardian 1 Decider 接收日志、Agent 会话或不可信内容，并用一句自然语言写出的策略问题进行判断，一次前向传播即返回“是”的概率，不生成文本，适用于提示注入检查、Agent 会话合规、云与身份审计日志、终端进程和钓鱼邮件等场景；调整策略只需修改问题文本，无需重训分类器。Perplexity 称其把 Decider v1.3 的稠密 27B 主干换成 Qwen4 混合专家模型，并在部分层使用滑动窗口注意力，在内部基准 SecDetect 上 AUPRC 为 0.9229，Decider v1.3 为 0.8736，在单张 H200 上处理最长输入时速度是后者的 4.5 倍，以上数字均为 Perplexity 自报。模型通过 Decisions API、新增的 Batch API 和 OpenRouter 提供，每百万输入 token 0.02 美元，输出免费。官方要求在自有标注数据上为每个策略问题设定阈值，并在生产中固定模型版本；Perplexity 同时开源了配套工具 Numbat 和 Gleaner。
 
 [Google DeepMind 推出网络安全专用模型 Gemini Titanium，仅向审核通过的伙伴开放](https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/)
 
