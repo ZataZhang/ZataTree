@@ -88,6 +88,12 @@
             </a>
         </li>
         {{ end }}
+        <li id="reader-menu" hidden>
+            <a href="#reader-dialog" aria-haspopup="dialog">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+                <span>收藏与安装</span>
+            </a>
+        </li>
         <li class="menu-bottom-section">
             <ol class="menu">
                 {{- $currentLanguageCode := .Language.Lang -}}

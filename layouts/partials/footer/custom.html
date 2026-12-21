@@ -571,6 +571,7 @@
                     state.bookUrl = (next && next.dataset.bookUrl) || state.bookUrl;
 
                     history.pushState({}, '', url);
+                    window.dispatchEvent(new CustomEvent("zt-article", { detail: article }));
                     document.title = doc.title;
                     renderTail();
                     syncSidebar(doc, url, prefix);
@@ -649,3 +650,24 @@
         window.addEventListener('onColorSchemeChange', () => { if (window.mermaid) paint(true); });
     })();
 </script>
+
+<dialog id="reader-dialog" aria-labelledby="reader-title">
+    <form method="dialog"><button aria-label="关闭">×</button></form>
+    <h2 id="reader-title">我的阅读</h2>
+    <section id="reader-install">
+        <strong>将 ZataTree 添加到桌面</strong>
+        <p id="reader-tip"></p>
+        <button class="reader-action" hidden>立即安装</button>
+    </section>
+    <h3>我的收藏</h3>
+    <ul id="reader-stars"></ul>
+    <h3>最近离线保存</h3>
+    <ul id="reader-recent"></ul>
+    <small>收藏仅保存在当前浏览器。另保留最近阅读的 20 篇正文，图片和视频可能需要联网。清除网站数据会删除这些记录。</small>
+</dialog>
+<aside id="reader-banner" hidden aria-label="安装 ZataTree">
+    <strong>把 ZataTree 放到桌面</strong>
+    <p>下次点开图标，就能继续阅读。</p>
+    <button class="reader-action">立即安装</button>
+    <button id="reader-later">暂不安装</button>
+</aside>
