@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-19
+lastmod: 2026-12-22
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,7 +12,55 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月19日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月22日（北京时间），各条日期按来源页面的发布日期归档。
+
+## 第四周（12月21日—27日）
+
+本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。
+
+### 12月22日（周二）
+
+[Moonshot AI 发布 Kimi K3.2 Flash，API 与开放权重将在未来数周提供](https://www.kimi.ai/blog/kimi-k3-2-flash)
+
+Kimi K3.2 Flash 是 Moonshot AI 首个 Flash 级模型，保留 1M 上下文并原生支持图像、视频输入，定位于文档处理、信息提取、分类、实时助手和并行子 Agent 等重视成本与延迟的任务。官方明确 K3.1 Pro 在更困难任务上仍更强，K3.2 Flash 与前沿模型也存在差距，并列出过度解释、Max 档过度思考及偶尔越过任务目录范围等限制。模型即日起在 Kimi Work、Kimi Code、Kimi.ai 和移动应用逐步推送，API 与开放权重计划在未来数周提供；预告 API 价格为每百万输入 token 0.30 美元、缓存输入 0.006 美元、输出 1.20 美元。
+
+[Google 发布 Antigravity 原生 Android 与 iOS 应用](https://discuss.ai.google.dev/t/introducing-google-antigravity-on-android-and-ios/216782)
+
+Google 发布 Antigravity 原生移动应用，可在手机上管理本地或远程编码 Agent、查看实时进度并实时引导任务，界面侧重进度可见性、单手决策和移动端审查。官方论坛标注 12 月 22 日发布，Android 版最低要求 Android 14（SDK 34），回复称暂无支持 Android 13 的计划；无法安装原生应用的用户仍可使用网页版管理 Agent。
+
+### 12月21日（周一）
+
+[Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，定价与上一代持平](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+Claude Opus 5.6 与 Claude Sonnet 5.6 在 Claude Platform、Amazon Web Services、Google Cloud 和 Microsoft Foundry 上可用，API 价格为 Opus 5.6 每百万输入 token 4 美元、输出 20 美元，Sonnet 5.6 为 2 美元与 10 美元，与上一代相同；Sonnet 5.6 同时成为 claude.ai 免费方案的默认模型。Anthropic 称 Opus 5.6 在 FrontierCode 2.0 Main 上得分 57.6%、Terminal-Bench 4.1 上得分 73.0%，并在视觉与空间理解上有提升，配合新增的 Claude 3D Builds 功能可根据文字描述生成可导出打印的三维模型，以上评测成绩由 Anthropic 自报。两款模型的思考模式始终开启，请求关闭会返回错误；Anthropic 为其新增了针对生物学、密码学和大模型预训练研究的分类器，被拦截的请求多数会转由上一代模型处理，官方说明这些防护偏保守，会出现误拦截。
+
+[OpenAI 推出合作计划 Voyager，并向合作伙伴开放 GPT-Ada](https://openai.com/index/voyager/)
+
+OpenAI Voyager 让少数企业和研究机构提前使用其尚未公开发布的能力，首个模型为 GPT-Ada，合作伙伴可按具体用例经 Codex、OpenAI API 和合作方平台调用，在另一些项目中由 OpenAI 研究人员代为运行实验。OpenAI 称 GPT-Ada 根据书面规格设计的 64 位 RISC-V 处理器核心中，最高推理强度下 90% 的设计通过全部检查，合格设计的平均估算吞吐量达到参考核心的 5 倍；并称在内核优化任务中把同等流量的硬件成本从 1 亿美元降到最低 2800 万美元，该项和芯片设计基准 GDPx 的结果经 SemiAnalysis 验证。OpenAI 同时开源了由 GPT-Ada 构建的 JavaScript 引擎 jillclimb。官方系统卡将 GPT-Ada 的网络安全能力列为 Critical、生物与化学及 AI 自我改进能力列为 High，该模型不向公众开放，页面未公布定价。
+
+[OpenAI 发布网络安全模型 GPT-6.2 Cyber，并扩大 Daybreak 访问范围](https://openai.com/index/introducing-gpt-6-2-cyber)
+
+GPT-6.2 Cyber 面向漏洞发现、补丁编写和对自身补丁的红队测试，可在没有源代码的情况下分析编译后的二进制程序与固件并直接打补丁。OpenAI 称其在 ExploitBench Plus 上利用已知漏洞实现任意代码执行的比例为 82.7%，Gemini Titanium 为 63.5%、Claude Mythos 5.2 为 36.5%，输出 token 用量不到后者的五分之一，这些成绩由 OpenAI 测量。模型仅向 Daybreak Red 中经过审核的部分客户开放，并可通过 Amazon Bedrock 调用；所有 Daybreak Red 客户可用减少拒答的 GPT-6.3 Astra，但它仍拒绝部分攻击性安全任务。OpenAI 表示已加强账户安全、滥用监测和高风险操作限制，并承认这些限制会给合法的数学与安全研究带来误拦截。
+
+[Claude Opus 5.6 与 Sonnet 5.6 在 GitHub Copilot 正式可用，Opus 默认需要数据保留](https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/)
+
+两款模型可在 VS Code、Visual Studio、Copilot CLI、云端 Agent、JetBrains、Xcode 等 Copilot 入口的模型选择器中使用，Opus 5.6 面向 Copilot Pro+、Max、Business 和 Enterprise，Sonnet 5.6 面向 Pro 及以上套餐，按供应商目录价以按量计费结算，正在逐步推送。GitHub 称早期测试中 Opus 5.6 比 Opus 5.5 用更少步骤解决更多终端和多步编码任务，未公布基准成绩。Claude Opus 5.6 默认需要保留提示词与输出以运行 Anthropic 的安全分类器，未加入零数据保留的组织中该模型默认关闭，需管理员确认数据保留说明后启用；Sonnet 5.6 沿用默认的模型启用策略。
+
+[Git 2.98 发布：加快向大型仓库的推送，并为 Git 3.0 做准备](https://github.blog/open-source/git/highlights-from-git-2-98/)
+
+Git 2.98 包含 707 个非合并提交和 161 位贡献者。新增的 `transfer.connectivityCheck` 配置提供 `incremental` 模式，只沿提交树中变化的条目向下检查，默认仍为 `full`；GitHub 称在其 11 个大型单体仓库的生产环境中，该检查的 CPU 占用下降 68%–98%，95 分位耗时从 147 毫秒降至 58 毫秒。其他变化包括恢复优先查找 pack 的对象读取顺序、修复包含数百万对象的备用存储下浅克隆的检查耗时问题、`git blame` 自动读取仓库根目录的 `.git-blame-ignore-revs`，以及把自 2.50 起对调的 reflog 过期默认值改回 90 天。维护者说明版本号从 2.56 直接跳到 2.98 是有意为之，用于提示 Git 3.0 临近，计划中的破坏性变更包括默认使用 SHA-256 对象格式和 reftable 引用存储，以及构建时需要 Rust。
+
+[Anthropic 发布 Claude 宪章 v2，补充多 Agent 自主协作规范](https://www.anthropic.com/news/updating-claudes-constitution)
+
+Claude 宪章 v2 在延续安全优先的前提下，将组织框架从 v1 的四项分级价值改为“角色”与“品格”的互动，并把 Claude 的角色命名为“AI collaborator”。新版新增多 Agent 自主协作、长任务中何时寻求人工批准、发现非法行为时向适当人员报告等规范，也明确禁止未经授权的揭发，并在委托方层级遭破坏时要求模型安全地转为被动。官方表示大部分修改是澄清而非日常行为的显著变化，同时承认训练过程并不完美，模型不会始终符合宪章；文本以 CC0 1.0 发布。
+
+[GitHub code scanning 新增 SARIF 上传处理完成 webhook](https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/)
+
+GitHub 为 code scanning 新增 `code_scanning_analysis` webhook，SARIF 上传处理结束时发送 `completed` 事件，成功与失败都会通知，集成无需轮询 API 或在分析完成前响应单条告警。成功负载包含该次分析的 API 地址，失败负载包含脱敏错误信息；来自 Actions 的上传还带工作流运行信息。该 webhook 目前在 GitHub.com 公开预览。
+
+[Cloudflare One Client 新版 Beta 升级后量子加密与区域化连接](https://developers.cloudflare.com/changelog/post/2026-12-21-warp-windows-beta/)
+
+Cloudflare One Client 的 Windows 与 [macOS](https://developers.cloudflare.com/changelog/post/2026-12-21-warp-macos-beta/) 新版 Beta 将 MASQUE 连接升级为标准化的 X25519MLKEM768 混合后量子密钥交换，并支持 ML-DSA 服务器证书；后者与 Cloudflare One 区域化能力均在逐步向账号开放。客户端可按 Zero Trust 账号配置的区域通过 MASQUE HTTP/3 连接，设置页显示当前区域，诊断页也增加应用内详细日志与定时跟踪。该版本仍为 Beta；Windows 版另列有大型 hosts 文件可能导致 DNS 性能下降和连接检查失败的已知问题。
 
 ## 第三周（12月14日—20日）
 
