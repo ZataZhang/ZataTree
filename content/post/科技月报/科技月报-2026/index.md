@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-18
+lastmod: 2026-12-19
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,29 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月18日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月19日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第三周（12月14日—20日）
 
-本周主线：桌面与跨应用 Agent 继续增强持续执行、云端计算机操作和主动协作能力，Anthropic 公布内部 Agent 团队扩展实验，OpenAI 展示模型在漏洞利用运行时动态调整路径的能力。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。面向 Agent 的决策模型在同一天迎来 Google 与 NVIDIA 的新版本，Hugging Face 把扩散模型推理带进浏览器，Google 以受限渠道推出网络安全专用模型，Anthropic 将 Claude 平台的可观测性接口转为正式可用。随后几天，Mistral 与 NVIDIA 联合预训练的两款开放权重模型以预览版发布，Google 推出可同时看、听、说的全双工语音模型，Perplexity 面向安全检测推出决策模型，Cohere 更新文档解析模型并推出企业编码平台。
+本周主线：桌面与跨应用 Agent 继续增强持续执行、云端计算机操作和主动协作能力，Anthropic 公布内部 Agent 团队扩展实验，OpenAI 展示模型在漏洞利用运行时动态调整路径的能力。OpenClaw 按每轮请求者的权限限制群聊中的工具调用和媒体发送，GitHub 则将依赖更新触发和 Python 包安装前策略检查纳入可自动化流程。面向 Agent 的决策模型在同一天迎来 Google 与 NVIDIA 的新版本，Hugging Face 把扩散模型推理带进浏览器，Google 以受限渠道推出网络安全专用模型，Anthropic 将 Claude 平台的可观测性接口转为正式可用。随后几天，Mistral 与 NVIDIA 联合预训练的两款开放权重模型以预览版发布，Google 推出可同时看、听、说的全双工语音模型，Perplexity 面向安全检测推出决策模型，Cohere 更新文档解析模型并推出企业编码平台。开发者工具方面，Claude Code 正式支持通过 MCP 分发技能，Ollama 增加本地浏览器操作和量化模型导入支持。
+
+### 12月19日（周六）
+
+[Ollama 为 Mistral 5 增加量化权重导入支持](https://github.com/ollama/ollama/releases/tag/v0.40.25)
+
+Ollama 0.40.25 在 MLX 推理后端加入对 NemoChonk（Mistral 5）的支持，可导入主干网络的量化权重。同一后端还调整了消息分词，用户输入的文本即使与控制标记同名，也按普通文字处理。
+
+### 12月18日（周五）
+
+[Claude Code 正式支持使用 MCP 服务器提供的技能](https://github.com/anthropics/claude-code/releases/tag/v2.1.353)
+
+Claude Code 2.1.353 将通过 MCP 服务器提供的 Skills 转为正式可用。对于以非交互方式调用 Claude Code 的程序，如果后台工作触发了新一轮对话，可以从 JSON 输出的 `earlier_results` 字段读取前几轮的回答。
 
 ### 12月17日（周四）
+
+[Ollama 支持本地运行浏览器智能体 MolmoWeb2](https://github.com/ollama/ollama/releases/tag/v0.40.24)
+
+Ollama 0.40.24 增加了对 Ai2 开放浏览器智能体 MolmoWeb2 的支持，提供 20 亿、40 亿、90 亿和 270 亿参数四种规格。模型通过读取页面截图执行网页任务，实际操作浏览器还需要安装并配置 Ai2 的 Chrome 扩展。
 
 [Mistral 预览与 NVIDIA 联合预训练的开放权重模型 Mistral 5 Nano 与 Flash](https://mistral.ai/news/mistral-5)
 
