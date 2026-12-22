@@ -16,9 +16,17 @@ tags:
 
 ## 第四周（12月21日—27日）
 
-本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。
+本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。
 
 ### 12月22日（周二）
+
+[Reflection AI 开放 Beam 2.0 Base 受审核访问申请，权重明年初才提供](https://reflection.ai/blog/beam2-base-access)
+
+Reflection AI 宣布 Beam 2.0 Base 已完成预训练并进入后训练，开放 Trusted Access Program 申请；该混合专家模型总参数 8390 亿、每 token 激活 390 亿，面向具备内部研究团队、希望用私有领域数据继续训练的企业。公司自报其预训练计算效率为 Beam 1.0 Base 的 2.03 倍，多 token 预测可让强化学习与推理 rollout 加速 30%–50%，尚无独立复现。本次并非公开权重：获批伙伴要等到 Beam 2.0 于明年初发布并完成安全审查后，才能按专有许可证获得 Base 权重。
+
+[pymilvus 3.0.6 被植入凭据窃取代码，PyPI 已撤下该版本](https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer)
+
+StepSecurity 与 OX Security 分别披露，Milvus 官方 Python SDK 的 pymilvus 3.0.6 经项目自动化账号直接提交并由正常发布工作流上传到 PyPI，导入包时会启动收集环境变量、云服务、Git 与 AI 编码工具凭据的代码；TestPyPI 的 3.1.0rc122 也包含该代码。恶意版本约在半小时内被撤下，维护者称已轮换自动化账号凭据，并为 PyPI 发布增加人工批准。两家机构的分析均指出代码错误使这一版本未能实际发送数据；已安装相关版本的环境仍应移除并回退到 3.0.5、清理镜像与缓存，作为预防措施轮换可触达的凭据。
 
 [Moonshot AI 发布 Kimi K3.2 Flash，API 与开放权重将在未来数周提供](https://www.kimi.ai/blog/kimi-k3-2-flash)
 
@@ -29,6 +37,18 @@ Kimi K3.2 Flash 是 Moonshot AI 首个 Flash 级模型，保留 1M 上下文并�
 Google 发布 Antigravity 原生移动应用，可在手机上管理本地或远程编码 Agent、查看实时进度并实时引导任务，界面侧重进度可见性、单手决策和移动端审查。官方论坛标注 12 月 22 日发布，Android 版最低要求 Android 14（SDK 34），回复称暂无支持 Android 13 的计划；无法安装原生应用的用户仍可使用网页版管理 Agent。
 
 ### 12月21日（周一）
+
+[SMAT 论文让多 Agent 团队自行招募、暂停与退出成员](https://arxiv.org/abs/2612.34628)
+
+Self-Managing Agent Teams（SMAT）把团队组织权交给每个成员，Agent 可招募、暂停、唤醒或退出，并共同维护共享上下文，而非由中心编排器统一决定。作者报告其在 ProgramBench 上比固定的 32 Agent 团队平均通过率高 8.9 个百分点、总成本低 43%，另以最多 147 个活跃 Agent 在三小时内从零构建 SMT 求解器，并在本地重跑中超过 SMT-COMP 2026 五条赛道的冠军。这些均为论文自报结果，SMT-COMP 对比不是正式参赛，代码仓库目前也尚未提供可运行发布。
+
+[Qdrant 1.21.0 默认启用 PiPNN，并修复多项安全问题](https://github.com/qdrant/qdrant/releases/tag/v1.21.0)
+
+Qdrant 1.21.0 默认使用 PiPNN 构建图索引，新增逐分片重评分、近似稀疏检索和可要求读取必须带租户过滤条件的严格模式，同时改进 HNSW 检索、过滤与索引重建性能。安全修复覆盖未经认证请求触发内部索引接口内存耗尽、恶意快照恢复导致崩溃，以及快照路径与请求复杂度限制等问题。升级说明要求注意，1.21 创建的集合只能回滚到 1.20.2 或更高版本，部分响应状态码与校验行为也有变化；下一版 1.22 的 Docker 镜像将改为无 shell 的 distroless 形式。
+
+[GitHub 默认启用新版 Issue 时间线预览，并加入草稿状态](https://github.blog/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/)
+
+GitHub 将在未来一周面向所有套餐默认开启 focused issue timeline 公开预览，提前加载更多评论与关键事件，完整历史仍保留在 Activity 面板，用户可在功能预览设置中退出。Issue 状态与仓库看板预览新增 `Draft` 状态和 `Merge status` 字段，后者可直接显示合并冲突、等待批准或可以合并等状态。看板还可按 Issue 字段排序，并显示事项被其他 Issue 阻塞的标记。
 
 [Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，定价与上一代持平](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
 
