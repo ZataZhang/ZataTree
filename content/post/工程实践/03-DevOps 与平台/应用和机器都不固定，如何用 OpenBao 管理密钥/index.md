@@ -109,6 +109,8 @@ OpenBao 文档将 AppRole 的 SecretID 标为敏感凭据，并支持 TTL、使�
 
 这种方案操作简单，适合“部署时取一次、进程启动后使用”的静态 API Key 和密码。需要注意：Dokploy 的 provider token 本身也要最小授权；能编辑环境变量并触发部署的人，实际上能够让应用读取 provider token 可达的 secret。给每个项目或环境配置受限凭据，不要配置一个全局管理员 token。
 
+这枚 provider token 的有效期也要一起管：Dokploy 只负责在部署时读取，不会自动给 token 续期。除了人工定期换 token，还可以用周期令牌（例如 `token_period` 为 30 天的 service token）配合部署主机上的 systemd 定时任务，每天调 `renew-self` 给同一枚 token 续租约——token 字符串不变，Dokploy 里保存的配置不用改。但要注意：续期请求同样受 `token_bound_cidrs` 限制，续期宿主机必须在白名单内；而且这枚 token 是 Dokploy 共用的，续期定时器停机超过周期会让 Dokploy 下次部署一起失败。宿主机续期的完整实现和轮换步骤见 [Nacos 与 OpenBao 结合使用](/p/nacos-openbao-together/) 中的「Dokploy 的 Provider token 怎么续期」一节。
+
 ### 方案 B：OpenBao Agent 在主机或工作负载上取值
 
 对于不经过 Dokploy 的 Docker Compose、systemd 服务或临时主机，可以运行 OpenBao Agent。Agent 的 Auto-Auth 负责登录和续期，模板功能可以把指定 secret 渲染为应用可读文件；Agent 也有 Process Supervisor 模式，可以把 secret 注入它启动的子进程。[OpenBao Agent](https://openbao.org/docs/agent-and-proxy/agent/)，[Auto-Auth](https://openbao.org/docs/agent-and-proxy/autoauth/)
