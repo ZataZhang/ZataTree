@@ -2,7 +2,7 @@
 title: Nacos 与 OpenBao 结合使用：配置和密钥怎么分、怎么连、怎么轮换
 description: Nacos 管普通配置，OpenBao 管密码和密钥。结合 Agent 与 Dokploy 两种接入方式，说明启动顺序、变更与轮换，以及生产迁移中的值保真、Compose 转义、持久化网络、恢复演练和凭据交付。
 date: 2026-11-20T18:00:00+08:00
-lastmod: 2026-12-02
+lastmod: 2026-12-22
 slug: nacos-openbao-together
 image: images/index/index.svg
 categories:
@@ -274,7 +274,37 @@ NACOS_USERNAME=project-a-reader
 
 在核对过的 Dokploy v0.31.0 中，平台生成环境文件时会处理引号、反斜杠和部分美元符号。升级前后都要沿真实发布链路检查最终值，不能照搬别的 dotenv 写法。[环境文件生成源码](https://github.com/Dokploy/dokploy/blob/v0.31.0/packages/server/src/utils/docker/utils.ts)
 
-### 5. 团队开发用个人身份，部署用应用身份
+### 5. Dokploy 的 Provider token 怎么续期，和密钥轮换有什么区别
+
+Dokploy 模式跑通之后，最容易放松警惕的是 Provider token 本身。环境变量里存的是引用，密钥值不写入 Dokploy 数据库；但 Dokploy 手里始终要保管一枚能去 OpenBao 读值的 token。给这枚 token 设了 30 天有效期后，平时访问一切正常——因为应用容器拿到的是部署时注入的值；问题只会在下一次重新部署时暴露：OpenBao 里那枚 token 到期了，Dokploy 拉不到密钥。
+
+上面说过 Dokploy Provider 不会自己走 AppRole 登录和续期，这不等于只能每 30 天人工换一枚新 token。**可以借部署主机的定时任务，替 Dokploy 手里的同一枚 token 调 `renew-self` 续租约。** 续期只延长有效期，token 字符串不变，所以 Dokploy Provider 里保存的值不用改，正在运行的应用也不用重启或重新部署。
+
+这套「AppRole 周期令牌 + systemd 定时续期」的流程已在 Linux 部署主机和 OpenBao 实例上实测跑通。配合周期令牌（periodic token）使用最省心：给 AppRole 角色设置 `token_type=service`、`token_period=2592000`（30 天），不另设显式最大寿命；每次续期成功后，OpenBao 会把 token 的 TTL 重置回配置的 period。整体链路如下：
+
+```text
+AppRole 签发只读 service token（period = 30 天）
+  → token 原文经标准输入管道交给 systemd-creds encrypt --with-key=host 加密落盘
+  → systemd timer 每日触发 oneshot 服务（LoadCredentialEncrypted 解密到内存凭据目录）
+  → 调用 POST /v1/auth/token/renew-self，核对 HTTP 200、renewable=true、lease_duration 达标
+  → 成功日志只输出 renewed_at 与 ttl_seconds；Dokploy 继续使用同一枚 token 读取密钥
+```
+
+写这类续期脚本时，有几个细节直接决定它是省心还是埋雷：
+
+- **看返回的真实租约，不只看角色配置**。脚本只接受 HTTP 200（307 跳转也判失败，留给重试或排查，不自动跟随到别的地址），并检查 `auth.renewable == true`、`lease_duration` 大于等于设定阈值（例如周期 30 天、阈值 `MIN_TTL_SECONDS=2505600` 即 29 天）。如果管理员把角色 period 改小了，脚本会明确报错退出，而不是看起来在跑、实际租约越来越短。调用 `renew-self` 用的是持票者自身权限，不需要为此额外开放 `auth/token/renew` 这类管理端点。[OpenBao 周期令牌](https://openbao.org/docs/concepts/tokens/)
+- **明文 token 不进命令行参数、环境文件和 shell 变量**。签发后直接把原始 token 通过标准输入管道交给 `systemd-creds encrypt --with-key=host`（例如用一小段 Python 从签发 JSON 里取出 `auth.client_token` 再输出），不要先存进 shell 变量再 `echo`。运行时服务通过 `LoadCredentialEncrypted=token:...` 配合 `DynamicUser=yes` 读取解密后的凭据，再叠加 `ProtectSystem=strict`、`NoNewPrivileges=yes`、`LimitCORE=0` 收紧权限。
+- **定时器要补跑、失败要重试、次数要有上限**。timer 示例用 `OnCalendar=*-*-* 02:00:00 UTC`、加最多 10 分钟随机延迟，并开 `Persistent=true` 补跑停机期间错过的执行。service 用 `Type=oneshot` 配 `Restart=on-failure` 和 `RestartSec=30min`（现代 systemd 允许 oneshot 在失败时重启；`LoadCredentialEncrypted` 本身要求 systemd ≥ 247），再配 `StartLimitIntervalSec` 和 `StartLimitBurst` 限制启动频率。
+
+可复用的 Python 脚本、service/timer 单元文件和安装步骤已经放进模板仓库，可以直接参考或裁剪：[续期脚本 renew_openbao.py](https://github.com/ZataZhang/zata-codes-template/blob/5b3cc7972ee8369e29b30f6340cd1d45365f26a5/scripts/shared/secrets/renew_openbao.py)、[systemd 单元与说明](https://github.com/ZataZhang/zata-codes-template/blob/5b3cc7972ee8369e29b30f6340cd1d45365f26a5/docs/guides/openbao-deployment-renewal.md)。私有 CA、OpenBao 地址和白名单仍要按实际环境替换。
+
+机制跑通只是第一步，落地时有三个边界必须一起写进运维手册：
+
+1. **来源白名单同时约束续期机**。`token_bound_cidrs` 不只管 Dokploy 容器的请求，也管续期脚本发出的 `renew-self` 请求。宿主机直接发出的流量和 Docker 容器经过网桥/SNAT 后的来源 IP 可能不同，部署前要确认两者的实际出口都在白名单内。
+2. **续期机停机，Dokploy 的 token 会一起过期**。OpenBao 里这份租约只对应同一枚 token：如果续期机器关机或 timer 被停用超过 30 天，OpenBao 到期撤销的就是 Dokploy 下次部署要用的那一枚。所以续期任务本身必须纳入监控——除了 systemd unit 失败告警，还要盯「最近 36 小时没有成功续期记录」（脚本成功时才打印 `renewed_at=` 行，可据此检索 journald）。
+3. **自动续期不是轮换 token**。日常续期不换字符串；按安全周期（例如每 90 天，提醒日期由外部台账或日历维护）或疑似泄露时的**轮换**会签出一枚新字符串的 token。轮换顺序反过来做就会出事故：先用 AppRole 和新 SecretID 签发新 token（旧 token 保持有效）→ 在本机用独立的临时实例名写入加密凭据并试跑一次 service，确认返回 TTL 达标、目标 KV 路径可读 → 到 Dokploy 的 Provider 配置里填入新 token，测试连接并保存 → 触发一次真实部署或读取确认生效 → 清理旧的本机续期实例与凭据文件 → 最后撤销旧 token。如果先撤销旧 token，Dokploy 下一次发布就会直接失败。
+
+### 6. 团队开发用个人身份，部署用应用身份
 
 开发者通常只需要一份精简的本机配置。它记录 Nacos 的地址、命名空间、分组和 Data ID，以及 OpenBao 的地址和本地 token 文件路径。开发者先用个人身份登录 OpenBao，启动器再读取开发密钥并注入后端进程。以应用名 `project-a` 为例，可以约定以下 KV v2 路径：
 
@@ -305,6 +335,7 @@ NACOS_USERNAME=project-a-reader
 | 轮换业务密钥 | OpenBao | Agent 按间隔重新读取并渲染文件 | 最长等一个渲染间隔，再加应用重新加载的时间 |
 | 轮换 Nacos 读取密码 | OpenBao 和 Nacos 两边 | 同上 | 见下方步骤 |
 | 发布时注入的密钥更新 | OpenBao | 部署平台在下一次发布时重新读取并创建容器 | 完成重新发布后，按实际消费者验证 |
+| 续期或轮换 Dokploy Provider token | OpenBao；轮换另改 Dokploy 配置 | 续期由宿主机定时任务调 `renew-self`；轮换需更新 Provider 里的 token | 续期即时延长租约、无需重新部署；轮换对下一次读取生效 |
 
 监听 Nacos 配置变更的写法见 [Nacos 那篇第六节](/p/config-center-service-discovery-nacos/)。注意：**Nacos 配置变了以后，要用当前的密钥文件重新做一次引用替换**，否则新增的 `_ref` 字段会解析失败。
 
@@ -401,7 +432,7 @@ Nacos 读取密码的轮换同理：先在 Nacos 里给读取账号设置新密�
 
 ### 交付中同时记录账号、到期与保管状态
 
-服务入口、用户名、凭据引用、权限、到期时间和恢复材料位置，应随部署完成登记。个人登录会话、应用发布身份和应急解封材料分别管理；记录了 token 到期日，也需要说明是否已有提醒和轮换执行流程。
+服务入口、用户名、凭据引用、权限、到期时间和恢复材料位置，应随部署完成登记。个人登录会话、应用发布身份和应急解封材料分别管理；记录了 token 到期日，也需要说明是否已有提醒和轮换执行流程。使用周期令牌自动续期后，台账还要写清续期定时器所在的主机、实例名、凭据文件位置和下次人工轮换日期，并把「定时器停用」和「长时间无成功续期日志」纳入告警——运行中的站点能访问，并不能证明这台续期机还在正常工作。
 
 临时回滚归档在约定验证完成后清理，日常凭据和解封材料继续保管。如果临时文件被打包进其他备份，清理时也要核对这些副本。备份与所有可用解密私钥都在同一台电脑时，电脑丢失仍会造成恢复缺口；如实记录本机副本、异机副本和恢复私钥的保管状态。
 
@@ -416,6 +447,8 @@ Nacos 读取密码的轮换同理：先在 Nacos 里给读取账号设置新密�
 - [OpenBao Agent AppRole 方法](https://openbao.org/docs/agent-and-proxy/autoauth/methods/approle/)
 - [OpenBao KV v2](https://openbao.org/docs/secrets/kv/kv-v2/)
 - [OpenBao 封存与解封](https://openbao.org/docs/concepts/seal/)
+- [OpenBao 周期令牌](https://openbao.org/docs/concepts/tokens/)
+- [OpenBao Token API](https://openbao.org/docs/api/auth/token/)
 - [Nacos 配置管理概览](https://www.nacos.io/en/docs/v3.2/manual/user/config/overview/)
 - [Nacos 配置加密插件](https://www.nacos.io/en/docs/v3.2/plugin/config-encryption-plugin/)
 - [nacos-sdk-python](https://github.com/nacos-group/nacos-sdk-python)
@@ -425,3 +458,5 @@ Nacos 读取密码的轮换同理：先在 Nacos 里给读取账号设置新密�
 - [Dokploy v0.31.0 环境文件生成实现](https://github.com/Dokploy/dokploy/blob/v0.31.0/packages/server/src/utils/docker/utils.ts)
 
 2026-11-26 补充部署平台注入与生产迁移经验；涉及版本行为的判断限于文中标注的实现，示例名称与地址均已脱敏。
+
+2026-12-22 补充 Provider token 宿主机周期续期的实测做法、边界与轮换步骤。
