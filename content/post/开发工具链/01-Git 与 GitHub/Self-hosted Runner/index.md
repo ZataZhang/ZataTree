@@ -1,7 +1,9 @@
 ---
 title: Self-hosted Runner
-description: ""
+description: "从一次 42 分钟的 CI 看懂排队、同机并发和 Docker 匿名卷清理，附 Linux 与 Windows 的安装和调度示例。"
 date: 2026-02-24T09:22:30+08:00
+lastmod: 2026-12-23T14:00:00+08:00
+draft: false
 image: images/index/index.png
 categories:
     - 开发工具链
@@ -11,19 +13,53 @@ tags:
 ---
 
 
-# 实现从 Windows 开发机通过 CI/CD 部署到另一台 Windows 机器的方法
+一次 CI 跑了 **42 分 04 秒**。展开日志，Python 常规测试用时 164 秒，慢测试又用了 53 秒。即使能把这两步都省掉，也只省下 3 分 37 秒。剩下的时间去哪了？
 
-要实现从一台 Windows 开发机通过 CI/CD 直接部署到另一台 Windows 机器，最主流且最稳定的做法是：在目标 Windows 机器上安装一个“自托管运行器 (Self-hosted Runner 或 Agent)”。
+## 先查同一台机器上谁在等谁
 
-这样一来，CI/CD 平台就可以直接向你的目标机器发送指令，让它自动拉取最新代码（或构建好的程序包）、替换旧文件并重启软件。
+下面是这次运行里几个任务的时间线。时间从工作流启动算起，仓库和机器名称已省略。
 
-以下是实现这一目标的标准流程，以目前最常用的 **GitHub Actions** 为例（GitLab CI/CD 或 Azure DevOps 的原理几乎完全相同）：
+| 任务 | 创建 | 开始 | 结束 | 启动前等待 |
+|---|---:|---:|---:|---:|
+| 范围检查 | 00:01 | 16:26 | 16:39 | 16:25 |
+| Python 验证 | 16:41 | 33:46 | 38:26 | 17:05 |
+| 前端构建 | 16:41 | 38:29 | 40:10 | 21:48 |
+| 浏览器集成测试 | 16:41 | 40:13 | 42:03 | 23:32 |
 
-开发机上，你编写代码，然后执行 `git push` 命令将代码推送到云端仓库（如 GitHub）。
+后三个任务在同一秒创建，按顺序开始。它们的 `runner_name` 相同，前一个任务结束后，后一个等了 3 秒就开始了。三个等待区间互相重叠，直接把最后一列相加会得到比整条流水线还长的时间。
 
-云端代码仓库（如 GitHub）检测到代码更新后，会触发 CI/CD 流程。此时，目标机器上运行的后台程序（Runner）接收到来自云端的指令，会自动在本地执行编译、覆盖文件和重启软件的脚本。
+这次有两个仓库共用一个组织级 Runner。把其中一个仓库的前端构建分给新注册的专属 Runner 后，原来的 Runner 还在跑浏览器测试，新的已经用 95 秒完成了构建。**这能证明任务可以同时执行。** 要回答日常 PR 快了多少，还得对比改造前后同类 PR 的排队时间和总耗时，尤其要把全量与增量分开。
 
-在你的目标机器上配置 Runner 是最关键的一步。你需要让目标机器和云端仓库建立连接。具体步骤如下：
+### 第二个 Runner 怎么放
+
+先看机器是否有余量。一次 pytest 可能已经开了 8 个 worker，第二个 Runner 再开 8 个，磁盘、内存和数据库也要一起承受。Linux 上可以在测试高峰查看 `vmstat 1 5`、`free -h` 和工作盘的 `df -h`，再对照服务的 CPU 配额、内存上限与 OOM 记录。
+
+这次在一台 8 核主机上保留了原 Runner，给另一个仓库加了专属 Runner。两个服务的 CPU 权重相同，新服务的 `CPUQuota=400%` 最多允许它使用相当于 4 个逻辑核的 CPU 时间。权重决定有竞争时如何分配，机器空闲时原任务仍可以多用 CPU。另一个用户服务启动的 Docker 容器要单独检查资源限制。
+
+同机并发前，我会先核对三件事。
+
+1. **任务会落在哪里？** 仓库级 Runner 只给对应仓库接单，该仓库仍可能使用组织 Runner。需要指定机器时，在 `runs-on` 里加专属标签，并核对 Runner 组的仓库授权。[所有指定标签都要匹配](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow)。
+2. **两个任务会写到哪里？** 分开服务账号、安装目录、工作目录和 [Rootless Docker](https://docs.docker.com/engine/security/rootless/) 实例。数据库用动态宿主机端口。两个 Vite 进程即使用了不同的 Docker socket，也可能同时占用宿主机的 5173 端口。固定端口的任务要限制执行位置或串行执行。
+3. **哪些代码可以进这台机器？** 长期运行的自托管机器会保留状态。对来源不可信的 PR 使用隔离的临时环境，不要把部署凭据交给 PR 构建任务。
+
+### 容器删完了，磁盘为什么还在涨？
+
+同一次排查中，工作盘使用率达到了 91%。Runner 的 Docker 环境里有 952 个卷，951 个当时没有容器引用。[Docker 卷可以在容器删除后继续存在](https://docs.docker.com/engine/storage/volumes/)。先切换到运行任务的服务账号，确认查的是同一个 daemon。
+
+```bash
+docker context show
+docker info --format '{{.DockerRootDir}}'
+docker system df
+docker volume ls --filter dangling=true
+```
+
+最后一条只列候选。停掉的业务数据库也可能留下需要恢复的卷。先确认 Docker 数据根专供 CI 使用，再检查卷的来源、创建时间、挂载选项，以及是否仍有容器引用。
+
+这次只回收创建满 24 小时、已无引用、能确认来源的匿名测试卷，其中 664 个是 PostgreSQL 临时卷，215 个为空。清理后工作盘使用率从 91% 降到 28%。最近一天的 74 个候选全部保留。这个保留期只适用于这里的临时测试数据。
+
+定时清理也用同一套筛选条件，删除前再让 Docker 检查占用。验收时重跑预览，确认近期卷和用途不明的卷还在，再检查下次运行时间。不要在共享服务器上执行全局清理。
+
+## 从 Windows 开发机部署到另一台 Windows 机器
 
 在 GitHub 上，进入你的代码仓库，点击 **Settings**，然后选择 **Actions**，再进入 **Runners** 页面。点击 **New self-hosted runner**，选择 **Windows** 操作系统及对应的架构（通常是 x64）。
 
@@ -31,10 +67,10 @@ tags:
 
 在配置的最后一步，建议将 Runner 安装为 **Windows 服务 (Windows Service)**，这样目标机器每次开机都会自动启动 Runner，随时准备接收部署任务。
 
-在目标机器上更新软件时，通常会遇到“文件被占用”的问题。因此，你需要写一个简单的 PowerShell 脚本来处理部署逻辑。例如，你的软件运行在 `C:\MyApp`：
+在目标机器上更新软件时，通常会遇到“文件被占用”的问题。因此，你需要写一个简单的 PowerShell 脚本来处理部署逻辑。例如，你的软件运行在 `C:\Deployments\MyApp`：
 
 1. 停止正在运行的软件进程（或 Windows 服务）。
-2. 将新编译好的文件复制到 `C:\MyApp` 并覆盖。
+2. 将新编译好的文件复制到 `C:\Deployments\MyApp` 并覆盖。
 3. 重新启动软件。
 
 在你的开发机上，在项目根目录下创建一个文件夹 `.github/workflows/`，并在其中新建一个文件（例如 `deploy.yml`），填入以下内容：
@@ -49,8 +85,8 @@ on:
 
 jobs:
   build-and-deploy:
-    # 这里的 self-hosted 是关键，它告诉 GitHub 在你的目标机器上运行这些步骤
-    runs-on: self-hosted 
+    # 预先给目标 Windows 机器添加 myapp-deploy 专属标签
+    runs-on: [self-hosted, windows, myapp-deploy]
   
     steps:
       - name: 1. 获取最新代码
@@ -82,13 +118,13 @@ jobs:
           # 如果是 Windows 服务，使用: Start-Service -Name "MyService"
 ```
 
-在配置 Runner 时，需要注意权限问题。Runner 默认以配置它的用户身份运行。如果你需要操作 C 盘敏感目录或管理 Windows 服务，确保 Runner 对应的用户（或服务账号）具有**管理员权限**。
+部署账号只授予写入目标目录、管理目标服务所需的权限。示例中的编译步骤要换成项目的实际命令。仅让受信任的发布工作流使用部署机器，提前保留上一版产物以便回滚。
 
-此外，如果你的目标机器性能较弱，或者不想安装编译工具链，可以将 CI/CD 拆分为两个 Job：第一个 Job 使用 GitHub 官方的云端 Windows 服务器进行编译并上传产物 (Artifacts)；第二个 Job 运行在 `self-hosted` 的目标机器上，只负责下载产物并覆盖文件。
+目标机器性能较弱时，可以让 GitHub 托管的 Windows 机器编译并上传产物，目标机器只负责下载和部署。
 
 ## Self-hosted Runner 搭建教程
 
-当 GitHub Actions 的免费额度用完，或者需要在特定硬件/内网环境上执行构建时，可以将自己的机器注册为 **Self-hosted Runner**。它不消耗 GitHub Actions 分钟数，job 会直接运行在你的机器上。
+需要访问内网资源或特定硬件时，可以将自己的机器注册为 Runner。算成本时也要计入主机、存储和运维时间。
 
 ### 注册 Runner
 
@@ -96,24 +132,15 @@ jobs:
 
 ### Linux 安装示例
 
+按注册页给出的架构和版本下载压缩包，核对同一版本的校验值，在独立目录解压。用专用的普通账号执行页面生成的 `config.sh` 命令。注册成功后，在该目录安装并检查服务。
+
 ```bash
-mkdir actions-runner && cd actions-runner
-
-# 版本号以 GitHub 页面给出的为准
-curl -o actions-runner-linux-x64-2.325.0.tar.gz -L \
-  https://github.com/actions/runner/releases/download/v2.325.0/actions-runner-linux-x64-2.325.0.tar.gz
-
-tar xzf actions-runner-linux-x64-*.tar.gz
-
-./config.sh --url https://github.com/<用户名>/<仓库> --token <页面生成的token>
-
-# 前台测试运行
-./run.sh
-
-# 生产环境建议注册为系统服务
 sudo ./svc.sh install
 sudo ./svc.sh start
+sudo ./svc.sh status
 ```
+
+如果刚才用 `./run.sh` 在前台试跑，先按 Ctrl+C 退出。工作目录在独立数据盘上时，确保服务等挂载完成再启动。
 
 ### Windows 安装示例
 
@@ -121,28 +148,10 @@ sudo ./svc.sh start
 
 ![GitHub 生成的 Windows Self-hosted Runner 配置页面](images/index/new-runner-setup.png)
 
+下载、核验并解压注册页面指定的版本，运行页面生成的 `config.cmd` 命令，按提示选择安装为 Windows 服务。已注册但当时没选服务的机器，按 [GitHub 的服务配置说明](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/configure-the-application) 重新配置。可以用 PowerShell 查看服务状态。
+
 ```powershell
-# 在驱动器根目录下创建安装目录
-mkdir actions-runner; cd actions-runner
-
-# 下载最新 Runner 包；版本号以 GitHub 页面给出的为准
-Invoke-WebRequest -Uri https://github.com/actions/runner/releases/download/v2.337.0/actions-runner-win-x64-2.337.0.zip -OutFile actions-runner-win-x64-2.337.0.zip
-
-# 可选：校验 SHA256 哈希，避免下载包损坏
-if((Get-FileHash -Path actions-runner-win-x64-2.337.0.zip -Algorithm SHA256).Hash.ToUpper() -ne '1150692afa94e71f872017e254ea55b6eece1eece3fe7e3a6d4c93d0a1b85cfc'.ToUpper()){ throw 'Computed checksum did not match' }
-
-# 解压到当前目录
-Add-Type -AssemblyName System.IO.Compression.FileSystem;
-[System.IO.Compression.ZipFile]::ExtractToDirectory("$PWD/actions-runner-win-x64-2.337.0.zip", "$PWD")
-
-./config.cmd --url https://github.com/<用户名>/<仓库> --token <页面生成的token>
-
-# 前台测试运行
-./run.cmd
-
-# 注册为 Windows 服务并启动
-./svc.cmd install
-./svc.cmd start
+Get-Service -Name 'actions.runner.*'
 ```
 
 按页面给出的命令完成下载、校验、解压和 `config.cmd` 配置后，Runner 就会注册到仓库的 **Runners** 列表中。只要状态显示为 **Idle**，说明它已经在线并等待接收任务：
@@ -156,7 +165,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem;
 ```yaml
 jobs:
   build:
-    runs-on: self-hosted   # 或 [self-hosted, linux] / [self-hosted, windows] 指定更细的 label
+    runs-on: [self-hosted, linux, x64, project-ci]  # 先为构建机添加 project-ci 标签
     steps:
       - uses: actions/checkout@v4
       - name: Build

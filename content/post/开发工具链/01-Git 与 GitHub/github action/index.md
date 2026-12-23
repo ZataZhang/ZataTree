@@ -2,6 +2,8 @@
 title: 2-github action 使用
 description: GitHub Actions 是 GitHub 提供的自动化工具，可以帮助你在代码仓库中实现持续集成（CI）和持续部署（CD）。通过定义工作流（Workflow），你可以在代码推送、拉取请求或特定事件触发时自动运行测试、构建、部署等任务。
 date: 2025-03-03T00:00:00+08:00
+lastmod: 2026-12-23T14:00:00+08:00
+draft: false
 image: images/index/index.png
 # slug: 文件夹名/index.md ## 必填，文件夹名/index.md
 # image: helena-hertz-wWZzXlDpMog-unsplash.jpg
@@ -16,13 +18,6 @@ tags:
 参考：
 - https://github.com/tech-shrimp/GithubActionSample
 - https://www.ruanyifeng.com/blog/2019/09/getting-started-with-github-actions.html [LXF,挺有用]
-
-
-
-### 常用知识
-
-
-
 
 
 
@@ -426,6 +421,84 @@ jobs:  # 定义工作流中的任务
 
 ---
 
+### CI 变慢了，先把时间拆开
+
+一次增量测试选中了 35 个文件，pytest 跑了约 65 秒。另一次还是增量，却选中了 291 个文件、5,806 条用例，跑了 382 秒。两次的选测逻辑相同，改动涉及的依赖范围差了很多。只看日志里那句 `incremental`，很容易错过这个差别。
+
+我会先看三个数字。**等了多久**决定要不要查调度，**跑了多少条用例**决定要不要查选测规则，**测试步骤本身用了多久**才适合拿来比较测试性能。
+
+#### 查任务等了多久
+
+在目标仓库里用已登录的 GitHub CLI，传入 Actions 运行页 URL 末尾的数字。下面的命令只读 [GitHub 的工作流任务记录](https://docs.github.com/en/rest/actions/workflow-jobs)，在 Bash 中执行。
+
+```bash
+read -r -p 'Run ID: ' run_id
+gh api --paginate "repos/{owner}/{repo}/actions/runs/$run_id/jobs?per_page=100" \
+  --jq '.jobs[] | select(.started_at and .completed_at and .conclusion != "skipped") |
+    [.name, .runner_name,
+     ((.started_at | fromdateiso8601) - (.created_at | fromdateiso8601)),
+     ((.completed_at | fromdateiso8601) - (.started_at | fromdateiso8601))] | @tsv'
+```
+
+每行依次是任务、执行机器、启动前等待秒数和执行秒数。前置任务还没结束时，下游任务可能尚未创建。查总耗时时要沿着 `needs` 看时间线，不能把并行任务的等待秒数累加。重跑时只比较同一次尝试的数据。
+
+如果几个任务同时创建，却在同一台机器上先后开工，可以接着看 [Self-hosted Runner 的排队与扩容案例]({{< relref "post/开发工具链/01-Git 与 GitHub/Self-hosted Runner/index.md" >}})。
+
+#### 让测试结果留在运行摘要里
+
+按变更文件选测的项目，可以让选测脚本先输出文件清单、命中原因和运行模式。用例数和耗时直接读本次 pytest 生成的 JUnit。下面是一个可以单独使用的片段，假设项目已安装 pytest，默认运行 `tests/`。接入增量选测时，把目录换成已经检查过非空的路径数组。
+
+```yaml
+- name: Run tests
+  run: python -m pytest tests/ --junit-xml="$RUNNER_TEMP/results.xml"
+
+- name: Summarize tests
+  if: ${{ !cancelled() }}
+  continue-on-error: true
+  run: |
+    python - <<'PY'
+    import os
+    from pathlib import Path
+    from xml.etree import ElementTree
+
+    report = Path(os.environ["RUNNER_TEMP"]) / "results.xml"
+    summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+    with summary.open("a", encoding="utf-8") as output:
+        if report.is_file():
+            suite = ElementTree.parse(report).find("testsuite")
+            print(f"共 {suite.attrib['tests']} 条，跳过 {suite.attrib['skipped']} 条，"
+                  f"pytest 耗时 {suite.attrib['time']} 秒", file=output)
+        else:
+            print("本次没有生成 JUnit，请查看测试步骤日志。", file=output)
+    PY
+```
+
+只有摘要步骤允许失败。这样 pytest 中途报错时，已有数据仍能写入 [GitHub Actions 任务摘要](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary)，原来的失败状态也保留下来。
+
+想看增量规模，再用本次 JUnit 条数除以**同一数据库、同一组测试过滤条件下最近一次主干全量条数**。比如本次 300 条，主干 1,200 条，摘要就写 `300 / 1200 = 25%`。这个比例只能说明用例数量，耗时要看实测。基线丢失就标明缺失，增量任务也别把自己的 300 条写回去。
+
+#### 检查矩阵有没有重复启动数据库
+
+假设 PostgreSQL 和 MySQL 分成两个矩阵任务，却在每个任务的 `services` 下都写了两个固定镜像。一次运行会启动四个容器。可以保留两个任务，按数据库选择镜像。[GitHub Actions 会跳过镜像名为空的服务](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idservicesservice_idimage)。
+
+```yaml
+# 放在同一个 job 下，连接配置、健康检查和测试步骤沿用项目设置。
+strategy:
+  matrix:
+    database: [PostgreSQL, MySQL]
+services:
+  postgres:
+    image: ${{ matrix.database == 'PostgreSQL' && 'postgres:17-alpine' || '' }}
+    env:
+      POSTGRES_PASSWORD: ${{ secrets.CI_POSTGRES_PASSWORD }}
+  mysql:
+    image: ${{ matrix.database == 'MySQL' && 'mysql:8.4' || '' }}
+    env:
+      MYSQL_ROOT_PASSWORD: ${{ secrets.CI_MYSQL_PASSWORD }}
+```
+
+这里的两个密码需要预先配置为测试专用的 Actions secrets。两个任务的迁移和测试都要连接各自的数据库。改完看 `Initialize containers` 日志，确认每个任务只启动一个数据库，再对比耗时。容器数量减半不代表整条 CI 耗时减半。
+
 ### **调试技巧**
 - **查看日志**：在 Actions 标签页点击工作流，展开每个 Job 和 Step 查看详细输出。
 - **添加调试步骤**：在步骤中运行 `ls -la`（Linux）或 `dir`（Windows）检查文件。
@@ -441,7 +514,7 @@ jobs:  # 定义工作流中的任务
    在仓库设置中确认 Actions 已启用（Settings > Actions > General）。
 
 3. **需要更多计算资源？**  
-   考虑使用自托管 Runner。
+   先按上面的命令分开看排队与执行时间，再决定是否需要更多 Runner。
 
 ---
 
