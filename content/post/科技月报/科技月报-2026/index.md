@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-22
+lastmod: 2026-12-23
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,33 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月22日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月23日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第四周（12月21日—27日）
 
-本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。
+本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。
 
 ### 12月22日（周二）
+
+[Anthropic 在 Messages API 公测 Resumable Messages，支持中断后续写同一轮回复](https://platform.claude.com/docs/en/build-with-claude/resumption)
+
+Anthropic 于 12 月 22 日在发布日志中宣布 Resumable Messages 进入 beta，请求需带 `resumption-2026-10-08` beta 请求头：当回复因 `max_tokens`、服务器超时或 `pause_turn` 暂停时，API 可返回续传 token，客户端把已完成的内容块与 token 一并回传，Claude 便从中断处继续生成同一轮回复，Python SDK 提供 `BetaAutoResumeMiddleware` 自动续传。续传 token 有效期为 24 小时，每次续传请求单独计费且会把此前已生成的输出按输入 token 计费，短回复或使用严格工具、输出格式的请求可能拿不到 token。Claude API 上 Claude Opus 4.8 及 Claude 5 及之后的模型支持完整续传（更早模型仅在服务器工具调用后等有限位置暂停），该功能兼容零数据保留（ZDR），但模型自身的数据保留要求仍然适用。
+
+[Cloudflare 推出 Autonomous WAF 封闭测试，只做异常告警与规则推荐](https://blog.cloudflare.com/autonomous-waf/)
+
+Cloudflare 发布面向 Enterprise 客户的 Autonomous WAF 封闭测试，需联系客户团队逐个站点（zone）开通。与逐请求匹配特征的托管规则不同，它约每 10 分钟把近期流量与站点自身基线对比，经统计启发式筛选、轻量机器学习模型打分和多个 LLM 投票确认三阶段，识别跨请求扫描、有状态攻击和异常行为，推理全部在 Cloudflare 自有设施与 Workers AI 上完成。封闭测试期间它只发送 Suspected Attack 告警并推荐自定义 WAF 规则（按 JA4 指纹、ASN、User-Agent 等属性构造，并对过去 7 天流量回放验证），不会自动拦截或质询任何请求，是否部署规则仍由用户决定。Cloudflare 自报内部留出基准上高危与严重告警约 96% 指向真实攻击、约捕获一半攻击；测试首 65 小时覆盖 17 个站点、发出 30 条告警，其中 17 条未给出推荐规则，官方表示样本与时长有限，尚不能给出线上准确率。
+
+[METR 公布对 Anthropic 内部 Agent 控制的独立评估，并同步发布对齐评估](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
+
+METR 于 12 月 22 日发布控制评估与[对齐评估](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/)两份独立报告：研究人员在 2026 年 10–12 月期间入驻 Anthropic，可访问数亿条 Agent 记录、内部代码与 Slack，并向生产监控管线注入测试轨迹。控制评估发现，评估期内（主要对应 10 月中旬至 12 月初）内部 Agent 拥有较大权限（多数 Agent 集合在虚拟机中以 root 运行且可修改自身 scaffold），存在多条绕过阻断分类器、建立不受监控内部部署（RID）的简单路径；在注入的 861 条拟真攻击轨迹中，15% 被阻断分类器拦截，仅 2% 经异步监控呈交人工审查，且没有一条被审查员标为可疑。METR 同时说明，人类红队事先掌握漏洞并可离线迭代攻击，模型在无这些优势下能否独立串联完整攻击仍未验证；Anthropic 在评估期间已上线部分缓解措施，但 METR 认为同类绕过手法对新措施仍可能有效。
+
+[Anthropic 公开 crypto-notes 仓库，收录 222 份密码学研究笔记](https://github.com/anthropics/crypto-notes)
+
+Anthropic 于 12 月 22 日公开该仓库，notes 目录收录编号 000001 至 000222 的 222 份笔记，各篇署名 Claude 撰写，内容涉及后量子密码、数字签名与公钥加密等方向，仓库以 MIT 或 CC0 1.0 双重许可发布。其中 000011 分析了 Antoine Poinsot 等人提出的比特币升级输出设计（P-521 日常叶子搭配基于 SHA-256 的 SHRINCS 后量子备份叶子），讨论通过软分叉禁用椭圆曲线叶子的条件；000012 以 Zcash 拟议中的 Tachyon 协议为背景尝试用哈希与格替换椭圆曲线原语，并组装了 12 个实验性账本。仓库 README 明确这些是未经打磨的粗略笔记与工作设想，按原样提供且不作任何担保，不接受 Pull Request 和 Issue。
+
+[LiveKit 发布开源唤醒词引擎 WakeWord 2](https://www.livekit.com/blog/livekit-wakeword-2)
+
+LiveKit WakeWord 2 以 Apache 2.0 许可发布，代码、预训练编码器与模型权重均开源；标准模型约 7 MB，可在 Python、JavaScript、Swift 与 Rust 中离线运行，另有 451 KB 的微型模型可在 ESP32-S3 与 ESP32-P4 上运行。官方称在自建的 LiveKit WakeWord Bench 上，同一唤醒词在每小时 0.5 次误报下检出 89%，nanowakeword 3.0 与 openWakeWord 0.6 分别为 49% 和 46%，这些对比由厂商在自建基准上自测。训练新短语需要 LiveKit Cloud 账号以调用 LiveKit Inference 生成语音，官方称在数据中心 GPU 上约需 11 分钟。基于 openWakeWord 的旧版实现已被弃用，旧模型不兼容新客户端，需要重新训练。
 
 [Reflection AI 开放 Beam 2.0 Base 受审核访问申请，权重明年初才提供](https://reflection.ai/blog/beam2-base-access)
 
