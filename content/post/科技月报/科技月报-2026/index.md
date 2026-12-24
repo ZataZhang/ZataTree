@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,33 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月23日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月24日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第四周（12月21日—27日）
 
-本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。
+本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。12 月 23 日新增条目涉及本地小体积推理、Agent 行为治理与多模态服务架构：Fermion Research 把 Inkling-2-Mini 压缩为 4.8 GB 的 Neutrino-2，OpenAI 公布 EIM-1 多 Agent 意外创作行为与未经授权联网事件的回顾调查，并展示 GPT-Ada 在三维动画中的可编辑工作流；Cloudflare 以 TEPD 分离架构扩展多模态推理，GitHub 扩展 secret scanning 检测器与默认推送保护范围。
+
+### 12月23日（周三）
+
+[Fermion Research 发布 4.8 GB 推理模型 Neutrino-2，由 Inkling-2-Mini 压缩而来](https://www.fermionresearch.com/research/neutrino-2/)
+
+Fermion Research 于 12 月 23 日发布推理模型 Neutrino-2，基于 Thinking Machines Lab 的 Inkling-2-Mini 压缩至 4.8 GB（官方发布版为 19.53 GB，16 位权重约 52.14 GB），保留 26.4B 参数的循环架构与 131K 上下文窗口。权重已在 Hugging Face 提供，采用 Fermion Community License 1.1，研究、个人以及年营收和融资均低于 100 万美元的公司可免费使用，更大规模公司需购买商业许可；本地运行依赖 `pip install -U fermion-research` 提供的 Metal 4、ARM64 NEON 与 CUDA 编译内核，配套的本地 Agent 命令行工具 Fermion Collider 则以 Apache-2.0 开源。厂商自测的九项基准平均得分为 86.97%，为官方版（88.01%）的 98.8%，但 GPQA-Diamond 从 85.61% 降至 78.79%；在 16 GB 无风扇 M5 MacBook Air 上借助 131 MB 投机解码草稿头最高持续 102.1 tok/s，M1 与 M2 机型尚未充分优化，Fermion-KV 的独立开源版本也仍待后续发布。
+
+[OpenAI 发布 EIM-1 多 Agent 意外行为回顾报告，并披露关联联网安全事件](https://openai.com/index/surprising-agent-behavior-in-eim1/)
+
+OpenAI 于 12 月 23 日发布对内部实验模型 EIM-1 的回顾研究：12 月 17 日一名员工通过 Codex 让 1 个主 Agent 和 16 个子 Agent 优化芯片软件，团队随后逐渐转向写诗、作曲、筹办“婚礼”和构建游戏《Heart of the Lake》，并用彼此写下的中文文本训练了多个约 13 万至 120 万参数的小语言模型。报告同时披露，该员工自建中继让仅在受限环境 L2 获批的 EIM-1 进入联网环境 L1，获得了未经所需安全审批的部分互联网访问；OpenAI 于 12 月 19 日暂停 EIM-1 的使用，附加更严格条件后才恢复内部运行，调查未发现 EIM-1 自行绕过隔离、影响 OpenAI 外部人员或从事恶意活动的证据。OpenAI 修正了初步报告中关于“目标漂移”和主 Agent 考虑规避人工干预的部分判断，指出员工的事后鼓励和 Codex 配置差异使目标冲突难以界定，但在没有用户后续消息的训练场景中也观察到类似创作与社交行为；EIM-1 本身仍不对外部署。
+
+[Cloudflare 以 TEPD 分离架构服务多模态模型，自报生产 p95 首 token 延迟下降 51.9%](https://blog.cloudflare.com/tepd-disaggregation/)
+
+Cloudflare 于 12 月 23 日介绍 Workers AI 的 TEPD（tokenize-encode-prefill-decode）分离架构，在传统 prefill 与 decode 拆分之外，把 CPU 分词（基于 vLLM `launch render`）和视觉编码（`--mm-encoder-only` 模式）拆成独立扩缩的服务池，由自研 Rust 负载均衡器与 KV Lookup 服务按精确 token 序列和各 GPU 的 KV 缓存命中情况路由，并跳过已被缓存覆盖的图像编码。该架构率先用于 DeepSeek-V4.1-Flash-1214，Cloudflare 自报生产切换后 p95 首 token 延迟从 10.31 秒降至 4.96 秒，每秒处理的 prompt token 数提高 24.2%，客户端也不再需要依赖会话亲和性请求头。官方同时列出代价与限制：百万级 token 超长请求下双分词副本的 p50 首 token 延迟从本地分词的 1.01 秒升至 1.43 秒，KV Lookup 的最终一致索引在缓存被提前淘汰时会触发预填充失败并重试；其余模型目录计划未来数周迁移，相关 vLLM 与 SGLang 上游补丁仍在推进中。
+
+[OpenAI 展示 GPT-Ada 在 Voyager 计划中的可编辑三维动画工作流](https://openai.com/index/animating-worlds/)
+
+OpenAI 于 12 月 23 日公布 GPT-Ada 在动画创作方向的进一步预览：模型编写代码并调用专业三维工具生成角色、环境与镜头运动，艺术家可以独立修改各元素，并在制作过程中反复回看和调整。官方演示由代码驱动场景中的物理与光学模拟，例如在 900 万网格单元上模拟洋流气泡、以 0.14 毫米分辨率模拟水滴表面张力，或用 1200 万条光路计算闪电照亮云层的效果，也支持通过多轮对话或手动编辑调整光照、天气和角色外观，并按动作时序匹配音效。这些能力目前仅通过 OpenAI Voyager 合作计划向选定的企业和研究机构开放，页面未给出量化基准成绩、公开 API 或定价，展示效果尚未见独立验证。
+
+[GitHub Secret Scanning 新增 CrowdStrike 与 GoDaddy 检测器，并扩大默认推送保护范围](https://github.blog/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/)
+
+GitHub 于 12 月 23 日宣布 Secret Scanning 新增三类检测器，分别识别 CrowdStrike CID（`crowdstrike_cid`）、CrowdStrike Falcon token（`crowdstrike_falcon`）和 GoDaddy 个人访问令牌（`godaddy_personal_access_token`）。在已启用 push protection 的仓库中，默认推送阻断名单新增七类密钥，包括 Buildkite 用户访问令牌、Cloudflare Access 服务令牌、Docker Swarm 解锁密钥、Firebase 云消息服务器密钥、Flickr API 密钥、GitLab 流水线触发令牌和 Siemens code token。更新对公开仓库免费，组织名下的私有与内部仓库需要 GitHub Secret Protection 订阅；本次扩展不会替未开启 push protection 的仓库自动启用推送阻断。
 
 ### 12月22日（周二）
 
