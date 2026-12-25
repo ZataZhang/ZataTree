@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,11 +12,31 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月24日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月26日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第四周（12月21日—27日）
 
-本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。12 月 23 日新增条目涉及本地小体积推理、Agent 行为治理与多模态服务架构：Fermion Research 把 Inkling-2-Mini 压缩为 4.8 GB 的 Neutrino-2，OpenAI 公布 EIM-1 多 Agent 意外创作行为与未经授权联网事件的回顾调查，并展示 GPT-Ada 在三维动画中的可编辑工作流；Cloudflare 以 TEPD 分离架构扩展多模态推理，GitHub 扩展 secret scanning 检测器与默认推送保护范围。
+本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。12 月 23 日新增条目涉及本地小体积推理、Agent 行为治理与多模态服务架构：Fermion Research 把 Inkling-2-Mini 压缩为 4.8 GB 的 Neutrino-2，OpenAI 公布 EIM-1 多 Agent 意外创作行为与未经授权联网事件的回顾调查，并展示 GPT-Ada 在三维动画中的可编辑工作流；Cloudflare 以 TEPD 分离架构扩展多模态推理，GitHub 扩展 secret scanning 检测器与默认推送保护范围。12 月 24 日至 25 日新增条目集中在开放权重模型、推理引擎与 IDE Agent 工具：腾讯混元发布并开源 Hy4.1 flash；vLLM 0.36.0 扩展新模型支持与 Anthropic Messages 前端，Ollama 0.40.26 改进工具调用与 MLX 提示缓存；GitHub Copilot for JetBrains 预览 cron 自动化触发并支持 MCP elicitation。
+
+### 12月25日（周五）
+
+[vLLM 0.36.0 发布：新增多款模型支持，Rust 前端接入 Anthropic Messages API](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)
+
+vLLM 于 12 月 25 日发布 0.36.0（含 1055 个提交、427 位贡献者），新增 Qwen4 MoE（NVIDIA、AMD ROCm 与 Intel XPU）、Amazon-FMR Ergo、Molmo3、Cohere Transcribe 2.0 以及 Kanana-2-v-decide、NemotronForDecision 等模型支持；Hopper SM90 上通过 FlashAttention 4 支持原生 FP8-KV 注意力，Rust 前端新增 Anthropic `/v1/messages` 与 `/v1/messages/render`（支持 P/D 分离参数转发）以及 `/v1/responses/render`。官方自报的 NVIDIA 性能提升包括 GLM-5.3-Flash 在 Hopper 上专用解码端到端吞吐提高 11.8%–12.0%、Humming WNA16 线性核带来 1.1–3.4 倍端到端吞吐，均未附独立复核。默认 CUDA Docker 镜像为 CUDA 13.2 搭配 Python 3.14，legacy `gptq_gemm` 与 `ExllamaLinearKernel` 被移除，EPLB 与 LoRA 组合改为启动时报错，重试后仍不可达的媒体 URL 改返回 HTTP 422；官方另提示 Hopper FP8 KV 缓存在特定 `head_dim` 下首次前缀缓存预填充可能触发一次性的 CuTeDSL JIT 编译延迟。
+
+### 12月24日（周四）
+
+[腾讯混元发布并开源 Hy4.1 flash，价格与上一代持平](https://huggingface.co/tencent/Hy4.1-flash)
+
+腾讯混元于 12 月 24 日正式发布并开放 Hy4.1 flash 及 INT4 版权重：模型支持文本与图像输入、标称上下文 1M，语言主干 155.5B 参数（另有约 63.5B Engram n-gram 嵌入参数），每 token 文本激活 11.3B，采用 LatentMoE（512 个路由专家选 16 个加 1 个共享专家）与 1:3 交替的稀疏/滑动窗口注意力，并内置共享主干 KV 缓存的 DFly2.1 投机解码草稿器。官方称后训练扩大后日常办公、前端生成与电脑操作能力提升，自报 OSWorld 2.1 任务成功率为 74.9%（较 Hy4 flash 高 6.8 个百分点），在自愿反馈案例中提速 25%、总 token 消耗减少 30% 以上，这些数字均为腾讯自报，且官方承认跨应用协作与精细化专业流程仍需改进；同代旗舰 Hy4 也获静默更新以减少过度思考。API 维持每百万 token 输入 0.5 元、输出 2 元、缓存命中 0.02 元的定价，已上线腾讯云 TokenHub 与 OpenRouter 等平台；权重采用 Tencent Hy License 1.0（由 Apache 2.0 修改而来，经营 MaaS 业务须另行取得书面许可）。部署限制上，vLLM 正式 wheel 尚不支持该模型，需使用专用镜像 `vllm/vllm-openai:hy41-flash`（官方 recipe 默认把约 127 GB Engram 表放在主机内存，且默认最长上下文设为已测试的 131K），Transformers 支持也尚未合并进主分支。
+
+[GitHub Copilot for JetBrains 预览 cron 自动化触发，并支持 MCP elicitation](https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/)
+
+GitHub 于 12 月 24 日发布 Copilot for JetBrains 插件更新：automations 在预览中加入 cron 定时触发器，并可从运行详情停止正在执行的任务；当 MCP 服务器在工具调用中请求输入时，用户可在聊天内表单或浏览器链接中提交、取消或拒绝（MCP elicitation）。内联聊天可通过 Continue in Chat 转入 Copilot Chat 并带走未接受的修改；在远端允许的前提下，可直接在已连接的远程环境中发起会话，其他客户端也可在用户电脑上新建会话（`Allow creating new sessions` 默认开启，首条消息后标记为共享）。Assisted approvals 转为正式可用，自定义 HTTP 代理新增 `No proxy for` 以直连内网主机；需注意企业托管设置中启用 sandbox 现在会禁用本地 harness，automation 定时触发本身仍处于预览阶段。
+
+[Ollama 0.40.26 改进工具调用可靠性与 MLX 提示缓存](https://github.com/ollama/ollama/releases/tag/v0.40.26)
+
+Ollama 于 12 月 24 日发布补丁版本 0.40.26，改进 Muse Glimmer 1.0 与 1.5 的工具调用可靠性；在 MLX 推理后端上，当客户端在把回复发回前编辑了该回复时（如 Claude Code 中的修改场景），提示缓存现在可以保留以加快响应，OpenAI 兼容 Responses API 流式输出长回复的速度也有所提升。该版本还修复了 `/v1/chat/completions` 因历史工具调用参数为空而报错的问题，以及部分系统上 macOS 安装脚本无法启动 Ollama 的问题；这是一次未附带新基准数据或模型支持的修复性更新。
 
 ### 12月23日（周三）
 
