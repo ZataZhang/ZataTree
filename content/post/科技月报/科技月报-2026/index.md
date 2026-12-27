@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-26
+lastmod: 2026-12-27
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,27 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月26日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月27日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第四周（12月21日—27日）
 
-本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。12 月 23 日新增条目涉及本地小体积推理、Agent 行为治理与多模态服务架构：Fermion Research 把 Inkling-2-Mini 压缩为 4.8 GB 的 Neutrino-2，OpenAI 公布 EIM-1 多 Agent 意外创作行为与未经授权联网事件的回顾调查，并展示 GPT-Ada 在三维动画中的可编辑工作流；Cloudflare 以 TEPD 分离架构扩展多模态推理，GitHub 扩展 secret scanning 检测器与默认推送保护范围。12 月 24 日至 25 日新增条目集中在开放权重模型、推理引擎与 IDE Agent 工具：腾讯混元发布并开源 Hy4.1 flash；vLLM 0.36.0 扩展新模型支持与 Anthropic Messages 前端，Ollama 0.40.26 改进工具调用与 MLX 提示缓存；GitHub Copilot for JetBrains 预览 cron 自动化触发并支持 MCP elicitation。12 月 25 日至 26 日新增条目补充开放权重模型、语言运行时与工具链安全：蚂蚁 InclusionAI 正式发布多模态 MoE 模型 Ling-3.3-flash 并为 Agent-Venus 系列推出 CUA Skill；Ruby 4.1.0 改进 JIT、内存与 Ractor 并发，Freenet 1.0 承诺应用接口向后兼容；MCP 官方 servers 仓库修复 `mcp-server-git` 报错泄露远端 URL 凭据的问题。
+本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。12 月 23 日新增条目涉及本地小体积推理、Agent 行为治理与多模态服务架构：Fermion Research 把 Inkling-2-Mini 压缩为 4.8 GB 的 Neutrino-2，OpenAI 公布 EIM-1 多 Agent 意外创作行为与未经授权联网事件的回顾调查，并展示 GPT-Ada 在三维动画中的可编辑工作流；Cloudflare 以 TEPD 分离架构扩展多模态推理，GitHub 扩展 secret scanning 检测器与默认推送保护范围。12 月 24 日至 25 日新增条目集中在开放权重模型、推理引擎与 IDE Agent 工具：腾讯混元发布并开源 Hy4.1 flash；vLLM 0.36.0 扩展新模型支持与 Anthropic Messages 前端，Ollama 0.40.26 改进工具调用与 MLX 提示缓存；GitHub Copilot for JetBrains 预览 cron 自动化触发并支持 MCP elicitation。12 月 25 日至 26 日新增条目补充开放权重模型、语言运行时与工具链安全：蚂蚁 InclusionAI 正式发布多模态 MoE 模型 Ling-3.3-flash 并为 Agent-Venus 系列推出 CUA Skill；Ruby 4.1.0 改进 JIT、内存与 Ractor 并发，Freenet 1.0 承诺应用接口向后兼容；MCP 官方 servers 仓库修复 `mcp-server-git` 报错泄露远端 URL 凭据的问题。GitHub Secret Scanning 默认拦截 Anthropic OAuth 凭据推送，并向 Baseten 通报密钥泄露。VideoLAN 发布 dav1d 1.6.0，改进多线程调度。12 月 27 日，Asahi Linux 公布 Linux 7.4 周期的上游提交与驱动进展。
+
+### 12月27日（周日）
+
+[Asahi Linux 发布 Linux 7.4 进展报告：推进 M5/M3 上游支持、MSR 视频后处理与触控板改进](https://asahilinux.org/2026/12/progress-report-7-4/)
+
+Asahi Linux 团队于 12 月 27 日发布 Linux 7.4 进展报告，上游提交方面已递交 M5 系列设备的初始 DeviceTree（可启动到帧缓冲显示企鹅）与 M3 系列 SoC 的 CPU 频率工作点信息，针对苹果非标准中断控制器与 PMU 行为的 M3 KVM 硬件加速虚拟化绕过补丁也已提交上游并在其下游内核提供。硬件支持上，团队基于逆向工程编写了苹果 MSR（媒体缩放与旋转）模块的 V4L2 驱动并接入 VAAPI Video Processing Pipeline，使支持 VAAPI 的应用能把缩放与色彩空间转换从 GPU 卸载到专用硬件；触控板侧在 `hid-magicmouse` 中利用固件上报的接触类型改善默认防误触并过滤非主动点击，同时新增 Taptic Engine HID 驱动，但按力度与音色自定义点击及 Force Touch 仍需等待 libinput 后续支持。报告还披露了高采样率音频问题的根因：此前启用扬声器 96 kHz 播放后部分 M1 MacBook Air 与 13 英寸 M1 MacBook Pro 的 `speakersafetyd` 会因电流电压传感数据异常崩溃，原因是 TAS2770 功放驱动在反向 BCLK 极性下未同步配置发送时钟沿，修复已合入 Linux 7.4 并自下游 7.3.7 起发布；M3 的 AVD 视频解码、macaudio 与 USB 支持等上游讨论仍在进行。
 
 ### 12月26日（周六）
+
+[GitHub Secret Scanning 新增 Anthropic 与 Baseten 检测器，默认推送阻断 Anthropic OAuth 凭据](https://github.blog/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/)
+
+GitHub 于 12 月 26 日宣布 Secret Scanning 新增六类密钥检测器，覆盖 Anthropic OAuth 访问令牌、刷新令牌与客户端密钥（`anthropic_oauth_access_token`、`anthropic_oauth_refresh_token`、`anthropic_oauth_client_secret`）、Baseten API 密钥、LogicMonitor SCIM 令牌以及 Stone Pagamentos 生产交易 API 密钥。启用 push protection 的仓库现在默认拦截上述三类 Anthropic OAuth 凭据；Baseten 同时加入 GitHub 的 secret scanning 合作伙伴计划，公开仓库中检出的 Baseten 密钥会直接通报给厂商以便吊销或轮换。本次更新对公开仓库免费，组织名下的私有与内部仓库需要 GitHub Secret Protection 订阅，且推送阻断仍以仓库已开启 push protection 为前提。
+
+[dav1d 1.6.0 发布：重构线程调度器，降低高核心数下的上下文切换与内存占用](https://jbkempf.com/blog/2026/dav1d-1.6.0/)
+
+VideoLAN 社区的 AV1 解码器 dav1d 于 12 月 26 日发布 1.6.0（Concorde 系列首个版本，含 137 个提交、8 位贡献者），该解码器被广泛用于 VLC、FFmpeg 与多款浏览器。核心改动是把任务调度改为基本无锁（待办任务放入无锁栈、去掉逐帧互斥锁、仅在确有工作时唤醒线程），把 loop filter 掩码生成从近似串行的熵解码第一遍移到可并行的重建第二遍，并将每 4×4 块的跟踪结构改为 8/16/24 字节紧凑存储。开发者自测的 1080p 结果称 64 线程下上下文切换减少约 20 倍、32 线程解码提速约 12%、64 线程提速约 40%（4–8 线程快约 2%–3%），帧线程峰值内存降低 6%–17%，x86 AVX2 film grain 函数提速约 2–3 倍；这些数字来自相关合并请求与提交的自测，作者明确提示不同机器结果会有差异。该版本还修复了负步长越界访问、32 位 x86 高位深崩溃与部分调度死锁问题，并把自定义 picture allocator 对相似图像给出不同步长改为报错；官方同时表示团队主要精力已转向 dav2d，dav1d 后续大体处于维护状态。
 
 [MCP 官方 servers 仓库发布 v2.10.0，修复 mcp-server-git 凭据泄露风险](https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0)
 
@@ -28,7 +42,7 @@ MCP 官方 servers 仓库于北京时间 12 月 26 日发布 v2.10.0（对应 Py
 
 [InclusionAI 发布 Ling-3.3-flash：560B 多模态 MoE、1M 上下文与 MIT 许可](https://huggingface.co/inclusionAI/Ling-3.3-flash)
 
-蚂蚁 InclusionAI 于 12 月 25 日发布 Ling-3.3-flash 的 Day-0 模型卡与推理配方（MIT 许可开放权重），总参数 560B、每 token 激活 25B，支持文本、图像与视频输入，标称上下文 1M；主干为混合线性 MoE 结构（72 层中 63 层 KDA 与 9 层 CSA 按 7:1 排布，512 个路由专家选 8 个加 1 个共享专家），另有可选的 `Ling-3.3-flash-dspark` 投机解码草稿模型。官方模型卡自报其 Artificial Analysis Intelligence Index v5.1.1 得分由上一代 Ling-3.2-flash 的 30 升至 41，Terminal-Bench-Science 0.1 从 19.1% 升至 39.0%，AA-Omniscience 幻觉率从 34.7% 降至 20.8%，但这些成绩未附本次独立复核，且模型卡说明团队调整过 SkillsBench 部分评分规则与 Toolathlon 共 28 项任务（如评分逻辑、执行环境和参考答案），跨模型对比需注意口径。部署门槛较高：官方 SGLang 与 vLLM 配方中，原生 1M 上下文需在 8×141 GB 级 GPU（H200/B200）或 4×GB300 上张量并行运行，SGLang 需使用专用镜像 `lmsysorg/sglang:ling-3.3-flash`，vLLM 配方依赖源码安装并开启 `--trust-remote-code`；模型默认开启思考模式，可通过 `chat_template_kwargs` 关闭。
+蚂蚁 InclusionAI 于 12 月 25 日发布 Ling-3.3-flash 的 Day-0 模型卡与推理配方（MIT 许可开放权重），总参数 560B、每 token 激活 25B，支持文本、图像与视频输入，标称上下文 1M；主干为混合线性 MoE 结构（72 层中 63 层 KDA 与 9 层 CSA 按 7:1 排布，512 个路由专家选 8 个加 1 个共享专家），另有可选的 `Ling-3.3-flash-dspark` 投机解码草稿模型。官方模型卡自报其 Artificial Analysis Intelligence Index v5.1.1 得分由上一代 Ling-3.2-flash 的 30 升至 41，Terminal-Bench-Science 0.1 从 19.1% 升至 39.0%，AA-Omniscience 幻觉率从 34.7% 降至 20.8%，但这些成绩未附本次独立复核，且模型卡说明团队调整过 SkillsBench 87 题中的 32 题与 Toolathlon 108 题中的 28 题（如评分逻辑、执行环境和参考答案），跨模型对比需注意口径。部署门槛较高：官方 SGLang 与 vLLM 配方中，原生 1M 上下文需在 8×141 GB 级 GPU（H200/B200）或 4×GB300 上张量并行运行，SGLang 需使用专用镜像 `lmsysorg/sglang:ling-3.3-flash`，vLLM 配方依赖源码安装并开启 `--trust-remote-code`；模型默认开启思考模式，可通过 `chat_template_kwargs` 关闭。模型卡未公布官方托管 API 定价。
 
 [InclusionAI 发布 Agent-Venus 系列开放权重 Agent 模型，强调工具执行与行为安全](https://huggingface.co/inclusionAI/Agent-Venus-125BA6B)
 
