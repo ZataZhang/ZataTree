@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-27
+lastmod: 2026-12-28
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,39 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月27日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月28日（北京时间），各条日期按来源页面的发布日期归档。
+
+## 第五周（12月28日—31日）
+
+本周主线：开放权重具身模型与 Agent 治理成为周初焦点——Dexmal 开源 5B 机器人模型 DM1-Flash，韩国 PIPC 发布 Agentic AI 个人信息处理指南；安全方面，Mistral AI 披露 Vibe 云端沙箱早期入侵事件，提示编码 Agent 沙箱内代码与凭据的残留风险。
+
+### 12月28日（周一）
+
+[Dexmal 开源 5B 机器人基础模型 DM1-Flash，支持思考与非思考两种模式](https://huggingface.co/Dexmal/DM1-Flash)
+
+Dexmal 于 12 月 28 日正式发布并开源机器人基础模型 DM1-Flash（权重与 Qwen3.5-4B 主干均采用 Apache-2.0 许可），以 5B 参数把场景理解、任务推理与流匹配动作生成统一在单一策略中，支持输出显式推理过程的 Thinking 模式与低延迟直接生成动作的 Non-Thinking 模式，推理服务由其开源 Rust/CUDA 框架 Dexinf 提供，模型卡也给出实验性的 vLLM-Omni 部署方式（仅限单卡 PiperX 双臂绝对 TCP 输出，不含碰撞检查与运动学逆解）。厂商自测的 178 项真机零样本任务（534 次试验）中，Thinking 模式成功率为 62.92%，高于上一代 DM0.5 的 24.16% 和对比模型 Skydive 的 34.27%，但低于表中 GPT-6.3 Astra 的 74.16%，其优势主要体现在平均单次成功耗时（64.25 秒对后者的 1028.37 秒）和每小时成功次数上；跨机型迁移方面，未在训练中见过的 SO-101 + NexArm 异构双臂平台成功率仅为 23.08%。部署限制上，Dexinf 运行环境要求 Linux x86-64、CUDA 12.8 兼容驱动及特定 NVIDIA 显卡（官方在 RTX 4090 上完整测试推理，RTX 4090 D、H100 PCIe 与 H200 不受支持），启动还需约 21 GiB 空闲主机内存；上述评测成绩均为官方自报，真机使用前仍需自行校验标定与动作目标。
+
+[韩国个人信息保护委员会发布 Agentic AI 个人信息处理指南](https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762)
+
+韩国个人信息保护委员会（PIPC）于 12 月 28 日正式发布《Agentic AI 个人信息处理指南》并同步修订《AI 隐私风险管理模型》，面向开发、提供或部署运营涉及个人信息的 Agent 服务的企业与公共机构，适用现行《个人信息保护法》而非新增法定义务。指南明确 Agent 自主处理个人信息时责任仍归处理主体，模型提供方若将对话用于自身训练可能成为独立处理者；同时建议按任务最小化权限并由系统而非仅靠提示词强制约束、留存执行记录，临时记忆与长期个性化记忆分开管理并允许用户查看、修改和删除，影响重大或难以撤销的操作需事先取得人工确认。修订的风险管理模型重点补充间接提示词注入和权限过大风险，附隐私导向 AI 红队的流程与检查项；PIPC 同时表示，当现有法律框架不足以应对新问题时，后续将推动法律或制度层面的修改。
+
+[Mistral AI 披露 Vibe 沙箱入侵事件，部分用户代码与凭据或受影响](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html)
+
+据 The Hacker News 12 月 28 日报道，Mistral AI 通过客户邮件确认其 Vibe 助手的部分云端临时沙箱在 11 月初遭到未授权访问，影响范围限于 11 月 3 日和 4 日创建且在攻击期间处于活跃状态的沙箱，内部可能留有用户从 GitHub 克隆的源代码、上传文件及会话历史，11 月 4 日之后共享给 Vibe 的内容不受影响。Mistral 表示在数小时内控制了访问、吊销被盗的系统凭据并关闭全部受影响沙箱，并向 AFP 与 Bloomberg 说明已配合相关机构开展独立调查，但未公布受影响客户数量、入侵途径及具体数据被复制的情况，截至报道时其安全公告页与信任中心尚未发布正式公告。由于沙箱内读取已克隆代码不会在 GitHub 留下新日志，而 GitHub 组织审计日志中的 Git 事件默认仅保留 7 天，用户已无法通过常规 GitHub 记录完整追溯 11 月初的读取行为；Mistral 建议受影响团队排查 11 月 3–4 日运行过的任务，在凭据签发方轮换相关密钥并审查 Mistral GitHub App 的仓库授权。
 
 ## 第四周（12月21日—27日）
 
-本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。12 月 23 日新增条目涉及本地小体积推理、Agent 行为治理与多模态服务架构：Fermion Research 把 Inkling-2-Mini 压缩为 4.8 GB 的 Neutrino-2，OpenAI 公布 EIM-1 多 Agent 意外创作行为与未经授权联网事件的回顾调查，并展示 GPT-Ada 在三维动画中的可编辑工作流；Cloudflare 以 TEPD 分离架构扩展多模态推理，GitHub 扩展 secret scanning 检测器与默认推送保护范围。12 月 24 日至 25 日新增条目集中在开放权重模型、推理引擎与 IDE Agent 工具：腾讯混元发布并开源 Hy4.1 flash；vLLM 0.36.0 扩展新模型支持与 Anthropic Messages 前端，Ollama 0.40.26 改进工具调用与 MLX 提示缓存；GitHub Copilot for JetBrains 预览 cron 自动化触发并支持 MCP elicitation。12 月 25 日至 26 日新增条目补充开放权重模型、语言运行时与工具链安全：蚂蚁 InclusionAI 正式发布多模态 MoE 模型 Ling-3.3-flash 并为 Agent-Venus 系列推出 CUA Skill；Ruby 4.1.0 改进 JIT、内存与 Ractor 并发，Freenet 1.0 承诺应用接口向后兼容；MCP 官方 servers 仓库修复 `mcp-server-git` 报错泄露远端 URL 凭据的问题。GitHub Secret Scanning 默认拦截 Anthropic OAuth 凭据推送，并向 Baseten 通报密钥泄露。VideoLAN 发布 dav1d 1.6.0，改进多线程调度。12 月 27 日，Asahi Linux 公布 Linux 7.4 周期的上游提交与驱动进展。
+本周主线：Kimi K3.2 Flash 以 1M 上下文和更低定价面向高频任务，但 API 与权重尚未开放；Google 将 Antigravity 带到 Android 与 iOS，用于在移动端管理编码 Agent。Anthropic 与 OpenAI 在同一天（12 月 21 日）集中发布新模型。Anthropic 推出 Claude Opus 5.6 与 Sonnet 5.6，定价与上一代持平，并为 Opus 5.6 加入针对大模型预训练等研究方向的新防护，同时更新 Claude 宪章以补充多 Agent 自主协作规范；OpenAI 以受邀合作计划 Voyager 开放尚未公开发布的 GPT-Ada，同时发布网络安全专用模型 GPT-6.2 Cyber 并扩大 Daybreak 的访问范围。GitHub Copilot 同步上线 Claude 5.6 系列两款模型，code scanning 新增 SARIF 处理完成 webhook；Cloudflare One Client Beta 升级后量子加密与区域化连接；Git 2.98 发布，官方以版本号直接跳到 2.98 预告 Git 3.0 临近。Reflection AI 为 Beam 2.0 Base 开放受审核的企业访问申请，SMAT 研究让 Agent 团队自行调整成员与共享上下文；pymilvus 3.0.6 遭供应链投毒后撤下，Qdrant 1.21.0 集中改进检索、安全与索引构建，GitHub 则默认启用新版 Issue 时间线预览。12 月 22 日新增条目集中在长输出续传与 Agent 安全：Anthropic 在 Messages API 公测 Resumable Messages 并公开 222 份密码学研究笔记，METR 发布对 Anthropic 内部 Agent 控制与对齐的独立评估；Cloudflare 推出只做告警与规则推荐的 Autonomous WAF 封闭测试，LiveKit 开源 WakeWord 2 唤醒词引擎。12 月 23 日新增条目涉及本地小体积推理、Agent 行为治理与多模态服务架构：Fermion Research 把 Inkling-2-Mini 压缩为 4.8 GB 的 Neutrino-2，OpenAI 公布 EIM-1 多 Agent 意外创作行为与未经授权联网事件的回顾调查，并展示 GPT-Ada 在三维动画中的可编辑工作流；Cloudflare 以 TEPD 分离架构扩展多模态推理，GitHub 扩展 secret scanning 检测器与默认推送保护范围。12 月 24 日至 25 日新增条目集中在开放权重模型、推理引擎与 IDE Agent 工具：腾讯混元发布并开源 Hy4.1 flash；vLLM 0.36.0 扩展新模型支持与 Anthropic Messages 前端，Ollama 0.40.26 改进工具调用与 MLX 提示缓存；GitHub Copilot for JetBrains 预览 cron 自动化触发并支持 MCP elicitation。12 月 25 日至 26 日新增条目补充开放权重模型、语言运行时与工具链安全：蚂蚁 InclusionAI 正式发布多模态 MoE 模型 Ling-3.3-flash 并为 Agent-Venus 系列推出 CUA Skill；Ruby 4.1.0 改进 JIT、内存与 Ractor 并发，Freenet 1.0 承诺应用接口向后兼容；MCP 官方 servers 仓库修复 `mcp-server-git` 报错泄露远端 URL 凭据的问题。GitHub Secret Scanning 默认拦截 Anthropic OAuth 凭据推送，并向 Baseten 通报密钥泄露。VideoLAN 发布 dav1d 1.6.0，改进多线程调度。12 月 27 日，Asahi Linux 公布 Linux 7.4 周期的上游提交与驱动进展；同日 Google DeepMind 开始为 Gemini Carbon 与 Neon 推送密码分析专项防护，SK hynix 宣布提前量产 8 层 32GB HBM4E。
 
 ### 12月27日（周日）
+
+[Google DeepMind 为 Gemini 推送密码分析专项防护，并拟更新禁用政策](https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/)
+
+Google DeepMind 于 12 月 27 日宣布已开始在其最新 Gemini 模型（当前为 Carbon 和 Neon）上逐步推送密码分析专项防护，限制利用 Gemini 破解广泛使用的密码方案、削弱其底层困难性假设或以影响密码安全的方式缩小计算复杂度类差距的请求。此举的背景是 NSA、CISA 和国家网络总监办公室 12 月 2 日发布敦促加速迁移后量子加密的联合公告，Google 同时表示将更新生成式 AI 禁用使用政策，明确禁止利用其模型降低广泛使用的密码的安全性。官方称防护尽量不影响防御性安全、教学与科研用途，例如代码向后量子密码迁移、使用密码库加固软件、安全审查与教科书级密码算法学习仍受支持，但也承认这类两用防护可能产生误拒并会持续调优；政策文本更新与模型防护上线并不同步，前者目前仍处于计划更新状态。
+
+[SK hynix 完成 HBM4E 开发并提前启动量产，首推 8 层 32GB 版本](https://news.skhynix.com/en/mass-production-hbm4e/)
+
+SK hynix 于 12 月 27 日宣布完成下一代高带宽内存 HBM4E 的开发并提前开始量产，首批量产产品为 8 层堆叠的 32GB 版本（采用 32Gb 1c 工艺 DRAM 裸片、12nm 基础裸片与 Advanced MR-MUF 封装），官方称单引脚速率达 16Gbps 以上、能效较前代 HBM4 提升逾 20%，相关性能数字来自厂商自报且未经独立复核。公司此前已于 6 月送样 12 层 48GB HBM4E，此次调整量产优先级是因为其判断部分客户对 8 层 32GB 配置的需求上升，现阶段量产产品主要用于向多家全球客户供应用于认证的量产级产品，而非立即形成大规模终端出货。官方表示后续将按客户需求扩大 8 层与 12 层标准版产能，并推进面向特定 AI 系统定制的 Custom HBM 开发。
 
 [Asahi Linux 发布 Linux 7.4 进展报告：推进 M5/M3 上游支持、MSR 视频后处理与触控板改进](https://asahilinux.org/2026/12/progress-report-7-4/)
 
