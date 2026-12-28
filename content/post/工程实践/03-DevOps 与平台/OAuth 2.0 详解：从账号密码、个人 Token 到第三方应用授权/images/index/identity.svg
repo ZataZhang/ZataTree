@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 464" width="900" height="464" role="img" aria-label="同一个请求头，服务端认出了谁？" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="900" height="464" fill="#f1f5fa" rx="22"/>
+<rect x="32" y="26" width="64" height="43" fill="#132e4b" rx="9"/>
+<text x="64" y="56" font-size="25" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="115" y="59" font-size="32" font-weight="700" fill="#132e4b" text-anchor="start">同一个请求头，服务端认出了谁？</text>
+<rect x="30" y="100" width="840" height="94" fill="white" rx="15"/>
+<text x="53" y="139" font-size="27" font-weight="700" fill="#a44126" text-anchor="start">共享令牌</text>
+<text x="53" y="174" font-size="23" font-weight="500" fill="#526882" text-anchor="start">甲、乙共用</text>
+<path d="M238 148 H343" stroke="#a44126" stroke-width="3"/><path d="M349 148l-14 -8v16Z" fill="#a44126"/>
+<text x="382" y="157" font-size="27" font-weight="600" fill="#132e4b" text-anchor="start">应用账号</text>
+<text x="625" y="156" font-size="24" font-weight="600" fill="#a44126" text-anchor="start">只能确认应用身份</text>
+<rect x="30" y="210" width="840" height="94" fill="white" rx="15"/>
+<text x="53" y="249" font-size="27" font-weight="700" fill="#265db3" text-anchor="start">个人 PAT</text>
+<text x="53" y="284" font-size="23" font-weight="500" fill="#526882" text-anchor="start">甲手动签发</text>
+<path d="M238 258 H343" stroke="#265db3" stroke-width="3"/><path d="M349 258l-14 -8v16Z" fill="#265db3"/>
+<text x="382" y="267" font-size="27" font-weight="600" fill="#132e4b" text-anchor="start">甲的个人授权</text>
+<text x="625" y="266" font-size="24" font-weight="600" fill="#265db3" text-anchor="start">查令牌所属员工</text>
+<rect x="30" y="320" width="840" height="94" fill="white" rx="15"/>
+<text x="53" y="359" font-size="27" font-weight="700" fill="#007568" text-anchor="start">OAuth</text>
+<text x="53" y="394" font-size="23" font-weight="500" fill="#526882" text-anchor="start">甲在原站同意</text>
+<path d="M238 368 H343" stroke="#007568" stroke-width="3"/><path d="M349 368l-14 -8v16Z" fill="#007568"/>
+<text x="382" y="377" font-size="27" font-weight="600" fill="#132e4b" text-anchor="start">甲授权给助手</text>
+<text x="625" y="376" font-size="24" font-weight="600" fill="#007568" text-anchor="start">查授权人和客户端</text>
+<text x="40" y="445" font-size="24" font-weight="500" fill="#526882" text-anchor="start">三种方案都可以用 Authorization: Bearer … 发送凭据。</text>
+</svg>

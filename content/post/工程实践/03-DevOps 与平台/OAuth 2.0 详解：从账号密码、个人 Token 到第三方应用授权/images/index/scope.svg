@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 472" width="900" height="472" role="img" aria-label="同样查上周，三个人看到多少箱？" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="900" height="472" fill="#f1f5fa" rx="22"/>
+<rect x="32" y="26" width="64" height="43" fill="#132e4b" rx="9"/>
+<text x="64" y="56" font-size="25" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="115" y="59" font-size="32" font-weight="700" fill="#132e4b" text-anchor="start">同样查上周，三个人看到多少箱？</text>
+<text x="38" y="120" font-size="25" font-weight="600" fill="#526882" text-anchor="start">三票出货</text>
+<rect x="218" y="84" width="140" height="54" fill="#265db3" rx="10"/>
+<text x="288.0" y="120" font-size="24" font-weight="600" fill="white" text-anchor="middle">甲 · 3 箱</text>
+<rect x="364" y="84" width="179" height="54" fill="#265db3" rx="10"/>
+<text x="453.5" y="120" font-size="24" font-weight="600" fill="white" text-anchor="middle">甲 · 5 箱</text>
+<rect x="549" y="84" width="307" height="54" fill="#007568" rx="10"/>
+<text x="702.5" y="120" font-size="24" font-weight="600" fill="white" text-anchor="middle">乙 · 12 箱</text>
+<text x="40" y="208" font-size="26" font-weight="600" fill="#132e4b" text-anchor="start">销售甲</text>
+<rect x="218" y="180" width="500" height="33" fill="#dce5f0" rx="5"/>
+<rect x="218" y="180" width="200" height="33" fill="#265db3" rx="4"/>
+<text x="850" y="209" font-size="28" font-weight="700" fill="#132e4b" text-anchor="end">8 箱</text>
+<text x="40" y="280" font-size="26" font-weight="600" fill="#132e4b" text-anchor="start">销售乙</text>
+<rect x="218" y="252" width="500" height="33" fill="#dce5f0" rx="5"/>
+<rect x="218" y="252" width="300" height="33" fill="#007568" rx="4"/>
+<text x="850" y="281" font-size="28" font-weight="700" fill="#132e4b" text-anchor="end">12 箱</text>
+<text x="40" y="352" font-size="26" font-weight="600" fill="#132e4b" text-anchor="start">主管</text>
+<rect x="218" y="324" width="500" height="33" fill="#dce5f0" rx="5"/>
+<rect x="218" y="324" width="200" height="33" fill="#265db3" rx="4"/>
+<rect x="418" y="324" width="300" height="33" fill="#007568" rx="4"/>
+<text x="850" y="353" font-size="28" font-weight="700" fill="#132e4b" text-anchor="end">20 箱</text>
+<rect x="30" y="392" width="840" height="57" fill="#ffebdf" rx="10"/>
+<text x="52" y="430" font-size="25" font-weight="600" fill="#a44126" text-anchor="start">如果先汇总全表，再过滤明细，甲看到的总数仍会是 20 箱。</text>
+</svg>
