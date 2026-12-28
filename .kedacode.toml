@@ -68,7 +68,7 @@ max_recovery_attempts = 5
 recovery_retry_delay_seconds = 30
 # 跨 agent fallback 链：主 agent 失败后依次尝试本机可用 agent（如 ["claude", "kimi", "codex"]），命令不存在则自动跳过；设为空列表可关闭切换
 agent_fallback_order = [
-    "claude",
+    "codebuddy",
     "kimi",
     "codex",
 ]
