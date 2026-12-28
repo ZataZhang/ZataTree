@@ -148,7 +148,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 按 `content/post/` 的实际目录结构生成，括号内为该分类的文章数。**本段由 `python3 tools/readme_index.py` 自动生成，请勿手工编辑** —— 增删文章后重新运行该脚本即可。
 
 <!-- BEGIN:CONTENT-INDEX -->
-## Agent 工程 (56)
+## Agent 工程 (57)
 
 ### 01-入门与全景
 
@@ -207,6 +207,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [Agent 决策审计：它与 Tracing 的关系](content/post/Agent%20工程/04-可观测与协议/Agent%20决策审计：它与%20Tracing%20的关系/)
 - [Agent 埋点接 ARMS：上报返回 success，控制台却是空的](content/post/Agent%20工程/04-可观测与协议/Agent%20埋点接%20ARMS：上报返回%20success，控制台却是空的/)
 - [Agent 日志的两种世界观：从 DeepSeek Harness 的会话日志说起](content/post/Agent%20工程/04-可观测与协议/Agent%20日志的两种世界观：从%20DeepSeek%20Harness%20的会话日志说起/)
+- [MCP 详解：从协议原理到 Server 开发实战](content/post/Agent%20工程/04-可观测与协议/MCP%20详解：从协议原理到%20Server%20开发实战/)
 - [Session、Thread、Run：一条消息为什么是一个 Run](content/post/Agent%20工程/04-可观测与协议/Session、Thread、Run：一条消息为什么是一个%20Run/)
 - [全量解码与增量解码：原理、区别以及应用](content/post/Agent%20工程/04-可观测与协议/全量解码与增量解码：原理、区别以及应用/)
 
@@ -304,7 +305,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [网页能指定从某个 App 选文件吗？](content/post/Web%20开发/04-前端与跨端/网页能指定从某个%20App%20选文件吗/)
 - [聊天附件的发送前预览](content/post/Web%20开发/04-前端与跨端/聊天附件的发送前预览/)
 
-## 工程实践 (24)
+## 工程实践 (25)
 
 ### 01-可观测性
 
@@ -329,6 +330,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [Keycloak 多应用权限怎么设计：账号、角色和管理员边界](content/post/工程实践/03-DevOps%20与平台/Keycloak%20多应用权限怎么设计：账号、角色和管理员边界/)
 - [Keycloak 接入手机号和邮箱验证码登录的三个坑：看不见、搜不到、发不出](content/post/工程实践/03-DevOps%20与平台/Keycloak%20接入手机号和邮箱验证码登录的三个坑/)
 - [Nacos 与 OpenBao 结合使用：配置和密钥怎么分、怎么连、怎么轮换](content/post/工程实践/03-DevOps%20与平台/Nacos%20与%20OpenBao%20结合使用：配置和密钥怎么分、怎么连、怎么轮换/)
+- [OAuth 2.0 详解：从账号密码、个人 Token 到第三方应用授权](content/post/工程实践/03-DevOps%20与平台/OAuth%202.0%20详解：从账号密码、个人%20Token%20到第三方应用授权/)
 - [Woodpecker CI 使用教程](content/post/工程实践/03-DevOps%20与平台/Woodpecker-CI使用教程/)
 - [企业AI工具平台架构设计：拥抱快速变化的AI生态](content/post/工程实践/03-DevOps%20与平台/ai-platform-architecture/)
 - [应用和机器都不固定，如何用 OpenBao 管理密钥](content/post/工程实践/03-DevOps%20与平台/应用和机器都不固定，如何用%20OpenBao%20管理密钥/)

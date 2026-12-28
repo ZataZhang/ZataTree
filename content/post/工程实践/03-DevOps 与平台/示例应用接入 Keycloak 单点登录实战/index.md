@@ -74,6 +74,8 @@ USER_OIDC_CALLBACK_URI=https://app.example.com/api/auth/user/oidc/callback
 
 这也是 `Invalid parameter: redirect_uri` 最直接的排查方向：先不要改密码，也不要重建账号，比较 scheme、域名、路径和末尾斜线。把通用教程里的 `/auth/oidc/callback` 照抄进示例应用配置，或者误用管理员回调，都不会匹配普通用户 Client 的实际请求。
 
+这里用授权码完成应用登录。如果需求变成让助手代用户查询另一套系统的报表，还要申请发给那个系统的访问令牌。具体流程见[从个人 Token 到第三方应用授权]({{< relref "post/工程实践/03-DevOps 与平台/OAuth 2.0 详解：从账号密码、个人 Token 到第三方应用授权/index.md" >}})。
+
 ## 注册页面没有验证码，通常不是示例应用按钮坏了
 
 创建 `app-user` Client 只是让示例应用能向 Keycloak 发起 OIDC 登录。它不会自动给 Realm 安装短信发送器，也不会自动把注册流程、邮件服务或登录主题配置好。

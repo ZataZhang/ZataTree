@@ -2,7 +2,7 @@
 title: "${VAR} 是谁的环境变量：一条只写不读的凭据带走平台密钥"
 description: "langchain-mcp-adapters 会用后端进程自己的 os.environ 展开 stdio MCP 环境变量里的 ${VAR}。管理员可写、平台不可读的凭据字段因此成了密钥外带通道。记录这条链路的拼装方式、写入与装配两道防线，以及顺手推翻的两条关于子进程环境的断言。"
 date: 2026-09-24T14:30:00+08:00
-weight: 100
+weight: 101
 slug: "mcp-stdio-env-expansion-secret-exfiltration"
 image: images/index/index.svg
 categories:
@@ -145,3 +145,5 @@ or your spending limit needs to be increased.
 - **文档和注释里描述第三方行为的句子要对照锁定版本核实**，拿不准就实测一次。这类断言最少被质疑，也最容易过期。
 - **负控不只要红，还要红得对**：逐条核对失败原因，并单独确认「本该正常工作」的对照组在当前环境真的能跑通。
 - **门禁失败先分清是不是自己引入的**：干净副本复现是最快的判别方式；CI 全红时先看 job 的步骤数和 annotation。
+
+关于宿主如何启动 stdio 子进程，以及进程与远程服务各自的权限边界，见[MCP 详解：从协议原理到 Server 开发实战]({{< relref "post/Agent 工程/04-可观测与协议/MCP 详解：从协议原理到 Server 开发实战/index.md" >}})。

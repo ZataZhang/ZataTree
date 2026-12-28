@@ -125,7 +125,7 @@ python client.py
 ## 运行时发生了什么
 
 1. `MCPAdapter(Path("math_server.py"))` 从目标类型推断出 stdio 传输
-2. 进入 `async with adapter` 时以子进程方式启动 `math_server.py`，完成 MCP 握手
+2. 进入 `async with adapter` 时以子进程方式启动 `math_server.py`，由客户端处理协议版本和能力发现
 3. `adapter.list_tools()` 把服务器上的工具转换成 LangChain 工具列表
 4. `create_agent(model, tools)` 用这些工具构建 Agent
 5. Agent 收到问题，决定调用哪个工具；实际执行发生在 MCP server 侧，结果经客户端回传给模型
@@ -179,7 +179,7 @@ LangChain `v1.4.0`（2026-09-01）之后，这套写法整体退休。对应关�
 
 - **`langchain.mcp` 目前是 beta**（需要 `langchain[mcp]>=1.4.0`），import 时会抛一次 `LangChainBetaWarning`，API 可能变。
 - **elicitation 变成 interrupt**：服务端中途要输入时，不再是回调，而是暂停整个 run，用 `Command(resume={"responses": {key: 答案}})` 恢复。这是设计变化，不是 bug。
-- **prompts / resources 还没有包装**：`load_mcp_prompt`、`load_mcp_resources` 这些没有对应实现，需要的话直接用 FastMCP 客户端的 `client.get_prompt(...)` / `client.read_resource(...)`。sampling 和 roots 则是因为 MCP 协议本身在无会话时代移除了，会抛 `NotImplementedError`。
+- **prompts / resources 还没有包装**：`load_mcp_prompt`、`load_mcp_resources` 这些没有对应实现，需要的话直接用 FastMCP 客户端的 `client.get_prompt(...)` / `client.read_resource(...)`。[Sampling](https://modelcontextprotocol.io/specification/2026-07-28/client/sampling) 和 [Roots](https://modelcontextprotocol.io/specification/2026-07-28/client/roots) 在 2026-07-28 版规范中已弃用，仍保留定义。具体能否调用取决于适配器实现。
 
 依赖包名也顺便更新一下：现在装的是 `langchain[mcp]`，不再需要 `pip install langchain-mcp-adapters`。
 
@@ -196,5 +196,6 @@ LangChain `v1.4.0`（2026-09-01）之后，这套写法整体退休。对应关�
 
 ## 下一步
 
+- 想看适配器背后的协议报文、版本协商和错误处理，读[MCP 详解：从协议原理到 Server 开发实战]({{< relref "post/Agent 工程/04-可观测与协议/MCP 详解：从协议原理到 Server 开发实战/index.md" >}})。
 - 把数学工具换成你真正需要的东西：查数据库、调内部 API、文件处理，思路完全一样
 - 工具链路稳定之后，如果要做长周期、多步骤的 Agent 工程（文件系统、子智能体、上下文管理），看本站的《DeepAgents完全指南》

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650" role="img" aria-label="授权码经过浏览器，令牌留在后端" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0" y="0" width="900" height="650" fill="#f1f5fa" rx="22"/>
+<rect x="32" y="26" width="64" height="43" fill="#132e4b" rx="9"/>
+<text x="64" y="56" font-size="25" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="115" y="59" font-size="32" font-weight="700" fill="#132e4b" text-anchor="start">授权码经过浏览器，令牌留在后端</text>
+<rect x="32" y="96" width="236" height="58" fill="#132e4b" rx="15"/>
+<text x="150" y="135" font-size="27" font-weight="600" fill="white" text-anchor="middle">助手后端</text>
+<path d="M150 154 V600" stroke="#aec3d8" stroke-width="3" stroke-dasharray="7 7"/>
+<rect x="332" y="96" width="236" height="58" fill="#132e4b" rx="15"/>
+<text x="450" y="135" font-size="27" font-weight="600" fill="white" text-anchor="middle">出货授权服务</text>
+<path d="M450 154 V600" stroke="#aec3d8" stroke-width="3" stroke-dasharray="7 7"/>
+<rect x="632" y="96" width="236" height="58" fill="#132e4b" rx="15"/>
+<text x="750" y="135" font-size="27" font-weight="600" fill="white" text-anchor="middle">出货 API</text>
+<path d="M750 154 V600" stroke="#aec3d8" stroke-width="3" stroke-dasharray="7 7"/>
+<rect x="165" y="178" width="270" height="35" fill="#f1f5fa" rx="0"/>
+<text x="300" y="207" font-size="25" font-weight="600" fill="#265db3" text-anchor="middle">① 浏览器跳转授权</text>
+<path d="M150 219 H444" stroke="#265db3" stroke-width="3"/><path d="M450 219l-14 -8v16Z" fill="#265db3"/>
+<rect x="165" y="249" width="270" height="35" fill="#f1f5fa" rx="0"/>
+<text x="300" y="278" font-size="25" font-weight="600" fill="#265db3" text-anchor="middle">② 同意后返回 code</text>
+<path d="M450 290 H156" stroke="#265db3" stroke-width="3"/><path d="M150 290l14 -8v16Z" fill="#265db3"/>
+<rect x="165" y="320" width="270" height="35" fill="#f1f5fa" rx="0"/>
+<text x="300" y="349" font-size="25" font-weight="600" fill="#007568" text-anchor="middle">③ code + 校验值</text>
+<path d="M150 361 H444" stroke="#007568" stroke-width="3"/><path d="M450 361l-14 -8v16Z" fill="#007568"/>
+<rect x="165" y="391" width="270" height="35" fill="#f1f5fa" rx="0"/>
+<text x="300" y="420" font-size="25" font-weight="600" fill="#007568" text-anchor="middle">④ 访问令牌</text>
+<path d="M450 432 H156" stroke="#007568" stroke-width="3"/><path d="M150 432l14 -8v16Z" fill="#007568"/>
+<rect x="232" y="462" width="436" height="35" fill="#f1f5fa" rx="0"/>
+<text x="450" y="491" font-size="25" font-weight="600" fill="#007568" text-anchor="middle">⑤ 带访问令牌查询</text>
+<path d="M150 503 H744" stroke="#007568" stroke-width="3"/><path d="M750 503l-14 -8v16Z" fill="#007568"/>
+<rect x="232" y="533" width="436" height="35" fill="#f1f5fa" rx="0"/>
+<text x="450" y="562" font-size="25" font-weight="600" fill="#007568" text-anchor="middle">⑥ 只返回本人获准查看的记录</text>
+<path d="M750 574 H156" stroke="#007568" stroke-width="3"/><path d="M150 574l14 -8v16Z" fill="#007568"/>
+<rect x="491" y="172" width="351" height="123" fill="#deebfb" rx="15"/>
+<text x="516" y="210" font-size="26" font-weight="600" fill="#265db3" text-anchor="start">员工在出货系统登录</text>
+<text x="516" y="247" font-size="24" font-weight="500" fill="#132e4b" text-anchor="start">并同意读取历史出货。</text>
+<text x="516" y="280" font-size="24" font-weight="500" fill="#132e4b" text-anchor="start">密码只交给出货系统。</text>
+<text x="40" y="630" font-size="24" font-weight="500" fill="#526882" text-anchor="start">蓝色经浏览器跳转，绿色由后端直接请求。</text>
+</svg>

@@ -45,6 +45,8 @@ Figma MCP 想解决的正是这个问题。
 
 ## 二、Figma MCP 是什么
 
+如果还不熟悉宿主、客户端和服务端的分工，可以先读[MCP 详解：从协议原理到 Server 开发实战]({{< relref "post/Agent 工程/04-可观测与协议/MCP 详解：从协议原理到 Server 开发实战/index.md" >}})。
+
 2025 年 6 月，Figma 发布官方 [MCP Server](https://www.figma.com/blog/introducing-figma-mcp-server/)。它把 Figma 里的三类上下文直接喂给 coding agent：
 
 ### 1. Pattern metadata
