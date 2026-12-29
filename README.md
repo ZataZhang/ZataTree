@@ -309,7 +309,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [网页能指定从某个 App 选文件吗？](content/post/Web%20开发/04-前端与跨端/网页能指定从某个%20App%20选文件吗/)
 - [聊天附件的发送前预览](content/post/Web%20开发/04-前端与跨端/聊天附件的发送前预览/)
 
-## 工程实践 (25)
+## 工程实践 (26)
 
 ### 01-可观测性
 
@@ -325,6 +325,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [把「写得好」拆成能打分的条款：rubric 构建指南](content/post/工程实践/02-流程与规范/评分细则构建指南/)
 - [软件项目开发流程使用教程](content/post/工程实践/02-流程与规范/软件项目开发流程/)
 - [通用模板规范GeneralTemplateSpecifications](content/post/工程实践/02-流程与规范/通用模板规范GeneralTemplateSpecifications/)
+- [项目管理到底要细化到什么程度？](content/post/工程实践/02-流程与规范/项目管理到底要细化到什么程度/)
 
 ### 03-DevOps 与平台
 
