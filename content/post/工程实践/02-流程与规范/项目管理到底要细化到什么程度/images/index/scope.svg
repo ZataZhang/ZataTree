@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #0F2942; }
+      .subtitle { font-size: 14px; font-weight: 400; fill: #475569; }
+      .node-title-inv { font-size: 20px; font-weight: 700; fill: #FFFFFF; }
+      .node-sub-inv { font-size: 13px; font-weight: 400; fill: #CBD5E1; }
+      .node-title { font-size: 19px; font-weight: 700; fill: #0F2942; }
+      .node-sub { font-size: 13px; font-weight: 400; fill: #475569; }
+      .leaf-title { font-size: 17px; font-weight: 700; fill: #0F2942; }
+      .leaf-sub { font-size: 13px; font-weight: 400; fill: #475569; }
+      .badge-text { font-size: 12px; font-weight: 700; }
+      .footer { font-size: 13px; font-weight: 400; fill: #64748B; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="520" rx="12" fill="#F8FAFC"/>
+  <rect x="0.5" y="0.5" width="959" height="519" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="44" y="34" width="6" height="28" rx="3" fill="#1E3A5F"/>
+  <text x="62" y="56" class="font title">客户管理要拆成几张卡？</text>
+  <text x="62" y="80" class="font subtitle">批量新增和自动合并可以分开排期，定位错误和防止重复要一起验收。</text>
+  <line x1="44" y1="98" x2="916" y2="98" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Tree Connectors -->
+  <!-- Root to Level 2A (Solid Teal) -->
+  <path d="M 236 270 H 276 V 190 H 316" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Root to Level 2B (Dashed Amber) -->
+  <path d="M 236 270 H 276 V 386 H 316" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Level 2A to Level 3A & 3B (Solid Teal) -->
+  <path d="M 546 190 H 584 V 150 H 620" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 546 190 H 584 V 246 H 620" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Level 2B to Defer Note (Dashed Amber) -->
+  <line x1="546" y1="386" x2="620" y2="386" stroke="#B45309" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+  <!-- Connection Dots -->
+  <circle cx="236" cy="270" r="4.5" fill="#1E3A5F"/>
+  <circle cx="316" cy="190" r="4.5" fill="#0F766E"/>
+  <circle cx="316" cy="386" r="4.5" fill="#B45309"/>
+  <circle cx="546" cy="190" r="4.5" fill="#0F766E"/>
+  <circle cx="620" cy="150" r="4.5" fill="#0F766E"/>
+  <circle cx="620" cy="246" r="4.5" fill="#0F766E"/>
+  <circle cx="620" cy="386" r="4.5" fill="#B45309"/>
+
+  <!-- Level 1: Root Node -->
+  <rect x="44" y="224" width="192" height="92" rx="10" fill="#1E3A5F"/>
+  <text x="68" y="264" class="font node-title-inv">客户管理</text>
+  <text x="68" y="292" class="font node-sub-inv">一期迭代核心模块</text>
+
+  <!-- Level 2A: 批量新增 -->
+  <rect x="316" y="144" width="230" height="92" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <rect x="316" y="144" width="8" height="92" rx="4" fill="#0F766E"/>
+  <text x="342" y="182" class="font node-title">批量新增</text>
+  <rect x="454" y="162" width="72" height="24" rx="12" fill="#CCFBF1"/>
+  <text x="490" y="178" text-anchor="middle" class="font badge-text" fill="#0F766E">本期必达</text>
+  <text x="342" y="212" class="font node-sub">表格批量导入客户档案</text>
+
+  <!-- Level 2B: 自动合并 -->
+  <rect x="316" y="340" width="230" height="92" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="316" y="340" width="8" height="92" rx="4" fill="#D97706"/>
+  <text x="342" y="378" class="font node-title">自动合并</text>
+  <rect x="462" y="358" width="64" height="24" rx="12" fill="#FEF3C7"/>
+  <text x="494" y="374" text-anchor="middle" class="font badge-text" fill="#B45309">可延期</text>
+  <text x="342" y="408" class="font node-sub">重复客户智能识别归并</text>
+
+  <!-- Level 3A: 验收标准 01 -->
+  <rect x="620" y="112" width="296" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="638" y="126" width="68" height="22" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="672" y="141" text-anchor="middle" class="font badge-text" fill="#0F766E">验收 01</text>
+  <text x="718" y="143" class="font leaf-title">精准定位错误行</text>
+  <text x="638" y="172" class="font leaf-sub">校验不通过时明确提示具体行号与缺失项</text>
+
+  <!-- Level 3B: 验收标准 02 -->
+  <rect x="620" y="208" width="296" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="638" y="222" width="68" height="22" rx="4" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="672" y="237" text-anchor="middle" class="font badge-text" fill="#0F766E">验收 02</text>
+  <text x="718" y="239" class="font leaf-title">重传不产生重复</text>
+  <text x="638" y="268" class="font leaf-sub">重复编码不新增，也不覆盖原有资料</text>
+
+  <!-- Level 3C: 延期策略说明 -->
+  <rect x="620" y="348" width="296" height="76" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="638" y="362" width="68" height="22" rx="4" fill="#FEF3C7"/>
+  <text x="672" y="377" text-anchor="middle" class="font badge-text" fill="#B45309">排期策略</text>
+  <text x="718" y="379" class="font leaf-title">不阻塞首期上线</text>
+  <text x="638" y="408" class="font leaf-sub">留待后续版本按需排期，优先保证主流程稳定</text>
+
+  <!-- Footer Legend -->
+  <line x1="44" y1="466" x2="916" y2="466" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="44" y1="490" x2="72" y2="490" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="82" y="495" class="font footer">实线表示本期交付和验收范围</text>
+  <line x1="310" y1="490" x2="338" y2="490" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="348" y="495" class="font footer">虚线表示可以推迟的需求</text>
+</svg>

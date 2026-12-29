@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .title { font-size: 24px; font-weight: 700; fill: #0F2942; }
+      .subtitle { font-size: 14px; font-weight: 400; fill: #475569; }
+      .tbl-cap { font-size: 14px; font-weight: 700; fill: #1E3A5F; }
+      .tbl-th { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .tbl-td { font-size: 14px; font-weight: 400; fill: #1E293B; }
+      .tbl-td-muted { font-size: 13px; font-weight: 400; fill: #64748B; }
+      .tbl-td-err { font-size: 14px; font-weight: 700; fill: #B45309; }
+      .card-tag { font-size: 12px; font-weight: 700; }
+      .card-title { font-size: 18px; font-weight: 700; fill: #0F2942; }
+      .card-desc { font-size: 13px; font-weight: 400; fill: #475569; }
+      .metric-num { font-size: 22px; font-weight: 700; }
+      .footer { font-size: 13px; font-weight: 400; fill: #64748B; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" rx="12" fill="#F8FAFC"/>
+  <rect x="0.5" y="0.5" width="959" height="539" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="44" y="34" width="6" height="28" rx="3" fill="#1E3A5F"/>
+  <text x="62" y="56" class="font title">同一张表传三次，新增多少家？</text>
+  <text x="62" y="80" class="font subtitle">第 37 行缺少编码，整批退回。补齐后全部写入，再次提交时提示编码已存在。</text>
+  <line x1="44" y1="98" x2="916" y2="98" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Panel: Import Table Mockup -->
+  <rect x="44" y="120" width="436" height="352" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="64" y="150" class="font tbl-cap">客户导入样表.xlsx（共 100 条记录）</text>
+
+  <!-- Table Header -->
+  <rect x="60" y="166" width="404" height="36" rx="6" fill="#1E3A5F"/>
+  <text x="76" y="189" class="font tbl-th">行号</text>
+  <text x="136" y="189" class="font tbl-th">客户编码</text>
+  <text x="246" y="189" class="font tbl-th">客户名称</text>
+  <text x="394" y="189" class="font tbl-th">校验</text>
+
+  <!-- Row 01 -->
+  <rect x="60" y="206" width="404" height="36" fill="#FFFFFF"/>
+  <text x="78" y="229" class="font tbl-td">01</text>
+  <text x="136" y="229" class="font tbl-td">CUST-0001</text>
+  <text x="246" y="229" class="font tbl-td">星河科技有限公司</text>
+  <rect x="386" y="213" width="52" height="22" rx="11" fill="#CCFBF1"/>
+  <text x="412" y="228" text-anchor="middle" class="font card-tag" fill="#0F766E">正常</text>
+  <line x1="60" y1="242" x2="464" y2="242" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Row 02 -->
+  <rect x="60" y="243" width="404" height="36" fill="#FFFFFF"/>
+  <text x="78" y="266" class="font tbl-td">02</text>
+  <text x="136" y="266" class="font tbl-td">CUST-0002</text>
+  <text x="246" y="266" class="font tbl-td">云帆数据服务</text>
+  <rect x="386" y="250" width="52" height="22" rx="11" fill="#CCFBF1"/>
+  <text x="412" y="265" text-anchor="middle" class="font card-tag" fill="#0F766E">正常</text>
+  <line x1="60" y1="279" x2="464" y2="279" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Ellipsis 1 -->
+  <rect x="60" y="280" width="404" height="30" fill="#F8FAFC"/>
+  <text x="262" y="300" text-anchor="middle" class="font tbl-td-muted">··· 第 3 ~ 36 行校验正常 ···</text>
+
+  <!-- Row 37 (Highlighted Error) -->
+  <rect x="60" y="314" width="404" height="46" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="76" y="342" class="font tbl-td-err">37</text>
+  <text x="136" y="342" class="font tbl-td-err">【缺失编码】</text>
+  <text x="246" y="342" class="font tbl-td-err">远景智能制造</text>
+  <rect x="378" y="325" width="72" height="24" rx="12" fill="#B45309"/>
+  <text x="414" y="341" text-anchor="middle" class="font card-tag" fill="#FFFFFF">缺编码</text>
+
+  <!-- Ellipsis 2 -->
+  <rect x="60" y="366" width="404" height="30" fill="#F8FAFC"/>
+  <text x="262" y="386" text-anchor="middle" class="font tbl-td-muted">··· 第 38 ~ 100 行校验正常 ···</text>
+
+  <!-- Table Rule Note -->
+  <rect x="60" y="408" width="404" height="46" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+  <text x="76" y="436" class="font card-desc" fill="#92400E">本例约定任何一行缺少客户编码，整批退回。</text>
+
+  <!-- Connector from Row 37 to Right Panel -->
+  <line x1="480" y1="337" x2="514" y2="337" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Right Panel: 3 Submission States -->
+  <!-- Card 1: 首次提交 -->
+  <rect x="514" y="120" width="402" height="96" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <rect x="514" y="120" width="8" height="96" rx="4" fill="#D97706"/>
+  <rect x="536" y="136" width="68" height="22" rx="4" fill="#FEF3C7"/>
+  <text x="570" y="151" text-anchor="middle" class="font card-tag" fill="#B45309">首次提交</text>
+  <text x="614" y="153" class="font card-title">整批退回</text>
+  <text x="536" y="188" class="font card-desc">第 37 行缺编码，整批未写入</text>
+  <rect x="768" y="140" width="132" height="56" rx="8" fill="#FFFBEB"/>
+  <text x="834" y="176" text-anchor="middle" class="font metric-num" fill="#B45309">新增 0 家</text>
+
+  <!-- Down Arrow 1 -->
+  <line x1="715" y1="216" x2="715" y2="242" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="715,246 709,236 721,236" fill="#94A3B8"/>
+
+  <!-- Card 2: 修正后提交 -->
+  <rect x="514" y="248" width="402" height="96" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <rect x="514" y="248" width="8" height="96" rx="4" fill="#0F766E"/>
+  <rect x="536" y="264" width="68" height="22" rx="4" fill="#CCFBF1"/>
+  <text x="570" y="279" text-anchor="middle" class="font card-tag" fill="#0F766E">修正重传</text>
+  <text x="614" y="281" class="font card-title">全量入库</text>
+  <text x="536" y="316" class="font card-desc">补齐第 37 行编码，100 条全通过</text>
+  <rect x="768" y="268" width="132" height="56" rx="8" fill="#F0FDFA"/>
+  <text x="834" y="304" text-anchor="middle" class="font metric-num" fill="#0F766E">新增 100</text>
+
+  <!-- Down Arrow 2 -->
+  <line x1="715" y1="344" x2="715" y2="370" stroke="#94A3B8" stroke-width="2"/>
+  <polygon points="715,374 709,364 721,364" fill="#94A3B8"/>
+
+  <!-- Card 3: 再次提交 -->
+  <rect x="514" y="376" width="402" height="96" rx="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+  <rect x="514" y="376" width="8" height="96" rx="4" fill="#1E3A5F"/>
+  <rect x="536" y="392" width="68" height="22" rx="4" fill="#E2E8F0"/>
+  <text x="570" y="407" text-anchor="middle" class="font card-tag" fill="#1E3A5F">再次提交</text>
+  <text x="614" y="409" class="font card-title">编码已存在</text>
+  <text x="536" y="444" class="font card-desc">同批文件重复上传，不重复写入</text>
+  <rect x="768" y="396" width="132" height="56" rx="8" fill="#F1F5F9"/>
+  <text x="834" y="432" text-anchor="middle" class="font metric-num" fill="#1E3A5F">新增 0</text>
+
+  <!-- Footer -->
+  <line x1="44" y1="494" x2="916" y2="494" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="44" y="518" class="font footer">再查客户列表，确认每个编码只有一条记录，原有资料没有被覆盖。</text>
+</svg>
