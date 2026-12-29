@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-28
+lastmod: 2026-12-29
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,35 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月28日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月29日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第五周（12月28日—31日）
 
-本周主线：开放权重具身模型与 Agent 治理成为周初焦点——Dexmal 开源 5B 机器人模型 DM1-Flash，韩国 PIPC 发布 Agentic AI 个人信息处理指南；安全方面，Mistral AI 披露 Vibe 云端沙箱早期入侵事件，提示编码 Agent 沙箱内代码与凭据的残留风险。
+本周主线：开放权重具身模型与 Agent 治理成为周初焦点——Dexmal 开源 5B 机器人模型 DM1-Flash，韩国 PIPC 发布 Agentic AI 个人信息处理指南；安全方面，Mistral AI 披露 Vibe 云端沙箱早期入侵事件，提示编码 Agent 沙箱内代码与凭据的残留风险。12 月 28 日补充 OpenSSH 10.7：AI 辅助漏洞报告激增促使项目转向更频繁发布，并预告逐步移除 SSH 压缩与传统密钥交换。12 月 29 日新增条目覆盖模型 API、开放视频权重、云端编码与桌面客户端隐私：Kimi K3.2 Flash API 正式开放（开放权重仍未提供），Sand.ai 放出 482B 音视频模型 MAGI-2 权重但许可证限制商用，OpenAI Codex Cloud 支持免 Xcode 的浏览器内 iOS 应用预览；Anthropic 则移除了 Claude Desktop 中一项收集设备数据的反欺诈测试并删除已收集数据。
+
+### 12月29日（周二）
+
+[Kimi K3.2 Flash API 正式开放：1M 上下文全段统一价，思考模式不可关闭](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)
+
+Moonshot AI 在 Kimi API 平台正式上线 `kimi-k3.2-flash`（官方更新日志已列入 12 月条目，官方文档与定价页于北京时间 12 月 29 日确认可直接调用），距 12 月 21 日模型首发约一周，此前预告的开放权重则仍未发布。API 走 OpenAI 兼容的 Chat Completions 接口（`https://api.moonshot.ai/v1`），支持 1,048,576 token 上下文与原生图像、视频输入，全上下文区间输入每百万 token 0.30 美元、输出 1.20 美元、缓存命中 0.006 美元（缓存写入按 5 分钟或 1 小时 TTL 另计），账户最低充值 1 美元起且并发与 RPM 受累计充值档位限制。模型始终开启思考且无法关闭，仅能通过 `reasoning_effort`（`low` 至 `max` 五档，默认 `max`）调节，`temperature` 等采样参数固定不可改，图像输入不支持公网 URL（仅支持 base64 或 `ms://` 文件引用）。官方自报 APEX-Agents 76.2 等成绩，同时明确 K3.1 Pro 在复杂规划与代码审查上更强，并提示模型存在过度解释、`max` 档过度思考和偶尔越出任务目录范围等已知限制，联网搜索工具也在升级中暂不建议生产使用。
+
+[Sand.ai 开放 MAGI-2 完整版权重与推理代码，许可证限制商用](https://huggingface.co/sand-ai/MAGI-2)
+
+Sand.ai 于美东时间 12 月 28 日上午（北京时间 12 月 29 日凌晨）开放音视频生成模型 MAGI-2 的完整权重与推理代码，替代此前仅放出 114B Preview 的状态。该模型总参数 482B、每 token 激活约 27B（40 层 DiT，第 2–37 层为 MoE），在单一序列中同时建模视频、音频与文本 token，可一次前向生成 540p 或 720p（25 或 12.5 fps）画面与 44.1 kHz 立体声，支持文生视频、首帧图生视频以及多图/视频/音频参考生成，无需额外超分或插帧阶段。部署门槛较高：bf16 扩散主干权重约 965 GB（另需 Qwen3.5-27B 文本编码器等组件），官方原生 PyTorch 推理要求 8 张约 240 GB 显存的 GPU（80 GB 与 141 GB 卡放不下），vLLM-Omni 提供 FP8/NVFP4 量化与逐层 offload 以适配 80 GB 以上显卡，SGLang Diffusion 也提供了专用镜像。权重与推理代码采用 MAGI Model Community License Agreement v1.0 而非 Apache 2.0：非商业用途免费，任何规模商用（含营利机构内部评估和对外托管服务）均需单独书面授权，且未经授权不得用模型或其输出训练、微调或蒸馏其他模型。
+
+[OpenAI Codex Cloud 支持在浏览器内交互预览 iPhone 与 iPad 应用，无需配置 Xcode](https://help.openai.com/en/articles/20001545-using-codex-cloud)
+
+OpenAI 于美东时间 12 月 28 日（北京时间 12 月 29 日凌晨）更新 Codex Cloud 帮助文档与开发者公告，新增 iPhone 和 iPad 应用预览能力：拥有 Codex Cloud 权限的 ChatGPT Plus、Pro 与 Business 用户可在云端任务中描述想做的应用，让 Codex 直接给出浏览器内可点击操作的实时预览，并通过对话继续提出修改。在手机上体验时，用户需登录拥有该云环境的账号并打开聊天中的私有链接，打开链接只运行预览而不会把应用安装到设备上。该预览目前仅覆盖 iPhone 与 iPad（不支持 Android 和 Apple Watch），且原生应用的编译、签名与真机安装仍需要一台装有 Xcode 的 Mac，正式发布也仍需走苹果审核流程。
+
+[Anthropic 移除 Claude Desktop 反欺诈测试代码并删除已收集数据](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)
+
+Anthropic 在帮助中心发布公告（美国时间 12 月 28 日发布，北京时间 12 月 29 日更新版本信息），确认已于 12 月 28 日将 Claude Desktop 中一项反欺诈测试对所有用户关闭并从应用中移除代码，正在删除测试期间收集的信息。该测试于 12 月 15 日至 27 日运行，背景是批量伪造账号与转售被封或不受支持地区账号的滥用增多，覆盖了不到 10% 的 Free、Pro、Max 和 Ultra 个人订阅账户，未涉及 Team、Enterprise、API 或终端里的 Claude Code（但在工作电脑上登录个人账号也可能被纳入）。官方称测试收集了设备相关信息，但未读取聊天、文档或用户输入内容，也不能远程控制电脑；同时承认加入的代码超出测试实际所需，本可访问到一些实际并未收集的数据，今后类似测试会加强事前透明度。测试关闭后旧版客户端仍留有未执行代码，需升级到 stable 频道 20.3155.2、latest 频道 20.9373.0 或 staggered 频道 19.39161.8 及以上才能清除（Linux apt 安装或组织托管更新需手动升级），iOS 与 Android 端相关测试代码也已停用并在删除数据，移动端代码移除将随后续应用更新下发；官方同时说明磁盘上出现 `Umber Finch` 文件并不代表检测实际运行或数据已被收集。
 
 ### 12月28日（周一）
+
+[OpenSSH 10.7 发布：AI 辅助漏洞报告激增推动加快发版，预告移除 SSH 压缩](https://www.openssh.org/releasenotes.html)
+
+OpenSSH 于 12 月 28 日发布 10.7（便携版因疏忽将自身版本号标为 `10.7p2`，官方说明两份 tarball 内容完全相同且 `V_10_7_P1` 与 `V_10_7_P2` 标签指向同一提交）。官方称 10.6 到 10.7 之间两个半月的提交量超过 2025 年全年，修复主要来自社区与 Anthropic 开源扫描工具等 AI 辅助报告；维护者指出 AI 发现的漏洞常被其他研究者独立重新发现，意味着未报告的漏洞同样可能被攻击者掌握，因此近期将改为更频繁发版而非攒到计划版本统一发布。安全修复包括非默认 `-O proxy` 会话复用模式下可被恶意服务端远程触发的客户端 use-after-free、Kerberos 5 票据替换风险，并把易被误配置伪造 `VerifyHostKeyDNS` 信任的便携版 LDNS 集成降级为实验特性（需显式 `--with-experimental-ldns`）；同时包含多项不兼容收紧，如 `KnownHostsCommand` 解析或执行失败改为致命错误、命令行主机名与用户名不再允许 glob 通配符、`ProxyJump` 拒绝 shell 元字符，以及 Linux `sftp-server` 默认拒绝打开 procfs 文件（可用 `-O allow-procfs` 恢复）。官方还预告后续将逐步移除 SSH 压缩支持（先从服务端默认禁用开始，建议上层应用自行压缩），并在下一版默认禁用客户端有限域 `diffie-hellman-*` 与服务端 384 位以下素数域 ECDH，继续向抗量子密钥交换迁移。
 
 [Dexmal 开源 5B 机器人基础模型 DM1-Flash，支持思考与非思考两种模式](https://huggingface.co/Dexmal/DM1-Flash)
 
