@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840" viewBox="0 0 600 840">
+<rect width="600" height="840" fill="#0B1220"/>
+<g font-family="sans-serif" fill="#F8FAFC">
+<text x="48" y="76" font-size="23" letter-spacing="5">ZATA  /  2027—2029</text>
+<text x="42" y="236" font-weight="bold" font-size="142">预见</text>
+<text x="34" y="427" font-weight="bold" font-size="214" letter-spacing="-10" fill="#22D3EE">2029</text>
+<text x="52" y="493" font-size="30">一个技术创业者的三年观察</text></g>
+<g fill="none" stroke="#5B87BF" stroke-width="3">
+<path d="M0 770L190 660H350L600 537M0 818L190 708H350L600 585M60 840L190 756H350L600 633M158 840L190 804H350L600 681"/>
+<path stroke="#22D3EE" stroke-width="8" d="M0 818L190 708H350L600 537"/>
+<circle cx="190" cy="708" r="13" fill="white"/><circle cx="350" cy="708" r="13" fill="white"/></g></svg>
