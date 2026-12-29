@@ -148,7 +148,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 按 `content/post/` 的实际目录结构生成，括号内为该分类的文章数。**本段由 `python3 tools/readme_index.py` 自动生成，请勿手工编辑** —— 增删文章后重新运行该脚本即可。
 
 <!-- BEGIN:CONTENT-INDEX -->
-## Agent 工程 (57)
+## Agent 工程 (61)
 
 ### 01-入门与全景
 
@@ -175,6 +175,9 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 
 ### 03-工程化实践
 
+- [AI 是怎么使用工具的（一）CLI 和 MCP 有什么区别](content/post/Agent%20工程/03-工程化实践/AI%20是怎么使用工具的（一）CLI%20和%20MCP%20有什么区别/)
+- [AI 是怎么使用工具的（三）为 AI 设计可靠的 CLI](content/post/Agent%20工程/03-工程化实践/AI%20是怎么使用工具的（三）为%20AI%20设计可靠的%20CLI/)
+- [AI 是怎么使用工具的（二）Skill 和 Docs 各管什么](content/post/Agent%20工程/03-工程化实践/AI%20是怎么使用工具的（二）Skill%20和%20Docs%20各管什么/)
 - [Agent 中断恢复设计：重试、幂等与检查点](content/post/Agent%20工程/03-工程化实践/Agent%20中断恢复设计：重试、幂等与检查点/)
 - [Agent 内容输出规范：本地给路径，远程给协议](content/post/Agent%20工程/03-工程化实践/Agent%20内容输出规范：本地给路径，远程给协议/)
 - [Agent 工具没调用，先查模型到底能看见什么](content/post/Agent%20工程/03-工程化实践/Agent%20工具没调用：一次真实链路验收的三层误判/)
@@ -188,6 +191,7 @@ pyinstaller --onefile --console --name=zata --clean zata.py
 - [SWE-bench 详解：任务、评分与榜单解读](content/post/Agent%20工程/03-工程化实践/SWE-bench%20详解：任务、评分与榜单解读/)
 - [ai返回数据的格式不稳定，存在解析错误的问题](content/post/Agent%20工程/03-工程化实践/ai返回数据的格式不稳定，存在解析错误的问题/)
 - [一个 Markdown 文件吃遍各家 Agent：SKILL.md 格式详解与协议演变](content/post/Agent%20工程/03-工程化实践/一个%20Markdown%20文件吃遍各家%20Agent：SKILL.md%20格式详解与协议演变/)
+- [只装了 CLI，AI 去哪里找使用手册？](content/post/Agent%20工程/03-工程化实践/只装了%20CLI，AI%20去哪里找使用手册？/)
 - [多轮 Agent 后训练：模型怎样学会下一步](content/post/Agent%20工程/03-工程化实践/多轮%20Agent%20后训练：模型怎样学会下一步/)
 - [数字员工如何上岗：从 GitHub 仓库值班说起](content/post/Agent%20工程/03-工程化实践/数字员工如何上岗/)
 - [数据库初始化与迁移：从创建那一刻就要钉死的三件事](content/post/Agent%20工程/03-工程化实践/数据库初始化与迁移：从创建那一刻就要钉死的三件事/)
