@@ -21,7 +21,7 @@ draft: false
 
 **要回答“能不能发”，得先分清谁提供规则、谁查询工单、谁判断查询成功、谁有权执行发布。** 这几个问题正好能把 MCP 讲明白。下面先用两个 Python 文件跑起来，再拆开它们实际收发的消息。全程用本地假数据，无需模型和 API Key。
 
-> 本文按 [MCP 2026-07-28 规范](https://modelcontextprotocol.io/specification/2026-07-28) 和 [Python SDK 2.4.1](https://pypi.org/project/mcp/2.4.1/) 编写。看到旧教程里的 `initialize` 时，可以直接看第四节的新旧流程对照。
+> 本文按 [MCP 2026-07-28 规范](https://modelcontextprotocol.io/specification/2026-07-28) 和 [Python SDK 2.4.1](https://pypi.org/project/mcp/2.4.1/) 编写。看到旧教程里的 `initialize` 时，可以直接看第四节的新旧流程对照。接入现有服务时，可以跳到[第十节的 API 与认证速查表](#mcp-api-auth)。
 
 ## 一、一个问题，三种角色
 
@@ -542,6 +542,57 @@ def read_blockers(identity, project, version, *, can_read, query):
 | A2A | 如果检查要委托给另一个独立 Agent，双方怎样交接任务、状态和产物 |
 
 如果唯一消费者是 CI，直接调用现有 API 或 CLI 就够了。如果编辑器、聊天助手和内部 Agent 都要查同一批工单，而且希望它们能发现工具、读取同一份规则，维护一个 MCP Server 就有了明确收益。至于能否发布，仍应由发布系统检查并执行。
+
+## 十、MCP 标准 API 与认证方式全览 {#mcp-api-auth}
+
+管理员测试连接时能看到 `list_blockers`，张三点了“查询”却被要求登录。这两件事可以同时成立。假设平台用一枚共享令牌读取工具目录，工单服务要求每次查工单都带上员工本人的授权，那么测试连接只验证了第一步。
+
+排查时先看请求发给了谁。同一个工单 MCP 地址可以接收几十种工具调用。把 `tools/call` 填进 JSON-RPC 的 `method`，把 `list_blockers` 填进 `params.name`。换取令牌则要向授权服务器的 `token_endpoint` 提交 HTTP 表单。即使两项服务部署在同一个域名下，也不能把 `/token` 填进 `method`。
+
+### 查 API 时，先看哪一方提供能力
+
+下表按 [2026-07-28 版 Schema](https://modelcontextprotocol.io/specification/2026-07-28/schema) 整理。接入时先看双方声明的能力。只提供工单查询的 Server 可以只开放工具，不必为它再写一份资源和提示模板。
+
+| 想做什么 | JSON-RPC 方法 | 在发版检查里怎么用 |
+| --- | --- | --- |
+| 发现服务能力 | `server/discover` | 看支持的版本和能力，具体工具名另查目录 |
+| 找工具、执行工具 | `tools/list`、`tools/call` | 先看版本号怎么填，再查未关闭的 P0 |
+| 列出资源、读取内容 | `resources/list`、`resources/read` | 找到发布规则，按 URI 读取正文 |
+| 查资源 URI 的构造方式 | `resources/templates/list` | 看怎样把项目名填进规则文档的 URI |
+| 找提示模板、取出消息 | `prompts/list`、`prompts/get` | 选中发版检查模板，传入版本号取得消息 |
+| 补全参数 | `completion/complete` | 给提示模板或资源模板中的参数提供候选值 |
+| 监听变化 | `subscriptions/listen` | 客户端订阅工具目录变化，收到通知后重新列出工具 |
+| 请用户补资料 | `elicitation/create` | 服务端请求客户端向张三询问产品线 |
+| 使用旧客户端能力 | `sampling/createMessage`、`roots/list` | 分别请求模型推理、列出工作目录，两项均已弃用 |
+
+**通知不用回包。** 例如 `notifications/tools/list_changed` 只告诉客户端目录发生了变化。要知道新增了哪个工具，还得发 `tools/list`。同样，`notifications/progress` 也不能替代调用结果。
+
+读旧日志时可以用下面几处差异判断版本。完整变化见[官方变更记录](https://modelcontextprotocol.io/specification/2026-07-28/changelog)。
+
+| 观察点 | 2025-11-25 | 2026-07-28 |
+| --- | --- | --- |
+| 首次请求 | 先发 `initialize`，收到结果再发 `notifications/initialized` | 按请求声明版本，可先发 `server/discover`，也可直接查工具 |
+| 订阅资源更新 | `resources/subscribe`、`resources/unsubscribe` | 用 `subscriptions/listen` 建立订阅，关闭对应流即结束订阅 |
+| 探活和日志 | 有 `ping` 和 `logging/setLevel` | 两个方法均已移除，Logging 能力也已弃用 |
+
+### 连接页面该选哪种认证方式
+
+**Bearer 说明令牌怎么传，OAuth 说明客户端怎样获得授权。** 手工粘贴的固定令牌和走 OAuth 换来的访问令牌，发到 MCP 服务时都可能写成 `Authorization: Bearer …`。单看这一行，无法判断请求代表张三还是整个团队。
+
+| 连接选项 | 适用场景 | 接入前要核对什么 |
+| --- | --- | --- |
+| 无认证 | 公开的发布规范 | 是否允许任何人读取全部开放内容 |
+| 固定 Bearer 或 API Key | 团队共用的只读目录 | 按服务约定配置请求头，核对共享权限和轮换方式。MCP 没有统一的 API Key 请求头 |
+| OAuth 授权码 + PKCE | 张三查自己有权看的工单 | 使用 [MCP 的 HTTP 授权流程](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)，按用户保存授权，核对目标资源和作用域 |
+| OAuth Client Credentials | CI 每晚无人值守地巡检 | 需要双方支持[机器授权扩展](https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials)，令牌代表应用自身 |
+
+本地 stdio 一般由宿主启动子进程，按需注入凭据。远程 HTTP 服务如果采用 MCP 的 OAuth 流程，可以按下面的顺序找接口。
+
+1. **找授权服务器。** 请求缺少有效令牌时，检查 HTTP 401 的 `WWW-Authenticate`，按其中的 `resource_metadata` 地址或约定的 `/.well-known/oauth-protected-resource` 路径读取资源元数据。核对 `resource`，从 `authorization_servers` 中选择可信的签发方。
+2. **找授权和换令牌的地址。** 读取 OAuth 授权服务器元数据或 OIDC 发现文档，查 `authorization_endpoint` 和 `token_endpoint`。常见路径是 `/authorize` 和 `/token`，具体以元数据为准。客户端可以预先登记，也可以使用客户端 ID 元数据文档。动态注册已弃用，不能假定服务一定有 `/register`。
+3. **让张三授权，再用授权码换令牌。** 浏览器完成登录和同意，客户端用授权码和 PKCE 校验值换取访问令牌。授权和换令牌时都用 `resource` 指明目标 MCP 资源。只有签发方提供了刷新令牌，客户端才能用它续期。断开连接时若支持撤销，按 `revocation_endpoint` 调用。
+
+回到开头的例子，最有用的测试是**让同一名员工先列工具，再查一条他有权看的测试工单**。若返回 HTTP 401，先查是否带了有效的个人令牌。若返回 403 且提示 `insufficient_scope`，对照所需作用域。若 HTTP 200 但 `isError: true`，回到第四节检查工具结果。三种情况都没必要把共享目录令牌升级成管理员令牌。
 
 继续阅读可以按手头的问题选。
 
