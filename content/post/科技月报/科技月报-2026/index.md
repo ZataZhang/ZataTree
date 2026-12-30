@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-29
+lastmod: 2026-12-30
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,35 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月29日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月30日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第五周（12月28日—31日）
 
-本周主线：开放权重具身模型与 Agent 治理成为周初焦点——Dexmal 开源 5B 机器人模型 DM1-Flash，韩国 PIPC 发布 Agentic AI 个人信息处理指南；安全方面，Mistral AI 披露 Vibe 云端沙箱早期入侵事件，提示编码 Agent 沙箱内代码与凭据的残留风险。12 月 28 日补充 OpenSSH 10.7：AI 辅助漏洞报告激增促使项目转向更频繁发布，并预告逐步移除 SSH 压缩与传统密钥交换。12 月 29 日新增条目覆盖模型 API、开放视频权重、云端编码与桌面客户端隐私：Kimi K3.2 Flash API 正式开放（开放权重仍未提供），Sand.ai 放出 482B 音视频模型 MAGI-2 权重但许可证限制商用，OpenAI Codex Cloud 支持免 Xcode 的浏览器内 iOS 应用预览；Anthropic 则移除了 Claude Desktop 中一项收集设备数据的反欺诈测试并删除已收集数据。
+本周主线：开放权重具身模型与 Agent 治理成为周初焦点——Dexmal 开源 5B 机器人模型 DM1-Flash，韩国 PIPC 发布 Agentic AI 个人信息处理指南；安全方面，Mistral AI 披露 Vibe 云端沙箱早期入侵事件，提示编码 Agent 沙箱内代码与凭据的残留风险。12 月 28 日补充 OpenSSH 10.7：AI 辅助漏洞报告激增促使项目转向更频繁发布，并预告逐步移除 SSH 压缩与传统密钥交换。12 月 29 日新增条目覆盖模型 API、开放视频权重、云端编码与桌面客户端隐私：Kimi K3.2 Flash API 正式开放（开放权重仍未提供），Sand.ai 放出 482B 音视频模型 MAGI-2 权重但许可证限制商用，OpenAI Codex Cloud 支持免 Xcode 的浏览器内 iOS 应用预览；Anthropic 则移除了 Claude Desktop 中一项收集设备数据的反欺诈测试并删除已收集数据。12 月 30 日新增条目覆盖托管图像模型、开放全双工权重、可编程世界模型、编码 Agent 工具权限与模型代码安全：阿里上线 Qwen-Image-3.5（百轮一致性为厂商自报，持续编辑参数默认关闭且与强制透明输出互斥），OpenBMB 为 MiniCPM-o 5.5 开放 Apache-2.0 权重，字节跳动推出仅限受邀企业的 SeedWorld 1.0 Preview；OpenCode v2.7.0 把网页抓取并入 Code Mode 并新增 API 调用权限；Google 官方披露 12 月 24–25 日测试环境入侵导致 Gemini 4 Hydrogen 与 Carbon 部分代码副本被窃。
+
+### 12月30日（周三）
+
+[阿里上线 Qwen-Image-3.5：支持 10 张参考图与原生 RGBA 输出，持续编辑默认关闭](https://www.alibabacloud.com/help/zh/model-studio/qwen-image-3-5)
+
+阿里云百炼与 QwenCloud 于 12 月 30 日上线图像生成与编辑统一模型 Qwen-Image-3.5（官方 X 账号于北京时间 16:05 发布），支持文生图、图生图、多轮编辑与多达 10 张参考图融合，可直接输出带 Alpha 通道的 RGBA 透明背景图像并生成数十种语言文字，目前仅以托管 API 形式提供、未开放权重。官方宣称其可在超过 100 轮编辑中保持像素级一致性，但这属于厂商自报且未公布量化测试数据；百炼 API 参考显示，用于保留未修改区域的 `consistent_edit` 默认关闭且仅限图像编辑传入参考图时开启，模型只承诺“尽量”保留未指定区域，续轮还需把上一轮输出作为新参考图传回。参数与范围限制方面，`consistent_edit` 与强制透明背景的 `force_rgba` 互斥（开启持续编辑时官方建议使用 RGB 参考图），3.5 不支持负向提示词（仅 3.0 系列支持），图像像素面积范围为 512×512 至 2048×2048、宽高比限 1:8 至 8:1。国际（新加坡）部署按输入输出张数分别计费：1K 与 2K 输入均为每张 0.008 美元，1K 输出 0.012 美元、2K 输出 0.024 美元（每张输入参考图单独计费，多轮修改成本随轮数累加），默认限流为 RPM 60、异步任务并发 10。
 
 ### 12月29日（周二）
+
+[Google 披露云测试环境入侵事件：Gemini 4 Hydrogen 与 Carbon 部分代码副本被窃](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)
+
+Google 于 12 月 29 日在官方博客披露，12 月 24 日和 25 日其一个托管 Gemini 模型的独立云测试环境遭到网络入侵，攻击者利用涉及员工凭据的漏洞，获取了两个已广泛可用模型 Gemini 4 Hydrogen 与 Gemini 4 Carbon 部分版本的代码副本。Google 称安全团队已阻断攻击者对该测试环境的访问，目前未发现模型被篡改、内部人员参与或客户数据、用户数据与训练数据被未授权访问的迹象，也没有迹象表明未发布的下一代模型等其他模型被访问，产品与运营保持正常，公司正配合执法机构调查。公告未说明被复制代码的具体范围与规模，也未单独说明训练好的模型权重是否被复制，外界关于权重泄露的推测暂无官方证实。Google 同时表示近期已观察到多起针对其及其他 AI 公司模型代码的访问、蒸馏或外泄企图，正在结合自动检测、反蒸馏采样与快速账号处置以及 Secure AI Framework（SAIF）分层控制应对。
+
+[OpenBMB 开源 MiniCPM-o 5.5 权重：35B-A3B 全双工全模态模型支持边对话边调用工具](https://huggingface.co/openbmb/MiniCPM-o-5_5)
+
+OpenBMB 于 12 月 29 日在 12 月 23 日 API 上线的基础上开放 MiniCPM-o 5.5 的模型权重、量化版本与部署指南，权重与代码均采用 Apache-2.0 许可。该模型为 35B 总参数、每 token 激活 3B 的 MoE 架构，通过 OmniAgent-Flow 以时分复用在同一时间轴交错处理实时音视频流、语音生成、可变长推理与工具执行，工具运行期间仍能持续感知场景并响应用户插话；另提供 DuFlex 机制让开发者通过多模态上下文流、行为提示词与工具 schema 调整监听、主动发言与静默行动策略，以及 CPM-o Desktop 与 AgentBus 把长周期任务交给 Codex、Claude Code 等后台 Agent 异步执行。官方自测称其以 76.6、86.4 和 60.0 的得分在 Omni-StreamingEval、FDB v1.5 与 FDB v3 上领先 100B 以下全模态模型，并通过 LES 2.0 调度与量化优化把内存占用从 42.4 GiB 降至 7.58 GiB、P95 帧级决策延迟从 2.28 秒降至 0.88 秒，从而在 M4 iPad 上实现本地实时全双工，这些数字均为厂商在优化配置下的自测结果。部署支持 vLLM、vLLM-Omni、SGLang-Omni、llama.cpp-omni 及昇腾、Intel 等多类芯片，Transformers 示例要求 `transformers>=5.27.0` 并开启 `trust_remote_code`；限制方面，配套的 DSpark 投机解码草稿模型仅支持文本与视觉而不支持双工模式，官方示例 Realtime Server 默认 `--max-active-sessions` 为 1（超出会话直接返回 `worker_busy`）。
+
+[字节跳动 Seed 发布可编程世界模型 SeedWorld 1.0 Preview，现阶段仅限受邀企业使用](https://seed.bytedance.com/en/blog/world-model-seedworld-launch)
+
+字节跳动 Seed 团队于 12 月 29 日发布世界模型 SeedWorld 1.0 Preview，提出“可编程世界模型”范式：模型在生成具几何结构与多视角一致性的场景时同步生成环境音、角色对白与音乐，并计划把对世界的控制能力开放为外部可调用接口。用户可从文字、图片、视频、草图或 3D 布局构建场景，独立控制镜头轨迹（含新视角生成与画面冻结下镜头继续移动的子弹时间效果）、用键盘鼠标或自然语言操控角色、拖拽绘制物体运动路径，官方还演示了长时间交互中暂时离开视野物体的一致性保持以及重力、惯性和碰撞响应。在具身智能方向，团队用适配机器人任务的 SeedWorld 作为交互式模拟器为 VLA 策略做强化学习，官方自报在物理真机上随模拟训练规模从 1× 扩大到 64× 任务成功率持续提升，但发布页未给出成功率绝对数值；其在物理预测、音视频物理、镜头控制、交互导航和长时程模拟五项公开基准上超越此前最佳结果的说法同样来自厂商自测（基准数据截至 12 月 15 日）。目前 SeedWorld 1.0 Preview 仅向受邀企业伙伴开放并提供候补名单，未提供公开权重、公开 API 或定价。
+
+[OpenCode v2.7.0 发布：网页抓取并入 Code Mode，脚本调用本地 API 改用独立权限管控](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)
+
+OpenCode 于 12 月 29 日发布 v2.7.0（北京时间 16:51 发布于 GitHub Releases），核心变化是移除独立的 `webfetch` 工具，改为在 Code Mode 中通过 `fetch()` 抓取网页（仍受 `webfetch` 权限约束），同时内置 `explore` Agent 默认允许 `execute`——自定义 Agent 若禁用了 `execute`，升级后需显式放行才能直接抓取 URL。另一新增能力是脚本可通过 `fetch("opencode:///api/...")` 调用白名单内的 OpenCode API 路由，改由新增的 `opencode_api` 权限而非 `shell` 规则管控：内置 `plan` Agent 默认拒绝该权限，跨目录目标会额外检查 `external_directory`，已保存的授权按具体路由模式匹配。子 Agent 与后台任务行为也有调整：子 Agent 汇报前会等待其后台工作完成，`persistent: true` 可让服务器进程持续运行，会话压缩检查点现在保留子 Agent 与运行中的后台任务，Code Mode 的 shell 命令默认超时改为 10 分钟（传 `0` 可关闭）。升级兼容性方面，`subagent_join`、`codemode_shell_timeout`、`opencode_api`、`compaction_jobs` 和 `litellm_gateways` 五个实验开关已毕业转为常开，配置里遗留的 `experimental.<flag>: false` 不再生效；主要平台上的混合大小写远端或用户名缺失的 SCP 远端现在会归一为同一 Git 项目 ID，相关会话、自动化与本地权限会自动迁移。
 
 [Kimi K3.2 Flash API 正式开放：1M 上下文全段统一价，思考模式不可关闭](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)
 
