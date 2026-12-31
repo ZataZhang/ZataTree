@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-30
+lastmod: 2026-12-31
 image: images/index/index.png
 categories:
     - 科技月报
@@ -12,13 +12,37 @@ tags:
 
 # 2026-12
 
-本月选录更新至12月30日（北京时间），各条日期按来源页面的发布日期归档。
+本月选录更新至12月31日（北京时间），各条日期按来源页面的发布日期归档。
 
 ## 第五周（12月28日—31日）
 
-本周主线：开放权重具身模型与 Agent 治理成为周初焦点——Dexmal 开源 5B 机器人模型 DM1-Flash，韩国 PIPC 发布 Agentic AI 个人信息处理指南；安全方面，Mistral AI 披露 Vibe 云端沙箱早期入侵事件，提示编码 Agent 沙箱内代码与凭据的残留风险。12 月 28 日补充 OpenSSH 10.7：AI 辅助漏洞报告激增促使项目转向更频繁发布，并预告逐步移除 SSH 压缩与传统密钥交换。12 月 29 日新增条目覆盖模型 API、开放视频权重、云端编码与桌面客户端隐私：Kimi K3.2 Flash API 正式开放（开放权重仍未提供），Sand.ai 放出 482B 音视频模型 MAGI-2 权重但许可证限制商用，OpenAI Codex Cloud 支持免 Xcode 的浏览器内 iOS 应用预览；Anthropic 则移除了 Claude Desktop 中一项收集设备数据的反欺诈测试并删除已收集数据。12 月 30 日新增条目覆盖托管图像模型、开放全双工权重、可编程世界模型、编码 Agent 工具权限与模型代码安全：阿里上线 Qwen-Image-3.5（百轮一致性为厂商自报，持续编辑参数默认关闭且与强制透明输出互斥），OpenBMB 为 MiniCPM-o 5.5 开放 Apache-2.0 权重，字节跳动推出仅限受邀企业的 SeedWorld 1.0 Preview；OpenCode v2.7.0 把网页抓取并入 Code Mode 并新增 API 调用权限；Google 官方披露 12 月 24–25 日测试环境入侵导致 Gemini 4 Hydrogen 与 Carbon 部分代码副本被窃。
+- **语音与模型**　阿里上线 Qwen-Audio-4 三款托管语音模型；小米发布 XR-2 但权重未放出。
+- **密码迁移**　NIST 提前弃用 P-256/Ed25519，Vercel 推进后量子出站 TLS。
+- **浏览器**　Ladybird 推出原生 Windows alpha，仅支持 x64 且安全无保证。
+
+### 12月31日（周四）
+
+**[阿里发布 Qwen-Audio-4 系列语音模型](https://help.aliyun.com/zh/model-studio/qwen-audio-4-live)**
+
+适合实时语音助手与转写配音开发者。仅托管 API、无开放权重；Live 支持对话中后台调工具（输入上限 64K），语种覆盖与榜单成绩为厂商自报。
 
 ### 12月30日（周三）
+
+**[NIST 更新密码迁移表：P-256 与 Ed25519 即刻弃用](https://csrc.nist.gov/projects/crypto-transitions)**
+
+需合规或长期维护加密系统的团队应注意：P-256 等曲线 2027 年底后禁用（遗留验签除外），RSA 与 P-384 计划 2028 年底后弃用。
+
+**[Vercel 为托管函数逐步默认开启后量子出站 TLS](https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography)**
+
+使用托管 Node.js/Python 函数的团队将逐步获得出站 X25519MLKEM768 保护；需对端支持，Node 20 及更早须升级，托管证书尚非后量子证书。
+
+**[小米发布 Xiaomi-Robotics-2 机器人模型](https://robotics.xiaomi.com/xiaomi-robotics-2.html)**
+
+面向机器人开发者；官方自报 48 项开放任务完全成功率 54.2%、工厂连续折箱 20 小时，但权重、论文与 API 均未放出，仅称计划近期开放。
+
+**[Ladybird 发布 Windows 原生 alpha 浏览器](https://ladybird.org/posts/windows-alpha/)**
+
+Windows x64 开发者可测试这款非 Chromium 自研引擎浏览器（Direct3D 渲染与自动更新）；仍属早期 alpha，官方明确不保证安全性。
 
 [阿里上线 Qwen-Image-3.5：支持 10 张参考图与原生 RGBA 输出，持续编辑默认关闭](https://www.alibabacloud.com/help/zh/model-studio/qwen-image-3-5)
 
