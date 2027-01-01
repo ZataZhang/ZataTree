@@ -2,7 +2,7 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2026-12-31
+lastmod: 2027-01-01
 image: images/index/index.png
 categories:
     - 科技月报
@@ -16,15 +16,29 @@ tags:
 
 ## 第五周（12月28日—31日）
 
-- **语音与模型**　阿里上线 Qwen-Audio-4 三款托管语音模型；小米发布 XR-2 但权重未放出。
+- **前沿模型**　Grok 5 Beta 限受邀测试，River AI 开放基座模型权重。
+- **语音与模型**　MiniCPM-o 5.5 开放权重，阿里上线 Qwen-Audio-4 三款托管语音模型；小米发布 XR-2 但权重未放出。
+- **安全事件**　Google 测试环境被入侵，Gemini 4 模型代码副本被窃。
 - **密码迁移**　NIST 提前弃用 P-256/Ed25519，Vercel 推进后量子出站 TLS。
 - **浏览器**　Ladybird 推出原生 Windows alpha，仅支持 x64 且安全无保证。
 
 ### 12月31日（周四）
 
+**[SpaceX SI 发布 Grok 5 Beta，API 仅限受邀团队](https://spacexsi.com/news/grok-5)**
+
+面向编程、Agent 与知识工作，Ultra 订阅用户可直接使用，其余需申请；内部工程基准为官方自报。
+
+**[River AI 开放 River-1-Base 权重：万亿参数基座模型](https://river.ai/river-1-base)**
+
+4 人团队约 60 天完成训练，原生支持 100 万 token 上下文，采用允许商用的 River Open Model License；对比结论来自其私有评测集。
+
+**[Qwen Code v0.35.1：SDK 流式会话默认改为逐次询问权限](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1)**
+
+TypeScript 与 Python SDK 的 stream-JSON 会话默认改为询问权限，显式配置仍优先；另新增跨工作区委派，官方称无已知破坏性变更。
+
 **[阿里发布 Qwen-Audio-4 系列语音模型](https://help.aliyun.com/zh/model-studio/qwen-audio-4-live)**
 
-适合实时语音助手与转写配音开发者。仅托管 API、无开放权重；Live 支持对话中后台调工具（输入上限 64K），语种覆盖与榜单成绩为厂商自报。
+面向实时语音助手、转写与配音开发者，三款模型仅提供托管 API，未开放权重。Live 支持在对话中后台调用工具，输入上限为 64K。据[阿里发布说明](https://developer.aliyun.com/article/1809924)，TTS 支持 138 种语言，ASR 覆盖 153 种语言。语种覆盖与评测成绩均为厂商自报。
 
 ### 12月30日（周三）
 
