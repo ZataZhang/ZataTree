@@ -2,13 +2,43 @@
 title: 科技月报-2026
 description: "按周追踪 2026 年人工智能、软件与科技产业动态，关注模型、Agent、基础设施与安全治理。"
 date: 2026-01-04T06:59:14+08:00
-lastmod: 2027-01-01
+lastmod: 2027-01-02
 image: images/index/index.png
 categories:
     - 科技月报
 tags:
     - 科技月报：机器人又抢饭碗啦
 ---
+
+# 2027-01
+
+本月选录更新至1月2日（北京时间），各条日期按来源页面的发布日期归档。
+
+## 第一周（1月1日—3日）
+
+- **开放模型**　Arcee 开源层循环 MoE 基座 Neo 系列，OpenMDW 许可，可自行后训练。
+- **隐私事件**　Codex 桌面端关闭分析后仍上传本地代码改动，OpenAI 称已停用并删除。
+- **工具链**　MCP filesystem 3.0 拒绝未声明参数；Qwen Code 单 Worker 多工作区。
+
+### 1月2日（周六）
+
+**[MCP 官方 filesystem 3.0 拒绝未声明参数](https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0)**
+
+官方参考服务 v2.11.0 于北京时间 1 月 2 日发布：所有工具拒收多余参数，未知启动选项直接报错退出，属破坏性变更；mcp-server-git 与 fetch 需升级到 2027.1.1 修复漏洞。
+
+**[Qwen Code v0.36.1 支持单 Worker 多工作区](https://github.com/QwenLM/qwen-code/releases/tag/v0.36.1)**
+
+一个外部 Worker 进程可服务多个隔离工作区，该能力与跨工作区委派默认关闭；静默的 Personal Worker 会被自动标记离线，官方称无已知破坏性变更。
+
+### 1月1日（周五）
+
+**[Arcee 开源层循环 MoE 基座模型 Neo 系列](https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base)**
+
+两款均支持 512K 上下文，仅供需要自行后训练的团队；权重采用 OpenMDW-1.1 许可，训练效率与评测结论均为厂商自报。
+
+**[OpenAI 确认 Codex 桌面端关闭分析后仍上传代码改动](https://github.com/openai/codex/issues/71902)**
+
+缺陷自 2026 年 6 月起存在，误收数据已存储但官方称未使用，正在删除；桌面端用户应排查工作区中可能外泄的密钥。
 
 # 2026-12
 
